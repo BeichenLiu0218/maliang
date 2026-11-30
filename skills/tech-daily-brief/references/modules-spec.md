@@ -1,4 +1,4 @@
-# 技术日报模块规范（modules-spec.md v2.1）
+# 技术日报模块规范（modules-spec.md）
 
 五模块 + 车本位原则。生成时逐项落实。
 

@@ -8,7 +8,7 @@ metadata:
     always: false
 ---
 
-# Tech Daily Brief（技术日报仪表盘 v2.2）
+# Tech Daily Brief（技术日报仪表盘）
 
 单文件交互式 HTML 技术日报。**六条铁律**：
 
