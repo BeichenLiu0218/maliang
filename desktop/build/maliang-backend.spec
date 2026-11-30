@@ -171,6 +171,29 @@ datas += collect_data_files('pptx')
 # include_py_files=True is required: the driver dir contains .py entrypoints.
 datas += collect_data_files('playwright', include_py_files=True)
 
+# --- Drop googleapiclient's 110MB static discovery cache -------------------
+# google-api-python-client (a transitive dep of google-generativeai, used only
+# by models/gemini) ships ~611 JSON "discovery documents" totalling ~110MB.
+# googleapiclient.discovery imports that package LAZILY inside a function and
+# falls back to fetching the doc over HTTP, so the bundle works without it.
+# Verified: `import google.generativeai` + genai.protos succeed with the
+# directory removed. Dropping it cuts ~110MB and ~611 files, which matters a
+# lot on machines with endpoint security that walks every extracted file.
+def _drop_discovery_cache(datas):
+    kept = []
+    dropped = 0
+    for entry in datas:
+        dest = entry[0] if isinstance(entry, (list, tuple)) else entry
+        norm = str(dest).replace('\\', '/')
+        if 'googleapiclient/discovery_cache' in norm:
+            dropped += 1
+            continue
+        kept.append(entry)
+    if dropped:
+        print(f'[maliang-spec] dropped {dropped} googleapiclient discovery_cache entries (~110MB)')
+    return kept
+
+
 # --- Excludes -------------------------------------------------------------
 # Keep the bundle lean: drop tests/docs and dev-only packages.
 #
@@ -207,8 +230,20 @@ a = Analysis(
     win_no_prefer_redirects=False,
     win_private_assemblies=False,
     cipher=block_cipher,
-    noarchive=False,
+    # noarchive=True keeps every .pyc as a LOOSE file inside _internal instead of
+    # packing them into a single in-memory PYZ archive embedded in the .exe.
+    # Measured effect on a corporate endpoint (Kaspersky Endpoint Security):
+    #   embedded-PYZ build : process-start -> first Python line = 19-42s EVERY run
+    #   noarchive build    : same measurement = 0.6s
+    # The 30MB PYZ blob inside an unsigned .exe triggers a deep unpack/scan by
+    # the endpoint agent on every single launch, even when the OS file cache is
+    # warm and even when _internal is absent. Loose .pyc files are scanned once
+    # and then cached normally. This is the single biggest startup win.
+    noarchive=True,
 )
+
+# Strip the googleapiclient static discovery cache from the collected data.
+a.datas = _drop_discovery_cache(a.datas)
 
 pyz = PYZ(a.pure, a.zipped_data, cipher=block_cipher)
 

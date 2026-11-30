@@ -1,0 +1,18 @@
+{
+  "instance": "maliang",
+  "purpose": "四链融合独立安装版（创新链/产业链/人才链/资本链，团队只含这四个智能体）",
+  "isolated_from": {
+    "program": "E:\\maliang",
+    "data_dir": "C:\\Users\\<YOU>\\.maliang",
+    "workspace": "C:\\Users\\<YOU>\\maliang",
+    "web_port": 9876
+  },
+  "this_instance": {
+    "program": "<INSTALL_DIR>",
+    "workspace": "<DATA_DIR>-workspace",
+    "web_port": 9881
+  },
+  "data_dir": "<DATA_DIR>",
+  "note": "安装版哨兵模板：随 extraResources 打进 resources 目录。打包模式下主进程从这里读取 data_dir（显式覆盖），实现程序目录与数据目录解耦。占位符说明：<YOU>=Windows 用户名；<INSTALL_DIR>=安装目录；<DATA_DIR>=数据目录，工作空间默认 <DATA_DIR>-workspace；web_port=9881 必须与另一实例（9876）不相交。打包前把占位符替换为本机真实路径；若不带哨兵打包，实例退回 ~/.maliang 默认行为。",
+  "created": "2026-11-27"
+}

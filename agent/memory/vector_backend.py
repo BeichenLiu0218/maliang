@@ -101,6 +101,83 @@ class SQLiteVectorBackend(VectorBackend):
             params,
         )
 
+    # Columns _match() needs, fetched only for the surviving top-N rows.
+    _MATCH_COLUMNS = (
+        "id", "user_id", "scope", "source", "path",
+        "start_line", "end_line", "text", "metadata",
+    )
+
+    def _search_contiguous(
+        self,
+        where: str,
+        params: Sequence[Any],
+        query_embedding: Sequence[float],
+        limit: int,
+    ) -> Optional[List[VectorMatch]]:
+        """Score every candidate in one matrix product.
+
+        Returns ``None`` when the fast path does not apply, so the caller falls
+        back to the per-row loop and its diagnostics: embeddings that are not
+        ``bytes`` (legacy JSON rows), a mixed set of dimensions, or a dimension
+        that disagrees with the query all take that route.
+
+        Two-stage on purpose. Stage 1 reads only ``(rowid, embedding)`` — the
+        ``text`` and ``metadata`` columns dwarf the vectors for long chunks, so
+        pulling them for every candidate dominated the query time. Stage 2
+        re-reads the full row for just the surviving ``limit`` rows.
+        """
+        rows = self.connection.execute(
+            "SELECT rowid, embedding FROM chunks WHERE " + where, params
+        ).fetchall()
+        if not rows:
+            return []
+
+        query = np.asarray(query_embedding, dtype=np.float32)
+        if query.ndim != 1 or query.size == 0:
+            return None
+        dim = int(query.size)
+
+        # Vectors land in a pre-allocated buffer row by row rather than through
+        # one concatenated bytes object: same C-level memcpy per row, without
+        # holding a second full copy of the index alive.
+        matrix = np.empty((len(rows), dim), dtype=np.float32)
+        rowids = []
+        expected_bytes = dim * 4
+        for row in rows:
+            raw = row["embedding"]
+            if not isinstance(raw, (bytes, bytearray)) or len(raw) != expected_bytes:
+                return None
+            rowids.append(row["rowid"])
+            matrix[len(rowids) - 1] = np.frombuffer(raw, dtype=np.float32)
+
+        scores = self._numpy_scores(matrix, query_embedding)
+        if not np.all(np.isfinite(scores)):
+            # A non-finite embedding would poison the ranking for everyone;
+            # hand the batch to the generic path, which skips the row by id.
+            return None
+
+        positive = scores > 0
+        count = int(min(limit, int(positive.sum())))
+        if count <= 0:
+            return []
+        top = np.argpartition(scores, -count)[-count:]
+        top = top[np.argsort(scores[top])[::-1]]
+
+        placeholders = ",".join("?" for _ in top)
+        columns = ", ".join(self._MATCH_COLUMNS)
+        by_rowid = {
+            fetched["rowid"]: fetched
+            for fetched in self.connection.execute(
+                f"SELECT rowid, {columns} FROM chunks WHERE rowid IN ({placeholders})",
+                [rowids[index] for index in top],
+            ).fetchall()
+        }
+        return [
+            self._match(by_rowid[rowids[index]], float(scores[index]))
+            for index in top
+            if rowids[index] in by_rowid
+        ]
+
     def search(
         self,
         query_embedding: Sequence[float],
@@ -115,8 +192,20 @@ class SQLiteVectorBackend(VectorBackend):
             shared_visible_to_user=True,
         )
         clauses.append("embedding IS NOT NULL")
+        where = " AND ".join(clauses)
+
+        # Fast path: one matrix product over the whole candidate set instead of
+        # one Python float conversion per dimension. Falls through to the
+        # generic path below whenever the stored vectors are not the canonical
+        # float32 blobs of the query's own dimension, so corrupt, mixed-dim or
+        # JSON-encoded rows keep their existing skip-and-warn behaviour.
+        if _HAS_NUMPY:
+            fast = self._search_contiguous(where, params, query_embedding, limit)
+            if fast is not None:
+                return fast
+
         rows = self.connection.execute(
-            "SELECT * FROM chunks WHERE " + " AND ".join(clauses),
+            "SELECT * FROM chunks WHERE " + where,
             params,
         ).fetchall()
         if not rows:
@@ -179,8 +268,11 @@ class SQLiteVectorBackend(VectorBackend):
 
     @staticmethod
     def _numpy_scores(vectors, query_embedding):
-        matrix = np.array(vectors, dtype=np.float32)
-        query = np.array(query_embedding, dtype=np.float32)
+        # asarray, not array: the contiguous fast path already hands in a
+        # float32 matrix, and copying it again would double peak memory on
+        # large indexes. List input still converts exactly as before.
+        matrix = np.asarray(vectors, dtype=np.float32)
+        query = np.asarray(query_embedding, dtype=np.float32)
         dots = matrix @ query
         denominators = np.linalg.norm(matrix, axis=1) * float(np.linalg.norm(query))
         np.maximum(denominators, 1e-10, out=denominators)

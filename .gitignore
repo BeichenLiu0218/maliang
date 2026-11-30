@@ -80,3 +80,6 @@ desktop/resources/bin/
 
 # Persistent Agent Mail credentials and npm runtime created by the optional compose overlay.
 docker/agent-mail-data/
+desktop/_old_renderer_dist/
+desktop/node_modules.partial/
+desktop/index.html

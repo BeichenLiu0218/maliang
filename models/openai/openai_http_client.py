@@ -122,9 +122,19 @@ def schedule_http_warmup(api_base: Optional[str] = None) -> None:
             cfg = conf()
             for meta in PROVIDER_MODELS.values():
                 field = meta.get("api_base_key")
-                default = meta.get("api_base_default") or ""
-                if field:
-                    bases.append((cfg.get(field) or default or "").strip())
+                if not field:
+                    continue
+                # Probe only providers the user actually configured. Falling back
+                # to api_base_default dragged every unconfigured provider's
+                # default gateway into the probe list, so each start fired useless
+                # requests that came back 401 and logged as noise. A provider with
+                # no api_key cannot work, so there is nothing to warm up.
+                key_field = meta.get("api_key_field")
+                if key_field and not str(cfg.get(key_field) or "").strip():
+                    continue
+                base = str(cfg.get(field) or "").strip()
+                if base:
+                    bases.append(base)
         except Exception as exc:
             logger.debug(f"[OpenAIHTTP] warmup config lookup failed: {exc}")
     seen = set()
