@@ -113,6 +113,14 @@ let preferChina = false
 let downloadFellBack = false
 
 function applyFeedUrl(): void {
+  // FEED_BASE is an empty string in internal builds (the public update origin is
+  // stripped), and an empty URL makes setFeedURL throw "Invalid URL" — one error
+  // in run.log on every single start. hasUpdateFeed() already answers "is there a
+  // usable http(s) origin", so ask it before touching the updater.
+  if (!hasUpdateFeed()) {
+    log('no update feed configured; skipping setFeedURL (auto-update disabled)')
+    return
+  }
   const url = feedUrlFor(preferChina)
   const channel = packagedChannel()
   try {

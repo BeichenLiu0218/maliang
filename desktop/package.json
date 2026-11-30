@@ -1,6 +1,6 @@
 {
   "name": "maliang-desktop",
-  "version": "2.2.2",
+  "version": "2.2.3",
   "description": "maliang Desktop — 长安前瞻院桌面智能体助手",
   "main": "dist/main/index.js",
   "author": "长安前瞻院",
@@ -30,8 +30,7 @@
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.28.0",
     "zustand": "^5.0.14"
-  },
-  "devDependencies": {
+  },  "devDependencies": {
     "@types/markdown-it": "^14.1.2",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
@@ -53,11 +52,22 @@
     },
     "files": [
       "dist/**/*",
+      "!dist/renderer/js/**/*",
+      "!dist/renderer/css/**/*",
+      "!dist/renderer/guest/**/*",
+      "!dist/renderer/logos/**/*",
+      "!dist/renderer/vendor/d3/**/*",
+      "!dist/renderer/vendor/tailwind/**/*",
+      "!dist/renderer/vendor/highlightjs/**/*",
+      "!dist/renderer/vendor/markdown-it/**/*",
+      "!dist/renderer/axios.min.js",
+      "!dist/renderer/github.png",
+      "!dist/renderer/favicon.ico",
       "resources/**/*"
     ],
     "extraResources": [
       {
-        "from": "build/dist/maliang-backend",
+        "from": "build/dist3/maliang-backend",
         "to": "backend/maliang-backend"
       },
       {
@@ -66,7 +76,8 @@
         "filter": [
           "icon.png",
           "app-config.json",
-          "themes/**"
+          "themes/**",
+          "INSTANCE.json"
         ]
       }
     ],

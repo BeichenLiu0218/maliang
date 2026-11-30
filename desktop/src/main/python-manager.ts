@@ -7,11 +7,25 @@ import fs from 'fs'
 import http from 'http'
 import net from 'net'
 import crypto from 'crypto'
+import { resolveInstancePaths } from './instance-paths'
+
+// 与 index.ts 共用同一份隔离路径解析，避免出现两处各自判断、结果不一致的情况。
+const INSTANCE_PATHS = resolveInstancePaths(__dirname)
 
 // Writable data dir for the packaged app (config.json, run.log, user data).
 // Lives in the user's home so it survives app updates and avoids writing into
 // the read-only app bundle. Source/dev runs keep using the repo CWD instead.
-const MALIANG_DATA_DIR = path.join(os.homedir(), '.maliang')
+//
+// ── 多实例隔离补丁（maliang-4chain，2026-11-26）───────────────────────────
+// 解析规则与 index.ts 共用 instance-paths.ts（环境变量 > INSTANCE.json 哨兵 >
+// 原版默认），保证两个模块对"本实例的数据目录"的判断永远一致。
+// 未命中隔离条件时行为与原版逐字节一致。
+const MALIANG_DATA_DIR = INSTANCE_PATHS.dataDir
+
+// 是否处于隔离实例模式。此时即便是源码/开发运行也要把数据目录传给后端，
+// 否则 Python 侧 get_data_root() 会退回 get_root()（源码目录），
+// 与另一实例的配置混在一起。
+const ISOLATED_DATA_DIR = INSTANCE_PATHS.isolated
 
 // Preferred port for the desktop backend. Deliberately not 9899 (the web
 // console's default) so a source-run `python app.py` never collides with the
@@ -26,7 +40,14 @@ export const DESKTOP_BACKEND_PORT = 9876
 // listening, so freePort() has nothing to kill and the old fixed-port design
 // left those users permanently stuck on "initializing". The candidates are
 // spread far apart so a single reserved block can't swallow all of them.
-const FALLBACK_PORTS = [19876, 29876, 39876, 49876, 55876]
+// ── 多实例隔离补丁（maliang-4chain，2026-11-26）───────────────────────────
+// 原值 [19876, 29876, 39876, 49876, 55876] 与本机另一个 maliang 实例
+// （E:\maliang）的回退候选完全相同。freePort() 会对占用候选端口的进程发
+// SIGTERM/SIGKILL，两实例候选集重叠就意味着：当双方都因 9876 被占用而回退时，
+// 后启动者可能直接杀掉对方的后端。故改为一组与之完全不相交的端口，
+// 并保持"分散"原则（跨度大，单个 Windows 保留端口块不会把它们全部吞掉）。
+// 首选端口仍由 config.json 的 web_port（本实例 = 9881）钉死。
+const FALLBACK_PORTS = [10881, 20881, 30881, 40881, 50881]
 
 // How long the renderer may wait for the port decision before falling back to
 // the preferred port. Picking a port only involves local bind probes, so this
@@ -177,6 +198,9 @@ export class PythonBackend extends EventEmitter {
    * that had no run.log in it at all.
    */
   getDataDir(): string {
+    // 隔离实例（显式设置了 MALIANG_DATA_DIR）无论打包还是源码运行都用自己的数据目录；
+    // 否则保持原逻辑：打包版用 ~/.maliang，开发运行用仓库目录。
+    if (ISOLATED_DATA_DIR) return MALIANG_DATA_DIR
     return this.packaged ? MALIANG_DATA_DIR : this.backendPath
   }
 
@@ -808,24 +832,34 @@ export class PythonBackend extends EventEmitter {
         // two sides can never disagree (and we avoid the 9899 web-console clash).
         MALIANG_WEB_PORT: String(this.port),
         MALIANG_DESKTOP_TOKEN: this.desktopToken,
-        ...(bundled ? { MALIANG_DATA_DIR } : {}),
+        // 隔离实例在源码运行下也必须拿到 MALIANG_DATA_DIR：否则 Python 侧
+        // get_data_root() 退回源码目录，两个实例会共写同一份 config.json。
+        ...(bundled || ISOLATED_DATA_DIR ? { MALIANG_DATA_DIR } : {}),
         ...this.appConfigEnv(),
         MALIANG_CLIENT_VERSION: app.getVersion(),
       },
       stdio: ['pipe', 'pipe', 'pipe'],
     })
 
+    // Lines Python already persists itself. run.log has three potential writers:
+    // app.py's _bootstrap_log ([BOOT] lines, direct file write), common.log's
+    // FileHandler ([LEVEL] lines, live from import time — long before our health
+    // check flips status to 'ready'), and this mirror. Mirroring a line the first
+    // two already wrote appends the same content twice from two independent file
+    // offsets, which interleaves: measured 161 redundant lines in a 484-line
+    // run.log (33%). So mirror ONLY what neither Python path can produce — a dead
+    // interpreter, a missing DLL, an antivirus block — which is the sole reason
+    // this mirror exists.
+    const OWNED_BY_PYTHON = /^(?:\[BOOT\]|\[(?:DEBUG|INFO|WARNING|ERROR|CRITICAL)\]\[)/
     const onOutput = (data: Buffer) => {
       const text = data.toString()
-      // Mirror to run.log ONLY before the backend is ready. Once Python's own
-      // logging is up it writes every line to this same file via its FileHandler,
-      // so mirroring the same stdout here would duplicate every line. Before that
-      // (bootstrap crash: missing DLL, broken onedir, antivirus block) Python
-      // logging isn't running yet, and this is the only thing that captures the
-      // real cause — the reason this mirror exists at all.
       if (this.logStream && this.status !== 'ready') {
+        const novel = text
+          .split('\n')
+          .filter((line) => line && !OWNED_BY_PYTHON.test(line))
+          .join('\n')
         try {
-          this.logStream.write(text)
+          if (novel) this.logStream.write(novel.endsWith('\n') ? novel : novel + '\n')
         } catch {
           // ignore — logging must never break startup
         }

@@ -1,4 +1,4 @@
-# data.json 数据契约（data-schema.md v2.1）
+# data.json 数据契约（data-schema.md）
 
 `scripts/build_daily.py` 把 data.json 注入模板的 `<script id="tdb-data">` 数据槽。
 **只写 JSON，不碰模板结构**。构建脚本会自动校验以下硬规则，不达标直接拒绝生成：

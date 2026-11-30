@@ -17,12 +17,51 @@ import {
   repairWindowsShortcuts,
   getRuntimeAppIcon,
 } from './app-icon'
+import { resolveInstancePaths, ensureInstanceDirs } from './instance-paths'
+
+// 本实例的隔离路径。必须在任何 getPath('userData') / 数据目录写入之前解析出来，
+// 所以紧跟在 import 之后、其余模块级常量之前。
+const INSTANCE_PATHS = resolveInstancePaths(__dirname)
+ensureInstanceDirs(INSTANCE_PATHS)
 
 // Where the packaged backend keeps its writable data (config.json, run.log).
 // Kept in sync with MALIANG_DATA_DIR in python-manager.ts so the desktop shell
 // writes its own diagnostics into the SAME run.log the "open log folder" button
 // reveals and the in-app Logs page tails — one place to look for both layers.
-const MALIANG_DATA_DIR = path.join(os.homedir(), '.maliang')
+//
+// ── 多实例隔离补丁（maliang-4chain，2026-11-26）───────────────────────────
+// 本机同时跑着另一个 maliang 实例（E:\maliang，数据 ~/.maliang，端口 9876）。
+// 原先这里和 Electron 的 userData 都是写死的单一位置，两个实例会互相踩：
+//   · MALIANG_DATA_DIR 恒为 ~/.maliang  → 两实例共写同一份 config.json / run.log
+//   · userData 恒为 %APPDATA%/maliang   → requestSingleInstanceLock() 按 userData
+//     加锁，后启动的实例直接 app.quit()，表现为"双击图标没反应"
+// 解析规则见 instance-paths.ts：环境变量 > 向上找 INSTANCE.json > 原版默认。
+// 走哨兵文件而非环境变量，是为了让桌面快捷方式直接指向 electron.exe，
+// 中间不再需要启动脚本——少一层进程就少一处失败面。
+const MALIANG_DATA_DIR = INSTANCE_PATHS.dataDir
+
+// setPath('userData') 必须早于任何 getPath('userData') 读取，所以放在模块最顶部、
+// 所有 init* 调用之前。窗口状态、崩溃报告、图标缓存都跟着这个目录走。
+//
+// 注意：app.setName() 会把 userData 重新移回 <appData>/<name>，所以本函数在
+// setName / applyCachedAppName 之后还要再调一次（见下方调用点）。
+const ISOLATED_USER_DATA = INSTANCE_PATHS.userData
+
+function applyIsolatedUserData(): void {
+  if (!ISOLATED_USER_DATA) return
+  const current = app.getPath('userData')
+  if (current === ISOLATED_USER_DATA) return
+  try {
+    fs.mkdirSync(ISOLATED_USER_DATA, { recursive: true })
+    app.setPath('userData', ISOLATED_USER_DATA)
+    console.log(`[isolation] userData -> ${ISOLATED_USER_DATA}`)
+  } catch (err) {
+    // 隔离目录不可用时退回默认行为，但要让日志说清楚，避免静默串实例。
+    console.error(`[isolation] 无法设置独立 userData: ${ISOLATED_USER_DATA}`, err)
+  }
+}
+
+applyIsolatedUserData()
 
 // Cream light background matches the mascot splash / About card and avoids a
 // dark flash while the renderer (or backend) is still starting.
@@ -178,6 +217,12 @@ if (typeof setLocale === 'function') {
   // The web layer may have overridden the name at runtime. Re-apply it here,
   // before app.getPath('userData') is read anywhere, since setName moves it.
 applyCachedAppName()
+
+// ── 多实例隔离补丁：setName / applyCachedAppName 都会把 userData 移回
+// <appData>/<appName>，必须在它们之后、requestSingleInstanceLock() 之前
+// 重新钉回隔离目录。否则本实例与 E:\maliang 的现有实例共用同一个 userData，
+// 单实例锁会让后启动的一方直接 app.quit()（表现为双击图标毫无反应）。
+applyIsolatedUserData()
 
 // Windows shows notifications only when an AppUserModelID is set; without it
 // they are silently dropped. Harmless on macOS/Linux.
@@ -903,6 +948,13 @@ function emitMaximizeState() {
 // Single-instance lock: focus the existing window instead of opening a second app.
 const gotTheLock = app.requestSingleInstanceLock()
 if (!gotTheLock) {
+  // 锁按 userData 路径区分。若这里被触发，说明 userData 仍指向另一个实例的目录
+  // （多实例部署时通常是 setName 把 userData 移回了默认位置）。静默退出会让用户
+  // 只看到"双击图标没反应"，所以把实际路径写进日志再退出。
+  console.error(
+    `[isolation] 未获得单实例锁，另一个实例已在运行。userData=${app.getPath('userData')}` +
+    (ISOLATED_USER_DATA ? `，期望隔离目录=${ISOLATED_USER_DATA}` : '')
+  )
   app.quit()
 } else {
   app.on('second-instance', () => {
