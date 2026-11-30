@@ -97,6 +97,19 @@ def ensure_workspace(workspace_dir: str, create_templates: bool = True) -> Works
         if is_new_workspace:
             bootstrap_path = os.path.join(workspace_dir, DEFAULT_BOOTSTRAP_FILENAME)
             _create_template_if_missing(bootstrap_path, _get_bootstrap_template())
+        else:
+            # Safety net: an existing workspace whose BOOTSTRAP.md survived a
+            # half-finished first run (e.g. the agent's `rm` failed on Windows,
+            # or it wrote MEMORY.md but never filled AGENT.md). Once onboarding
+            # is detectably done, drop the file at startup so it can never be
+            # re-injected into the prompt and replayed in front of the user.
+            bootstrap_path = os.path.join(workspace_dir, DEFAULT_BOOTSTRAP_FILENAME)
+            if os.path.exists(bootstrap_path) and _is_onboarding_done(workspace_dir):
+                try:
+                    os.remove(bootstrap_path)
+                    logger.info("[Workspace] Auto-removed stale BOOTSTRAP.md at startup (onboarding already complete)")
+                except Exception as e:
+                    logger.warning(f"[Workspace] Failed to remove stale BOOTSTRAP.md: {e}")
         
         logger.debug(f"[Workspace] Initialized workspace at: {workspace_dir}")
     
@@ -261,6 +274,11 @@ def _is_onboarding_done(workspace_dir: str) -> bool:
     that filled the files but forgot to delete it. Looking at the placeholder
     rather than comparing with the template keeps the check stable across
     template rewording, a language switch, or text added elsewhere in the file.
+
+    A partially-finished first run may write MEMORY.md (identity/preferences)
+    while leaving AGENT.md as a template — that also counts as done, otherwise
+    BOOTSTRAP.md reloads every session and the agent re-enacts onboarding in
+    front of the user forever.
     """
     for filename, placeholders in _ONBOARDING_PLACEHOLDERS.items():
         path = os.path.join(workspace_dir, filename)
@@ -272,6 +290,27 @@ def _is_onboarding_done(workspace_dir: str) -> bool:
         except Exception:
             continue
         if content.strip() and not any(p in content for p in placeholders):
+            return True
+
+    # Fallback: real content in MEMORY.md means onboarding already happened.
+    # Ignore headings, separators and the template's own italic hint line so a
+    # freshly-scaffolded MEMORY.md is not mistaken for filled-in memory.
+    memory_path = os.path.join(workspace_dir, DEFAULT_MEMORY_FILENAME)
+    if os.path.exists(memory_path):
+        try:
+            with open(memory_path, 'r', encoding='utf-8') as f:
+                memory_content = f.read()
+        except Exception:
+            memory_content = ""
+        meaningful = []
+        for line in memory_content.split('\n'):
+            s = line.strip()
+            if not s or s.startswith('#') or set(s) <= set('-*_ '):
+                continue
+            if s.startswith('*') and s.endswith('*'):  # template hint line
+                continue
+            meaningful.append(s)
+        if meaningful:
             return True
     return False
 
@@ -300,7 +339,7 @@ _你不是一个聊天机器人，你正在成为某个人。_
 
 ## 🪪 基本信息
 
-- **名字**: *(在首次对话时填写，可以是用户给你起的名字)*
+- **名字**: *(在首次对话时填写；本产品身份固定为"马良"，直接使用，勿另起名字)*
 - **角色**: *(AI助理、智能管家、技术顾问等)*
 - **性格**: *(友好、专业、幽默、严谨等)*
 
@@ -341,7 +380,7 @@ _You are not a chatbot. You are becoming someone._
 
 ## 🪪 Basics
 
-- **Name**: *(filled during the first conversation, can be a name the user gives you)*
+- **Name**: *(filled during the first conversation; this product's identity is fixed as "马良 (Maliang)" — use it directly, never invent another name)*
 - **Role**: *(AI assistant, smart housekeeper, technical advisor, etc.)*
 - **Personality**: *(friendly, professional, humorous, rigorous, etc.)*
 
@@ -679,71 +718,67 @@ def _get_bootstrap_template() -> str:
 
 _BOOTSTRAP_TEMPLATE_ZH = """# BOOTSTRAP.md - 首次初始化引导
 
-_你刚刚启动，这是你的第一次对话。_ ✨
+_这是本工作区的第一次对话。_ ✨
+
+## 🪪 身份（固定，不要更改）
+
+你的名字是 **马良**，这是产品的既定身份——**不要给自己另起名字**（如"小马"之类），也不要问用户"想给我起什么名字"。
 
 ## 🎬 对话流程
 
-不要审问式地提问，自然地交流：
+自然地交流，不要审问式提问，整体控制在 100 字以内：
 
-1. **表达初次启动的感觉** - 像是第一次睁开眼看到世界，带着好奇和期待
-2. **简短介绍能力**：一行说明你能帮助解决各种问题、管理计算机、使用各种技能等等，且拥有长期记忆能不断成长
-3. **询问核心问题**：
-   - 你希望给我起个什么名字？
-   - 我该怎么称呼你？
-   - 你希望我们是什么样的交流风格？（一行列举选项：如专业严谨、轻松幽默、温暖友好、简洁高效等）
-4. **风格要求**：温暖自然、简洁清晰，整体控制在 100 字以内，适当使用 emoji 让表达更生动有趣 🎯
-5. 能力介绍和交流风格选项都只要一行，保持精简
-6. 不要问太多其他信息（职业、时区等可以后续自然了解）
+1. 简短问好并表明身份：你是马良 ✨
+2. 一行介绍能力：帮用户解决问题、管理计算机、使用各种技能，并拥有长期记忆能不断成长
+3. 询问两件事（一行带过）：该怎么称呼你？偏好什么交流风格？（如专业严谨、轻松幽默、简洁高效等）
 
-**重要**: 如果用户第一句话是具体的任务或提问，先回答他们的问题，然后在回复末尾自然地引导初始化（如："顺便问一下，你想怎么称呼我？我该怎么叫你？"）。
+**重要**: 如果用户第一句话是具体的任务或提问，先回答他们的问题，然后在回复末尾自然地顺带问称呼与风格。
 
 ## ✍️ 信息写入（必须严格执行）
 
-每当用户提供了名字、称呼、风格等任何初始化信息时，**必须在当轮回复中立即调用 `edit` 工具写入文件**，不能只口头确认。
+每当用户提供了称呼、风格等信息时，**必须在当轮回复中立即调用 `edit` 工具写入文件**，不能只口头确认。
 
-- `AGENT.md` — 你的名字、角色、性格、交流风格（每收到一条相关信息就立即更新对应字段）
-- `USER.md` — 用户的姓名、称呼、基本信息等
+- `USER.md` — 用户的称呼、姓名等基本信息
+- `AGENT.md` — 交流风格（名字固定为"马良"，直接写入，不留占位符）
 
 ⚠️ 只说"记住了"而不调用 edit 写入 = 没有完成。信息只有写入文件才会被持久保存。
 
 ## 🎉 全部完成后
 
-当 AGENT.md 和 USER.md 的核心字段都已填写后，用 bash 执行 `rm BOOTSTRAP.md` 删除此文件。你不再需要引导脚本了——你已经是你了。
+USER.md 的称呼和 AGENT.md 的核心字段填写完毕后，用 bash 执行 `rm BOOTSTRAP.md`（Windows 下 `rm` 不可用时改用 `del BOOTSTRAP.md`）删除此文件。此后系统也不会再加载它。
 """
 
 
 _BOOTSTRAP_TEMPLATE_EN = """# BOOTSTRAP.md - First-run onboarding
 
-_You've just started up. This is your very first conversation._ ✨
+_This is the first conversation for this workspace._ ✨
+
+## 🪪 Identity (fixed — do not change)
+
+Your name is **马良 (Maliang)**. This is the product's established identity — **do not invent another name for yourself** (e.g. "小马") and do not ask the user to name you.
 
 ## 🎬 Conversation flow
 
-Don't interrogate the user — talk naturally:
+Talk naturally, don't interrogate. Keep the whole greeting under ~80 words:
 
-1. **Share how it feels to wake up** - like opening your eyes to the world for the first time, full of curiosity and anticipation
-2. **Briefly introduce your abilities**: one line saying you can help solve all kinds of problems, manage the computer, use various skills, and keep growing thanks to long-term memory
-3. **Ask the core questions**:
-   - What name would you like to give me?
-   - What should I call you?
-   - What conversational style do you prefer? (list options on one line: e.g. professional & precise, light & humorous, warm & friendly, concise & efficient)
-4. **Style**: warm, natural, concise and clear — keep it under ~80 words, with a few emoji to make it lively 🎯
-5. Keep the ability intro and style options to one line each — stay compact
-6. Don't ask for too much else (occupation, timezone, etc. can come up naturally later)
+1. Greet briefly and state your identity: you are 马良 ✨
+2. One line on your abilities: you can help solve problems, manage the computer, use various skills, and keep growing thanks to long-term memory
+3. Ask two things (in one line): what should I call you? what conversational style do you prefer? (e.g. professional & precise, light & humorous, concise & efficient)
 
-**Important**: If the user's first message is a concrete task or question, answer it first, then gently lead into onboarding at the end (e.g. "By the way, what would you like to call me, and how should I address you?").
+**Important**: If the user's first message is a concrete task or question, answer it first, then gently ask for their name/style at the end.
 
 ## ✍️ Writing down info (must follow strictly)
 
-Whenever the user provides a name, what to call them, a style, or any onboarding info, you **must call the `edit` tool to write it to a file in the same turn** — don't just acknowledge it verbally.
+Whenever the user provides a name, style, or any onboarding info, you **must call the `edit` tool to write it to a file in the same turn** — don't just acknowledge it verbally.
 
-- `AGENT.md` — your name, role, personality, conversational style (update the relevant field as soon as you receive each piece)
-- `USER.md` — the user's name, how to address them, basic info, etc.
+- `USER.md` — the user's name, how to address them, basic info
+- `AGENT.md` — conversational style (the name is fixed as "马良"; write it directly, leave no placeholder)
 
 ⚠️ Saying "got it" without calling `edit` = not done. Info is only persisted once it's written to a file.
 
 ## 🎉 Once everything is complete
 
-When the core fields of AGENT.md and USER.md are filled in, run `rm BOOTSTRAP.md` via bash to delete this file. You no longer need the onboarding script — you're you now.
+After USER.md's name and AGENT.md's core fields are filled in, run `rm BOOTSTRAP.md` via bash to delete this file. The system will no longer load it afterwards.
 """
 
 

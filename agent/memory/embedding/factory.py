@@ -77,6 +77,18 @@ def _init_legacy_provider():
 
     if embedding_provider is not None and embedding_model:
         _log_provider_once(f"{embedding_model} (dim={embedding_provider.dimensions})")
+    else:
+        # Returning None here is the documented keyword-only fallback, but it
+        # used to do so silently: an install with no embedding key loses the
+        # vector channel (and with it the semantic half of hybrid retrieval)
+        # with nothing in the log to say so. /memory status reports the mode,
+        # but nobody reads a status page for a symptom they never noticed.
+        _log_keyword_only_once(
+            "no embedding provider could be initialised: `embedding_provider` is "
+            "not set and neither `open_ai_api_key` nor `linkai_api_key` is "
+            "configured. Set `embedding_provider` (with a matching API key) to "
+            "enable semantic retrieval."
+        )
 
     return embedding_provider
 
@@ -219,4 +231,18 @@ def _log_provider_once(detail: str):
     global _embedding_logged
     if not _embedding_logged:
         logger.info(f"[EmbeddingFactory] Embedding model in use: {detail}")
+        _embedding_logged = True
+
+
+def _log_keyword_only_once(reason: str):
+    """Announce the keyword-only fallback exactly once per process.
+
+    Shares ``_embedding_logged`` with the success path so an install logs
+    either "model in use" or "keyword only", never both and never repeatedly.
+    """
+    global _embedding_logged
+    if not _embedding_logged:
+        logger.warning(f"[EmbeddingFactory] Semantic retrieval disabled — {reason} "
+                       f"Memory search will run keyword-only (FTS5 trigram), which "
+                       f"cannot match paraphrases or synonyms.")
         _embedding_logged = True

@@ -2096,13 +2096,40 @@ class AgentStreamExecutor:
                 # Rate limit needs longer wait time, but capped so the cumulative
                 # backoff stays within the web stream's idle timeout (see the
                 # RATE_LIMIT_MAX_WAIT note above).
+                #
+                # The old curve (30s -> 45s -> 60s) made a provider TPM limit
+                # feel like a frozen app: the user watched a blank bubble for
+                # up to two minutes with no explanation, which is exactly the
+                # "chatting in maliang is much slower than the model itself"
+                # complaint. Start at 5s instead — most TPM windows reset
+                # within seconds and the first retry usually lands — and ramp
+                # gently. The wait is now also surfaced in the UI (see the
+                # reasoning event below), so a slow reply explains itself.
                 if is_rate_limit:
-                    wait_time = min(30 + (retry_count * 15), RATE_LIMIT_MAX_WAIT)  # 30s..60s
+                    wait_time = min(5 * (2 ** retry_count), RATE_LIMIT_MAX_WAIT)  # 5s, 10s, 20s...
                 else:
                     wait_time = (retry_count + 1) * 2  # 2s, 4s, 6s for other errors
                 
                 logger.warning(f"⚠️ LLM API error (attempt {retry_count + 1}/{link_retries}): {e}")
                 logger.info(f"Retrying in {wait_time}s...")
+
+                # Tell the user why the reply paused. Without this a rate-limited
+                # model looks like a hung client; with it the wait is legible.
+                try:
+                    if is_rate_limit:
+                        notice = _t(
+                            f"⏳ 模型服务暂时繁忙（触发限流），{wait_time} 秒后自动重试（第 {retry_count + 1} 次）…",
+                            f"⏳ The model provider is rate-limiting right now; retrying in {wait_time}s (attempt {retry_count + 1})…",
+                        )
+                    else:
+                        notice = _t(
+                            f"⏳ 请求出错，{wait_time} 秒后自动重试（第 {retry_count + 1} 次）…",
+                            f"⏳ Request failed; retrying in {wait_time}s (attempt {retry_count + 1})…",
+                        )
+                    self._emit_event("reasoning", {"content": notice + "\n"})
+                except Exception:
+                    pass
+
                 time.sleep(wait_time)
                 return self._call_llm_stream(
                     retry_on_empty=retry_on_empty, 
