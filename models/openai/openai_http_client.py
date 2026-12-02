@@ -413,6 +413,108 @@ class OpenAIHTTPClient:
             stream=False,
         )
 
+    def list_models(
+        self,
+        *,
+        api_key: Optional[str] = None,
+        api_base: Optional[str] = None,
+        timeout: Optional[float] = 10.0,
+    ) -> Optional[Dict[str, Any]]:
+        """GET /models — capability metadata, when the gateway serves it.
+
+        Many OpenAI-compatible gateways (OpenRouter pattern) publish per-model
+        metadata: context length, modalities, tool-calling support. Numeric
+        access-point id gateways (e.g. Tianshu) typically do not and answer
+        404 — the caller treats any failure as "no metadata available" and
+        keeps the user's catalog values, so this never raises.
+
+        Returns the parsed JSON body, or None when the endpoint is missing /
+        errors / returns a non-list payload.
+        """
+        try:
+            resp = _shared_session().get(
+                f"{(api_base or self.api_base).rstrip('/')}/models",
+                headers=self._build_headers(api_key, None),
+                timeout=timeout if timeout is not None else self.timeout,
+                proxies=self.proxies,
+            )
+        except Exception:
+            return None
+        if resp.status_code >= 400:
+            return None
+        try:
+            data = resp.json()
+        except ValueError:
+            return None
+        if not isinstance(data, dict) or not isinstance(data.get("data"), list):
+            return None
+        return data
+
+    @staticmethod
+    def model_capabilities_from_models_response(models_response, model_name) -> Optional[Dict[str, Any]]:
+        """Extract catalog-compatible capabilities for ``model_name`` from a
+        :meth:`list_models` response.
+
+        Maps the OpenRouter-style metadata shape onto the fields the model
+        catalog understands (``capabilities`` tags + ``context_window``):
+
+        - ``context_length`` / ``context_size`` -> ``context_window``
+        - ``modalities`` / ``architecture.input_modalities`` containing
+          "image" -> the ``vision`` tag
+        - ``supported_parameters`` / ``capabilities.tool_calling`` -> ignored
+          (the catalog has no tool-calling tag; agent tool calling is always
+          attempted and gated by runtime errors)
+
+        Returns None when the gateway carries no entry (or no useful metadata)
+        for the model, so callers know nothing was learned.
+        """
+        if not isinstance(models_response, dict):
+            return None
+        target = (model_name or "").strip()
+        if not target:
+            return None
+        entry = None
+        for item in models_response.get("data") or []:
+            if isinstance(item, dict) and str(item.get("id") or "").strip() == target:
+                entry = item
+                break
+        if entry is None:
+            return None
+
+        caps: list = []
+        context_window = None
+
+        # Context length: OpenRouter uses context_length; some gateways use
+        # context_size or max_context_tokens.
+        for key in ("context_length", "context_size", "max_context_tokens"):
+            value = entry.get(key)
+            if isinstance(value, (int, float)) and value > 0:
+                context_window = int(value)
+                break
+
+        # Modalities -> vision tag. Two shapes: flat "modalities" list and
+        # OpenRouter's architecture.input_modalities.
+        modalities = entry.get("modalities")
+        if not isinstance(modalities, list):
+            arch = entry.get("architecture")
+            modalities = arch.get("input_modalities") if isinstance(arch, dict) else None
+        if isinstance(modalities, list):
+            mods = [str(m).strip().lower() for m in modalities]
+            if "image" in mods:
+                caps.append("vision")
+
+        if not caps and context_window is None:
+            return None
+        result: Dict[str, Any] = {"name": target}
+        if caps:
+            if "text" not in caps:
+                caps.insert(0, "text")
+            result["capabilities"] = caps
+        if context_window is not None:
+            result["context_window"] = context_window
+        return result
+
+
     def images_generate(
         self,
         *,

@@ -434,14 +434,24 @@ class AgentStreamExecutor:
         Stays empty for runs that allow silence, so a scheduled task whose
         notify condition wasn't met delivers nothing instead of an apology
         addressed to a user who never asked anything.
+
+        For user-facing runs the message is honest about what happened: the
+        model answered with nothing (an upstream gateway problem, typically),
+        retries with backoff were already made, and any fallback models were
+        also tried — rather than a vague "please rephrase" that sends the user
+        hunting for a wording problem that does not exist.
         """
         if self.allow_empty_response:
             logger.info("[Agent] Empty response kept as-is (silence allowed for this run)")
             return ""
         logger.info("Generated fallback response for empty LLM output")
         return _t(
-            "抱歉，我暂时无法生成回复。请尝试换一种方式描述你的需求，或稍后再试。",
-            "Sorry, I can't generate a reply right now. Please try rephrasing your request, or try again later.",
+            "抱歉，模型服务本次没有返回任何内容（已自动重试多次仍未成功，这通常是模型服务端临时故障，"
+            "与你的提问方式无关）。请稍等片刻后重新发送消息重试。",
+            "Sorry, the model service returned no content this time (automatic retries "
+            "also came back empty — this is usually a temporary upstream outage, not "
+            "something about how your request was phrased). Please wait a moment and "
+            "send your message again.",
         )
 
     @staticmethod
@@ -2172,9 +2182,11 @@ class AgentStreamExecutor:
                     f"(primary + fallback chain): {detail}"
                 )
                 raise Exception(_t(
-                    "抱歉，主模型与全部兜底模型均调用失败，请检查模型配置或供应商状态。",
-                    "Sorry, the main model and every fallback model failed. "
-                    "Please check your model configuration or provider status.",
+                    "抱歉，主模型与全部备用模型均自动重试后仍调用失败（多为模型服务端临时故障，"
+                    "与提问方式无关）。请检查模型配置或稍后重试。",
+                    "Sorry, the main model and every fallback model failed even after "
+                    "automatic retries (usually a temporary upstream outage). Please "
+                    "check your model configuration or try again later.",
                 ) + f"\n{detail}")
 
             if retry_count >= max_retries:
@@ -2270,28 +2282,86 @@ class AgentStreamExecutor:
                 "arguments": arguments
             })
 
-        # Check for empty response and retry once if enabled
-        if retry_on_empty and not full_content and not tool_calls:
+        # Check for empty response and retry if enabled.
+        #
+        # Gateway outage windows (e.g. a proxy answering HTTP 200 with an empty
+        # SSE stream) cluster in time — observed bursts several seconds wide —
+        # and an immediate same-second retry lands in the same window, so the
+        # old single-shot retry converted one failure into a guaranteed one.
+        # Back off exponentially across up to three attempts (1s/3s/8s): the
+        # first retry catches a transient blip, the later ones outlast a short
+        # window. The budget is carried in ``retry_count`` (already threaded
+        # through the recursion) so a caller that disabled retries still gets
+        # exactly one attempt.
+        EMPTY_RESPONSE_BACKOFF_SECONDS = (1, 3, 8)
+        if (retry_on_empty and not full_content and not tool_calls
+                and not self.allow_empty_response):
             steer_inbox = getattr(self, "steer_inbox", None)
             if steer_inbox is not None and steer_inbox.has_pending():
                 logger.info("[Agent] steer pending after stream, skipping empty retry")
                 return full_content, [], "steered"
-            logger.warning(f"⚠️  LLM returned empty response (stop_reason: {stop_reason}), retrying once...")
+            attempt = min(retry_count, len(EMPTY_RESPONSE_BACKOFF_SECONDS) - 1)
+            wait = EMPTY_RESPONSE_BACKOFF_SECONDS[attempt]
+            remaining = len(EMPTY_RESPONSE_BACKOFF_SECONDS) - retry_count
+            if remaining > 0:
+                logger.warning(
+                    f"⚠️  LLM returned empty response (stop_reason: {stop_reason}), "
+                    f"retrying in {wait}s ({remaining} "
+                    f"{'attempt' if remaining == 1 else 'attempts'} left)..."
+                )
+                # Tell the user why the reply paused instead of showing a blank
+                # bubble while the backoff runs.
+                try:
+                    self._emit_event("reasoning", {"content": _t(
+                        f"⏳ 模型返回了空响应，{wait} 秒后自动重试（剩余 {remaining} 次）…\n",
+                        f"⏳ The model returned an empty response; retrying in {wait}s "
+                        f"({remaining} {'attempt' if remaining == 1 else 'attempts'} left)…\n",
+                    )})
+                except Exception:
+                    pass
+                time.sleep(wait)
+                # retry_count increments so the next empty stream waits longer
+                # (3s, then 8s) and the budget eventually runs out.
+                return self._call_llm_stream(
+                    retry_on_empty=True,
+                    retry_count=retry_count + 1,
+                    max_retries=max_retries,
+                    _overflow_stage=_overflow_stage,
+                    _on_fallback=_on_fallback,
+                    _exhausted=_exhausted,
+                )
+            logger.warning(
+                "[Agent] LLM empty response persists after backoff retries "
+                f"({len(EMPTY_RESPONSE_BACKOFF_SECONDS)} attempts); "
+                "trying the fallback chain before giving up"
+            )
+            # The primary answered HTTP 200 with nothing three times in a row:
+            # a provider outage window, not a model quirk. A backup model on a
+            # different provider can answer right now, so walk the chain —
+            # same escalation the API-error path uses — before failing the
+            # turn. One attempt per link (the API-error path's budget rule).
+            if not _on_fallback and self._switch_to_fallback(
+                fallback_reason="persistent empty response"
+            ):
+                self._emit_event("model_fallback", {
+                    "reason": "persistent empty response",
+                    "model": getattr(self.model, "model", ""),
+                })
+                return self._call_llm_stream(
+                    retry_on_empty=True,     # the link gets its own backoff budget
+                    retry_count=0,
+                    max_retries=max_retries,
+                    _overflow_stage=_overflow_stage,
+                    _on_fallback=True,
+                    _exhausted=_exhausted,
+                )
             self._emit_event("message_end", {
                 "content": "",
                 "tool_calls": [],
                 "empty_retry": True,
                 "stop_reason": stop_reason
             })
-            # Retry without retry flag to avoid infinite loop
-            return self._call_llm_stream(
-                retry_on_empty=False, 
-                retry_count=retry_count,
-                max_retries=max_retries,
-                _overflow_stage=_overflow_stage,
-                _on_fallback=_on_fallback,
-                _exhausted=_exhausted,
-            )
+            return "", [], stop_reason
 
         # Filter full_content one more time (in case tags were split across chunks)
         full_content = self._filter_think_tags(full_content)

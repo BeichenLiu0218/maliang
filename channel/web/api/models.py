@@ -2241,19 +2241,88 @@ class ModelsHandler:
     def _handle_save_catalog(self, data: dict) -> str:
         """Replace one provider's model catalog wholesale (empty list -> back
         to presets). Metadata-only: no bridge reset needed, the budget and
-        max_output_tokens resolution read the catalog per call."""
+        max_output_tokens resolution read the catalog per call.
+
+        Before persisting, a gateway that serves GET /models with capability
+        metadata (OpenRouter pattern) gets probed once: entries the user left
+        without capabilities/context_window are filled from it, so a numeric
+        access-point id whose vision support or context length is undocumented
+        locally still lands correctly. The probe never fails the save — an
+        endpoint without /models (404) or a slow one simply keeps user values
+        as-is."""
         provider_id = (data.get("provider_id") or "").strip()
         if not provider_id:
             return json.dumps({"status": "error", "message": "provider_id is required"})
         if provider_id not in PROVIDER_MODELS and not provider_id.startswith("custom:"):
             return json.dumps({"status": "error", "message": f"unknown provider: {provider_id}"})
         try:
+            incoming = data.get("models")
+            if incoming:
+                incoming = self._fill_catalog_from_gateway(provider_id, incoming)
             entries = model_catalog.save_catalog(
-                provider_id, data.get("models"), data.get("hidden"))
+                provider_id, incoming, data.get("hidden"))
         except ValueError as e:
             return json.dumps({"status": "error", "message": str(e)})
         logger.info(f"[ModelsHandler] catalog saved: provider={provider_id} models={len(entries)}")
         return json.dumps({"status": "success", "provider_id": provider_id, "models": entries})
+
+    def _fill_catalog_from_gateway(self, provider_id: str, entries) -> list:
+        """Fill missing capabilities / context_window from the gateway's
+        /models metadata, for the OpenAI-compatible catalog providers
+        (tianshu / changan_huoshan) and custom providers that carry a real
+        api key + base. Best-effort: any problem returns the entries as-is."""
+        try:
+            from models.custom_provider import (
+                OPENAI_COMPAT_CATALOG_PROVIDERS, resolve_custom_credentials,
+                parse_custom_bot_type,
+            )
+            from models.openai.openai_http_client import OpenAIHTTPClient
+
+            if provider_id in OPENAI_COMPAT_CATALOG_PROVIDERS:
+                key_field, base_field, default_base = OPENAI_COMPAT_CATALOG_PROVIDERS[provider_id]
+                api_key = conf().get(key_field) or ""
+                api_base = (conf().get(base_field) or "").strip() or default_base
+            elif provider_id.startswith("custom:"):
+                api_key, api_base, _ = resolve_custom_credentials(provider_id)
+            else:
+                return entries  # preset vendors: their metadata is code-side
+            if not api_key or not api_base:
+                return entries
+
+            client = OpenAIHTTPClient(api_key=api_key, api_base=api_base)
+            models_response = client.list_models()
+            if not models_response:
+                return entries
+
+            filled = 0
+            out = []
+            for entry in entries:
+                if not isinstance(entry, dict):
+                    out.append(entry)
+                    continue
+                needs_fill = not entry.get("capabilities") and not entry.get("context_window")
+                if needs_fill:
+                    meta = OpenAIHTTPClient.model_capabilities_from_models_response(
+                        models_response, entry.get("name"))
+                    if meta:
+                        merged = dict(entry)
+                        if meta.get("capabilities"):
+                            merged["capabilities"] = meta["capabilities"]
+                        if meta.get("context_window"):
+                            merged["context_window"] = meta["context_window"]
+                        out.append(merged)
+                        filled += 1
+                        continue
+                out.append(entry)
+            if filled:
+                logger.info(
+                    f"[ModelsHandler] gateway metadata filled {filled}/{len(entries)} "
+                    f"catalog entries for {provider_id}"
+                )
+            return out
+        except Exception as e:
+            logger.debug(f"[ModelsHandler] gateway metadata probe skipped: {e}")
+            return entries
 
     def _handle_set_capability(self, data: dict) -> str:
         capability = (data.get("capability") or "").strip()
