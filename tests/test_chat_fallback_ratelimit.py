@@ -138,8 +138,10 @@ class TestRateLimitWithoutABackup:
         with pytest.raises(Exception):
             executor._call_llm_stream(retry_on_empty=False)
 
-        # 30s, 45s, 60s — the pre-existing backoff, untouched.
-        assert slept == [30, 45, 60]
+        # 5s, 10s, 20s — the gentler curve: most TPM windows reset within
+        # seconds and the wait is surfaced in the UI, so the old 30/45/60
+        # ladder (a two-minute blank bubble) is no longer the contract.
+        assert slept == [5, 10, 20]
 
 
 class TestOtherErrorsAreUnaffected:

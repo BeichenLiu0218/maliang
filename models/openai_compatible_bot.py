@@ -47,6 +47,27 @@ class OpenAICompatibleBot:
             return True
         return False
 
+    @staticmethod
+    def _validate_model_name(model_name) -> str:
+        """Pre-flight check of the model name before it reaches the gateway.
+
+        Gateways that address models by opaque IDs (numeric access-point ids
+        like "13741") reject an empty or malformed id with a confusing
+        gateway-side error — or worse, a 200 empty stream — after the request
+        has already made the round trip. Failing here turns that into an
+        immediate, local, actionable error and keeps the junk request off the
+        wire. Whitespace-only or non-string names fail; any non-empty string
+        passes (model namespaces legitimately contain letters, digits, ":",
+        "/", "-", "." and "_", so no stricter shape is imposed).
+        """
+        if not isinstance(model_name, str) or not model_name.strip():
+            raise ValueError(
+                "Model name is empty or invalid — set a model in the model "
+                "settings before chatting. "
+                f"(got: {model_name!r})"
+            )
+        return model_name.strip()
+
     def get_api_config(self):
         """
         Get API configuration for this bot.
@@ -114,6 +135,9 @@ class OpenAICompatibleBot:
             
             # Build request parameters
             model_name = kwargs.get("model", api_config.get('model', 'gpt-5.4'))
+            # Pre-flight: an empty/invalid model id fails here, locally, with an
+            # actionable message — before the request reaches the gateway.
+            model_name = self._validate_model_name(model_name)
 
             # Models like gpt-6-astra only support tool calling via the Responses
             # API (Chat Completions rejects tools with a non-"none" reasoning
