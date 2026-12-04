@@ -8,7 +8,7 @@ import { notifyRunDone } from '../lib/taskNotify'
 import { parseAttachmentMarkers } from '../lib/fileKind'
 import { handoffPayload } from '../lib/handoff'
 import { t } from '../i18n'
-import type { Artifact, ChatMessage, MessageStep, Attachment, StreamEvent, HistoryMessage, AgentBadge, ContextUsage } from '../types'
+import type { Artifact, ChatMessage, MessageStep, Attachment, StreamEvent, HistoryMessage, AgentBadge, ContextUsage, TaskItem } from '../types'
 
 // Result of a synchronous context compaction (mirrors the backend payload).
 export interface CompactResult {
@@ -29,10 +29,27 @@ interface SessionRuntime {
   messages: ChatMessage[]
   isStreaming: boolean
   requestId: string | null
+  // Live run progress: wall-clock start time, agent turn count and the
+  // activity line ("running tool X") shown in the run status bar.
+  runStartedAt: number | null
+  runTurn: number
+  runActivity: string
+  // Task axis maintained by the agent's task_plan tool: what is done, what is
+  // in progress and what is still pending, rendered as a live timeline.
+  runTasks: TaskItem[]
   // history pagination
   historyPage: number
   historyHasMore: boolean
   historyLoaded: boolean
+}
+
+/** A message typed while a turn was running: shown with a queue badge, then
+ *  auto-sent (oldest first) once the session goes idle. */
+interface QueuedSend {
+  id: string
+  text: string
+  attachments: Attachment[]
+  display?: string
 }
 
 interface ChatState {
@@ -40,6 +57,11 @@ interface ChatState {
 
   getSession: (sid: string) => SessionRuntime
   ensureSession: (sid: string) => void
+
+  /** Queue a message while a run is active; it auto-sends when idle. */
+  queueSend: (sid: string, text: string, attachments: Attachment[], display?: string) => void
+  /** Drop every queued message of a session (used by cancel). */
+  clearQueued: (sid: string) => void
 
   /** `display` is shown for the turn instead of `text`, which the agent still gets. */
   send: (sid: string, text: string, attachments: Attachment[], display?: string) => Promise<void>
@@ -66,14 +88,58 @@ interface ChatState {
 // EventSource instances kept outside the store (not serializable).
 const streams: Record<string, EventSource> = {}
 
+// Per-session FIFO of messages typed while a turn was running. Lives outside
+// the store for the same reason as `streams`.
+const queuedSends: Record<string, QueuedSend[]> = {}
+
+let flushTimer: ReturnType<typeof setTimeout> | null = null
+/** Send every queued message of *sid* (oldest first) once it goes idle.
+ *  Re-armed on a small delay so a just-finished turn has fully settled
+ *  (history reload, title generation) before the next one starts. */
+function flushQueuedFor(sid: string) {
+  if (useChatStore.getState().sessions[sid]?.isStreaming) return
+  const queue = queuedSends[sid]
+  if (!queue?.length) return
+  const next = queue.shift()
+  if (!next) return
+  // The queued bubble loses its badge and becomes a real user message the
+  // moment it is actually sent.
+  updateQueuedBubble(sid, next.id)
+  if (flushTimer) clearTimeout(flushTimer)
+  flushTimer = setTimeout(() => {
+    flushTimer = null
+    void useChatStore.getState().send(sid, next.text, next.attachments, next.display)
+  }, 400)
+}
+
+/** Turn a queued placeholder bubble into a regular user message. */
+function updateQueuedBubble(sid: string, messageId: string) {
+  const set = useChatStore.setState
+  set((st) => {
+    const cur = st.sessions[sid]
+    if (!cur) return {}
+    return {
+      sessions: {
+        ...st.sessions,
+        [sid]: { ...cur, messages: cur.messages.map((m) => (m.id === messageId ? { ...m, queued: undefined } : m)) },
+      },
+    }
+  })
+}
+
 type StreamWaiter = { promise: Promise<void>; resolve: () => void }
 const streamWaiters: Record<string, StreamWaiter> = {}
 
 function notifySessionIdle(sid: string) {
   const waiter = streamWaiters[sid]
-  if (!waiter) return
+  if (!waiter) {
+    // No one is waiting, but queued messages may be: kick the queue.
+    flushQueuedFor(sid)
+    return
+  }
   delete streamWaiters[sid]
   waiter.resolve()
+  flushQueuedFor(sid)
 }
 
 /** Resolves when this session is no longer streaming (or immediately if idle). */
@@ -105,6 +171,10 @@ const EMPTY: SessionRuntime = {
   messages: [],
   isStreaming: false,
   requestId: null,
+  runStartedAt: null,
+  runTurn: 0,
+  runActivity: '',
+  runTasks: [],
   historyPage: 0,
   historyHasMore: false,
   historyLoaded: false,
@@ -176,6 +246,24 @@ function summarizeArgs(args?: Record<string, unknown>): string {
     .map(([key, value]) => `${key}=${typeof value === 'object' ? JSON.stringify(value) : String(value)}`)
     .join(', ')
   return joined.length > SUBSTEP_ARGS_CHARS ? joined.slice(0, SUBSTEP_ARGS_CHARS) + '…' : joined
+}
+
+/** One-line "what is the run doing right now" for the run status bar:
+ *  the tool name plus its most meaningful argument (command / path / query). */
+function summarizeToolActivity(tool?: string, args?: Record<string, unknown>): string {
+  if (!tool) return ''
+  const a = args || {}
+  const focus =
+    (typeof a.command === 'string' && a.command.trim()) ||
+    (typeof a.path === 'string' && a.path.trim()) ||
+    (typeof a.query === 'string' && a.query.trim()) ||
+    (typeof a.pattern === 'string' && a.pattern.trim()) ||
+    (typeof a.url === 'string' && a.url.trim()) ||
+    (typeof a.skill === 'string' && a.skill.trim()) ||
+    (typeof a.name === 'string' && a.name.trim()) ||
+    ''
+  const detail = focus ? `: ${focus.slice(0, 60)}` : ''
+  return `${tool}${detail}`
 }
 
 /**
@@ -444,7 +532,9 @@ export const useChatStore = create<ChatState>((set, get) => {
 
     // Mark the turn as complete: UI becomes interactive again immediately.
     const completeTurn = () => {
-      if (!detached()) patchSession(sid, { isStreaming: false, requestId: null })
+      if (!detached()) {
+        patchSession(sid, { isStreaming: false, requestId: null, runStartedAt: null, runTurn: 0, runActivity: '', runTasks: [] })
+      }
       // Every bubble the turn was spoken in, not just the one it started in.
       patchMessages(sid, (msgs) =>
         msgs.map((m) => (opened.has(m.id) ? { ...m, isStreaming: false } : m))
@@ -588,6 +678,15 @@ export const useChatStore = create<ChatState>((set, get) => {
           }))
           break
 
+        case 'turn_start':
+          patchSession(sid, { runTurn: data.turn || 0 })
+          break
+
+        // The agent's task_plan tool maintains the task axis; render it live.
+        case 'task_update':
+          patchSession(sid, { runTasks: data.items || [] })
+          break
+
         case 'tool_start':
           updateMsg(sid, speaking(), (m) => {
             // commit any reasoning into a thinking step
@@ -604,6 +703,8 @@ export const useChatStore = create<ChatState>((set, get) => {
             })
             return { ...m, steps, reasoning: '', content: '' }
           })
+          // The status bar shows what the run is doing right now.
+          patchSession(sid, { runActivity: summarizeToolActivity(data.tool, data.arguments) })
           break
 
         case 'tool_progress':
@@ -630,6 +731,9 @@ export const useChatStore = create<ChatState>((set, get) => {
                 : s
             ),
           }))
+          // This tool is done; the status bar falls back to "thinking" until
+          // the next tool call or text arrives.
+          patchSession(sid, { runActivity: '' })
           break
 
         // A tool call made inside a sub agent, filed under that sub agent's
@@ -826,6 +930,36 @@ export const useChatStore = create<ChatState>((set, get) => {
       if (!get().sessions[sid]) patchSession(sid, { ...EMPTY })
     },
 
+    queueSend: (sid, text, attachments, display) => {
+      const id = uid('user')
+      const entry: QueuedSend = { id, text, attachments, display }
+      ;(queuedSends[sid] ||= []).push(entry)
+      // A placeholder bubble right away: the user sees what they typed, with a
+      // "queued" badge, and it turns into a real message when its turn comes.
+      patchMessages(sid, (msgs) => [
+        ...msgs,
+        {
+          id,
+          role: 'user',
+          content: text,
+          display: display || undefined,
+          timestamp: Date.now() / 1000,
+          attachments: attachments.length ? attachments : undefined,
+          queued: true,
+        },
+      ])
+      // If the run finished between the UI check and now, start draining.
+      flushQueuedFor(sid)
+    },
+
+    clearQueued: (sid) => {
+      const queue = queuedSends[sid]
+      if (!queue?.length) return
+      const ids = new Set(queue.map((q) => q.id))
+      delete queuedSends[sid]
+      patchMessages(sid, (msgs) => msgs.filter((m) => !ids.has(m.id)))
+    },
+
     send: async (sid, text, attachments, display) => {
       const userMsg: ChatMessage = {
         id: uid('user'),
@@ -854,7 +988,7 @@ export const useChatStore = create<ChatState>((set, get) => {
         extras: speakerAgentId ? { agent_id: speakerAgentId } : undefined,
       }
       patchMessages(sid, (msgs) => [...msgs, userMsg, botMsg])
-      patchSession(sid, { isStreaming: true })
+      patchSession(sid, { isStreaming: true, runStartedAt: Date.now(), runTurn: 0, runActivity: '', runTasks: [] })
       useWorkspaceStore.getState().resetTurnArtifacts()
 
       try {
@@ -909,7 +1043,10 @@ export const useChatStore = create<ChatState>((set, get) => {
         }
         return [...msgs]
       })
-      patchSession(sid, { isStreaming: false, requestId: null })
+      patchSession(sid, { isStreaming: false, requestId: null, runStartedAt: null, runTurn: 0, runActivity: '', runTasks: [] })
+      // Stopping the run also cancels everything still waiting in the queue:
+      // the user asked the whole sequence to stop, not just this turn.
+      get().clearQueued(sid)
       notifySessionIdle(sid)
       delete streams[sid]
       try {
@@ -1085,6 +1222,7 @@ export const useChatStore = create<ChatState>((set, get) => {
     clearLocal: (sid) => {
       clearTimeout(followTimers[sid])
       delete followTimers[sid]
+      delete queuedSends[sid]
       const es = streams[sid]
       if (es) {
         es.close()

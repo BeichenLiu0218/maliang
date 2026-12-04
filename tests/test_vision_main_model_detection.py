@@ -25,8 +25,20 @@ def test_gateway_prefix_is_ignored_for_the_name_match(model):
     assert _vision(model)._main_bot_supports_vision(_Bot())
 
 
-def test_unknown_model_still_needs_a_declaration():
-    assert not _vision("my-gateway-model")._main_bot_supports_vision(_Bot())
+def test_unknown_model_probes_instead_of_refusing():
+    """Probe-and-learn: an opaque gateway model name (no catalog verdict, no
+    prefix hints) is allowed through as a live probe — the call itself is the
+    authority. A recent failed probe puts it back on the rejection path."""
+    assert _vision("my-gateway-model")._main_bot_supports_vision(_Bot())
+
+
+def test_failed_probe_rejects_until_catalog_changes(monkeypatch):
+    from agent.tools.vision import vision as vision_mod
+
+    tool = _vision("my-gateway-model")
+    monkeypatch.setattr(vision_mod, "_PROBE_FAILED_MODEL", "my-gateway-model")
+    monkeypatch.setattr(vision_mod, "_PROBE_FAILED_REV", vision_mod._catalog_revision())
+    assert not tool._main_bot_supports_vision(_Bot())
 
 
 def test_catalog_vision_tick_is_trusted_for_custom_models():

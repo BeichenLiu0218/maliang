@@ -1,6 +1,6 @@
 {
   "name": "maliang-desktop",
-  "version": "2.2.4",
+  "version": "2.2.5",
   "description": "maliang Desktop — 长安前瞻院桌面智能体助手",
   "main": "dist/main/index.js",
   "author": "长安前瞻院",
@@ -46,7 +46,7 @@
   },
   "build": {
     "appId": "com.changanqianzhan.maliang",
-    "productName": "maliang",
+    "productName": "maliangv1",
     "directories": {
       "output": "release"
     },

@@ -13,6 +13,7 @@ import {
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import MessageBubble from '../components/MessageBubble'
 import ChatInput, { type ChatInputHandle } from '../components/ChatInput'
+import TaskTimeline from '../components/TaskTimeline'
 import ChatTimeline from '../components/ChatTimeline'
 import { useTimelineStore } from '../store/timelineStore'
 import { TeamChatModal } from '../components/NewChatMenu'
@@ -84,6 +85,7 @@ const ChatPage: React.FC<ChatPageProps> = ({ baseUrl }) => {
 
   const session = useChatStore((s) => s.sessions[activeId])
   const send = useChatStore((s) => s.send)
+  const queueSend = useChatStore((s) => s.queueSend)
   const cancel = useChatStore((s) => s.cancel)
   const regenerate = useChatStore((s) => s.regenerate)
   const editUserMessage = useChatStore((s) => s.editUserMessage)
@@ -329,6 +331,13 @@ const ChatPage: React.FC<ChatPageProps> = ({ baseUrl }) => {
   const handleSend = useCallback(
     async (text: string, attachments: Attachment[], display?: string) => {
       const sid = activeId
+      // Mid-run messages join a per-session queue and auto-send when the turn
+      // finishes; the backend session queue serializes turns anyway.
+      const streaming = useChatStore.getState().sessions[sid]?.isStreaming ?? false
+      if (streaming) {
+        queueSend(sid, text, attachments, display)
+        return
+      }
       const isFirst = (useChatStore.getState().sessions[sid]?.messages.length ?? 0) === 0
       titlePendingRef.current = isFirst
       // Resolve the owner before the await: the title request must land in the
@@ -623,7 +632,9 @@ const ChatPage: React.FC<ChatPageProps> = ({ baseUrl }) => {
         )}
       </div>
 
-      <ChatInput
+      <TaskTimeline sessionId={activeId} />
+
+        <ChatInput
         onSend={handleSend}
         onNewChat={handleNewChat}
         onStop={handleStop}

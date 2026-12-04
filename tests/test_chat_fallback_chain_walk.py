@@ -57,6 +57,10 @@ def _executor(model, monkeypatch):
     monkeypatch.setattr(executor, "_is_thinking_enabled", lambda: False)
     # Never actually sleep — the point of these tests is the call sequence.
     monkeypatch.setattr("agent.protocol.agent_stream.time.sleep", lambda s: None)
+    # The sliding-window throttle carries process-wide state between tests
+    # and would really sleep once 10 calls accumulated; not under test here.
+    monkeypatch.setattr("agent.protocol.agent_stream._throttle_api_window",
+                        lambda: None)
     return executor
 
 
@@ -68,8 +72,8 @@ def _always_down(executor, error="provider is down (Status: 503)"):
 
 
 # The primary gets its own full retry budget before the chain is touched:
-# 1 attempt + max_retries (3) retries.
-PRIMARY_ATTEMPTS = 4
+# 1 attempt + max_retries (the company-API rate-limit profile, 10) retries.
+PRIMARY_ATTEMPTS = 11
 
 
 
@@ -118,7 +122,7 @@ class TestWalkingTheChain:
         with pytest.raises(Exception):
             executor._call_llm_stream(retry_on_empty=False, max_retries=3)
 
-        assert executor.model.calls == ["primary-model"] * PRIMARY_ATTEMPTS + ["backup-1"]
+        assert executor.model.calls == ["primary-model"] * 4 + ["backup-1"]
 
     def test_a_long_chain_is_walked_in_full(self, monkeypatch):
         """No cap: five links means five tries, not one."""

@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Copy, Check, ChartColumn, RefreshCw, Trash2, File as FileIcon, Folder, Sprout } from 'lucide-react'
+import { Copy, Check, ChartColumn, RefreshCw, Trash2, File as FileIcon, Folder, Sprout, Clock } from 'lucide-react'
 import type { ChatMessage, MessageUsage } from '../types'
 import { t, tf } from '../i18n'
 import apiClient from '../api/client'
@@ -170,6 +170,12 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
             <MentionText text={message.display || message.content} onAccent />
           </div>
         </div>
+        {message.queued && (
+          <div className="flex items-center gap-1 mt-0.5 text-[11px] text-content-tertiary">
+            <Clock size={11} />
+            {t('msg_queued')}
+          </div>
+        )}
         <div className="flex items-center gap-0.5 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">
           <span className="text-[11px] text-content-tertiary mr-1">{fmtTime(message.timestamp)}</span>
           {/* Edit entry hidden: editing a past question cascade-deletes all

@@ -222,6 +222,9 @@ export interface ChatMessage {
   error?: string
   /** request_id of a server-pushed (scheduler) message, used to dedupe polls. */
   pushRequestId?: string
+  /** A user message typed while a run was active: shown immediately with a
+   *  queue badge and auto-sent when the current turn finishes. */
+  queued?: boolean
 }
 
 export interface Attachment {
@@ -418,6 +421,8 @@ export interface ToolCall {
 export type StreamEventType =
   | 'delta'
   | 'reasoning'
+  | 'turn_start'
+  | 'task_update'
   | 'tool_retrieval'
   | 'tool_start'
   | 'tool_progress'
@@ -464,6 +469,10 @@ export interface StreamEvent {
   permission_denied?: boolean
   /** `tool_end`: the mode that refused the call. */
   permission_mode?: string
+  /** `turn_start`: which agent turn of the run has begun (1-based). */
+  turn?: number
+  /** `task_update`: the task axis maintained by the task_plan tool. */
+  items?: Array<{ id: string; content: string; status: 'pending' | 'in_progress' | 'completed' }>
   /** `error`: why the stream ended, e.g. `unknown_request` once the backend restarted. */
   reason?: string
   /** `subagent_step` event fields: which step of which card, and how it went. */

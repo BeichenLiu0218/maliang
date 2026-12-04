@@ -7,6 +7,7 @@ import contextvars
 import copy
 import json
 import re
+import threading
 import time
 from concurrent.futures import Future, ThreadPoolExecutor, wait
 from typing import List, Dict, Any, Optional, Callable, Tuple
@@ -68,6 +69,27 @@ _ACTIVE_RUN_MODELS: contextvars.ContextVar = contextvars.ContextVar(
 
 # Word-bounded so "4000" / "40096" are not read as HTTP 400.
 _RE_HTTP_400 = re.compile(r"\b400\b")
+
+# The restored-history interruption note (agent_initializer._interruption_note).
+# When a model's input is silently truncated past its budget, the note can end
+# up near the end of what it sees and get echoed back as the run's "answer".
+# Detecting the echo keeps a synthetic system note from being persisted as the
+# assistant's final reply.
+_INTERRUPTION_NOTE_PREFIX = "_(Interrupted: this reply stopped before it finished"
+
+
+def _is_interruption_note_echo(text: str) -> bool:
+    """True when *text* is (almost) the restored-history interruption note.
+
+    The echo may be the note verbatim or the note plus trailing tool-call
+    lines, so match on the distinctive opening marker rather than the whole
+    string. Ordinary answers that merely *mention* being interrupted are not
+    caught: the marker string itself never appears in normal prose.
+    """
+    if not text:
+        return False
+    stripped = text.strip()
+    return stripped.startswith(_INTERRUPTION_NOTE_PREFIX)
 
 _CONTEXT_OVERFLOW_MARKERS = (
     "context length exceeded", "maximum context length", "prompt is too long",
@@ -179,6 +201,71 @@ def _nonnegative_int(value: Any) -> int:
 # which without a cap crosses the web channel's 600s SSE idle timeout by the
 # 8th retry; capping each wait at 60s keeps the cumulative sleep in bounds.
 RATE_LIMIT_MAX_WAIT = 60  # seconds
+
+# Company API rate-limit profile: at most 10 requests per minute are allowed,
+# so retries pace at a fixed 6-second interval (10/min) instead of an
+# exponential curve that would burst against the same window it just tripped.
+RATE_LIMIT_RETRY_INTERVAL = 6   # seconds between attempts
+RATE_LIMIT_MAX_RETRIES = 10     # attempts within one retry sequence
+
+# Sliding-window throttle applied to EVERY model call (not just retries).
+# A multi-turn agent run issues one LLM request per tool round; a fast run
+# with quick tools can easily fire more than 10 in a minute even when each
+# individual call succeeds — and the gateway then starts killing streams
+# mid-response, which shows up as empty replies with stop_reason=None, not
+# as a 429. Throttling the call itself is the only place that can prevent
+# that: by the time the empty response arrives the window is already spent.
+_API_WINDOW_SECONDS = 60.0
+_API_WINDOW_MAX_CALLS = 10
+_api_call_timestamps: List[float] = []  # process-wide, all agent sessions
+# Parallel tool rounds fire one LLM call per worker thread (subagents run
+# their own agent loops in a ThreadPoolExecutor), and title generation runs
+# on yet another thread — without a lock, N concurrent threads all observe
+# len(window) < 10 before any of them appends and all pass through, which is
+# exactly how a 15-subagent burst blew the window to 28 entries in the logs
+# while the throttle reported "waiting 0.0s".
+_api_window_lock = threading.Lock()
+
+
+def _throttle_api_window() -> None:
+    """Sleep until this process's call rate fits 10 requests per 60 seconds.
+
+    Keeps the most recent timestamps in a module-level sliding window; the
+    agent loop calls this right before every model request. The check-then-
+    append is atomic under ``_api_window_lock``: concurrent callers queue on
+    the lock and each one re-evaluates the window after the previous holder
+    has registered its call, so a parallel burst is spread across the window
+    instead of racing through it.
+    """
+    with _api_window_lock:
+        now = time.monotonic()
+        # Drop timestamps that left the window.
+        while _api_call_timestamps and now - _api_call_timestamps[0] >= _API_WINDOW_SECONDS:
+            _api_call_timestamps.pop(0)
+        if len(_api_call_timestamps) < _API_WINDOW_MAX_CALLS:
+            _api_call_timestamps.append(now)
+            return
+        # Window full: wait until the oldest call leaves it. Other threads
+        # queue on the lock behind this one and may take the freed slot while
+        # this caller sleeps, so keep re-checking after every sleep until a
+        # slot is actually available. Each iteration sleeps only until the
+        # next timestamp leaves the window, so the loop always makes progress
+        # and terminates once the real clock advances past stale entries.
+        for _ in range(_API_WINDOW_MAX_CALLS + 1):
+            now = time.monotonic()
+            while _api_call_timestamps and now - _api_call_timestamps[0] >= _API_WINDOW_SECONDS:
+                _api_call_timestamps.pop(0)
+            if len(_api_call_timestamps) < _API_WINDOW_MAX_CALLS:
+                break
+            wait = _API_WINDOW_SECONDS - (now - _api_call_timestamps[0])
+            if wait <= 0:
+                break
+            logger.info(
+                f"⏳ API rate-limit pacing: {len(_api_call_timestamps)} calls in the "
+                f"last {_API_WINDOW_SECONDS:.0f}s, waiting {wait:.1f}s before the next"
+            )
+            time.sleep(wait)
+        _api_call_timestamps.append(now)
 
 
 # Once a trim is due, history is cut to this share of the token budget and of
@@ -1085,6 +1172,19 @@ class AgentStreamExecutor:
                 logger.info(f"[Agent] Turn {turn}")
                 self._emit_event("turn_start", {"turn": turn})
 
+                # Mid-run input-budget guard. _trim_messages runs ONCE before
+                # the loop (trimming mid-run would strip this run's tool_use/
+                # tool_result chains), but a long tool-heavy run keeps growing
+                # the context turn by turn — past the point where the gateway
+                # stops rejecting and starts silently truncating: the request
+                # still returns HTTP 200, yet the model never sees the system
+                # prompt and answers with whatever fragment it can parse
+                # (observed: it echoed a restored-history interruption note
+                # verbatim as its "final answer"). Compacting here reuses the
+                # overflow strategy, which preserves the run's tool chains by
+                # design (it only discards/compresses complete turns).
+                self._compact_if_over_budget()
+
                 # Call LLM (enable retry_on_empty for better reliability). Any
                 # loop hint injected by the previous tool turn was meant for
                 # this call only, so drop it as the call returns - success or
@@ -1188,6 +1288,45 @@ class AgentStreamExecutor:
                                 "steered": True,
                             })
                             continue
+                        # A final text that merely repeats the restored-history
+                        # interruption note is not an answer: the model saw the
+                        # note in its (over-budget, silently truncated) input
+                        # and echoed it back instead of doing the work. Treating
+                        # it as "done" would persist the note as this run's
+                        # reply and teach the NEXT run that it was interrupted —
+                        # the hallucinated "system cut me off" story the user
+                        # then saw. Ask for the real answer once; a second
+                        # echo falls through to the explicit-response path on
+                        # the next iteration.
+                        if assistant_msg and _is_interruption_note_echo(assistant_msg):
+                            logger.warning(
+                                "[Agent] Model echoed the interruption note as its "
+                                "final answer — ignoring and requesting the real reply"
+                            )
+                            self.messages.append({
+                                "role": "user",
+                                "content": [{
+                                    "type": "text",
+                                    "text": self._explicit_response_prompt(),
+                                }],
+                            })
+                            assistant_msg, tool_calls, stop_reason = self._call_llm_stream(
+                                retry_on_empty=False
+                            )
+                            final_response = assistant_msg
+                            if tool_calls:
+                                logger.info(
+                                    "[Agent] Note-echo retry returned tool_calls, continuing"
+                                )
+                                self._emit_event("turn_end", {
+                                    "turn": turn,
+                                    "has_tool_calls": True,
+                                    "tool_count": len(tool_calls),
+                                    "stop_reason": stop_reason,
+                                })
+                                continue
+                            if not assistant_msg:
+                                final_response = self._empty_response_fallback()
                         logger.debug(f"✅ Done (no tool calls, stop_reason={stop_reason or 'none'})")
                         self._emit_event("turn_end", {
                             "turn": turn,
@@ -1669,7 +1808,8 @@ class AgentStreamExecutor:
             logger.warning(f"[Agent] chat fallback unavailable: {e}")
             return False
 
-    def _call_llm_stream(self, retry_on_empty=True, retry_count=0, max_retries=3,
+    def _call_llm_stream(self, retry_on_empty=True, retry_count=0,
+                         max_retries=RATE_LIMIT_MAX_RETRIES,
                          _overflow_stage: int = 0,
                          _on_fallback: bool = False,
                          _exhausted: Optional[List[str]] = None) -> Tuple[str, List[Dict], Optional[str]]:
@@ -1679,7 +1819,8 @@ class AgentStreamExecutor:
         Args:
             retry_on_empty: Whether to retry once if empty response is received
             retry_count: Current retry attempt (internal use)
-            max_retries: Maximum number of retries for API errors
+            max_retries: Maximum number of retries for API errors (default: the
+                company-API rate-limit profile, 10 attempts at 6-second intervals)
             _overflow_stage: Context-overflow recovery escalation level (internal):
                 0 = first hit, 1 = after aggressive trim, 2 = after hard compaction.
             _on_fallback: Whether this attempt is already running on a fallback
@@ -1754,6 +1895,15 @@ class AgentStreamExecutor:
         )
 
         self._emit_event("message_start", {"role": "assistant"})
+
+        # Pace every model call to the company API's 10 req/min window. This
+        # must happen before the request is sent: a stream the gateway kills
+        # for exceeding the rate arrives as an empty response, which no amount
+        # of retrying afterwards can fix (each retry spends another slot).
+        try:
+            _throttle_api_window()
+        except Exception as e:
+            logger.debug(f"[Agent] api throttle skipped: {e}")
 
         # Streaming response
         full_content = ""
@@ -2103,20 +2253,12 @@ class AgentStreamExecutor:
                             and retry_count < link_retries)
 
             if should_retry:
-                # Rate limit needs longer wait time, but capped so the cumulative
-                # backoff stays within the web stream's idle timeout (see the
-                # RATE_LIMIT_MAX_WAIT note above).
-                #
-                # The old curve (30s -> 45s -> 60s) made a provider TPM limit
-                # feel like a frozen app: the user watched a blank bubble for
-                # up to two minutes with no explanation, which is exactly the
-                # "chatting in maliang is much slower than the model itself"
-                # complaint. Start at 5s instead — most TPM windows reset
-                # within seconds and the first retry usually lands — and ramp
-                # gently. The wait is now also surfaced in the UI (see the
-                # reasoning event below), so a slow reply explains itself.
+                # Company API allows at most 10 requests per minute, so a
+                # 429 is paced at a fixed 6-second interval (10/min) — an
+                # exponential curve would burst against the very window that
+                # just tripped. Other retryable errors keep the short ramp.
                 if is_rate_limit:
-                    wait_time = min(5 * (2 ** retry_count), RATE_LIMIT_MAX_WAIT)  # 5s, 10s, 20s...
+                    wait_time = RATE_LIMIT_RETRY_INTERVAL
                 else:
                     wait_time = (retry_count + 1) * 2  # 2s, 4s, 6s for other errors
                 
@@ -2128,8 +2270,8 @@ class AgentStreamExecutor:
                 try:
                     if is_rate_limit:
                         notice = _t(
-                            f"⏳ 模型服务暂时繁忙（触发限流），{wait_time} 秒后自动重试（第 {retry_count + 1} 次）…",
-                            f"⏳ The model provider is rate-limiting right now; retrying in {wait_time}s (attempt {retry_count + 1})…",
+                            f"⏳ 触发模型服务限流（API 每分钟最多 10 次），每 {RATE_LIMIT_RETRY_INTERVAL} 秒重试一次，第 {retry_count + 1}/{RATE_LIMIT_MAX_RETRIES} 次…",
+                            f"⏳ Rate limited (API allows 10 requests/min); retrying every {RATE_LIMIT_RETRY_INTERVAL}s, attempt {retry_count + 1}/{RATE_LIMIT_MAX_RETRIES}…",
                         )
                     else:
                         notice = _t(
@@ -2284,16 +2426,17 @@ class AgentStreamExecutor:
 
         # Check for empty response and retry if enabled.
         #
-        # Gateway outage windows (e.g. a proxy answering HTTP 200 with an empty
-        # SSE stream) cluster in time — observed bursts several seconds wide —
-        # and an immediate same-second retry lands in the same window, so the
-        # old single-shot retry converted one failure into a guaranteed one.
-        # Back off exponentially across up to three attempts (1s/3s/8s): the
-        # first retry catches a transient blip, the later ones outlast a short
-        # window. The budget is carried in ``retry_count`` (already threaded
-        # through the recursion) so a caller that disabled retries still gets
-        # exactly one attempt.
-        EMPTY_RESPONSE_BACKOFF_SECONDS = (1, 3, 8)
+        # Gateway outage windows and rate-limit kills (a stream cut mid-way
+        # arrives as HTTP 200 with nothing) cluster in time — retrying one
+        # second later lands in the same window, so the old single-shot retry
+        # converted one failure into a guaranteed one. A burst can burn the
+        # whole 10-call/60s quota in a heartbeat, and the gateway then keeps
+        # cutting streams until the window refills — so the retry budget must
+        # outlast a full minute: ten attempts at the company API's 6-second
+        # pace (~60s+ of coverage, same budget as the 429 path). Each retry
+        # goes through _throttle_api_window() too, so the retries themselves
+        # can never push the call rate over 10/min and dig the hole deeper.
+        EMPTY_RESPONSE_BACKOFF_SECONDS = (RATE_LIMIT_RETRY_INTERVAL,) * RATE_LIMIT_MAX_RETRIES
         if (retry_on_empty and not full_content and not tool_calls
                 and not self.allow_empty_response):
             steer_inbox = getattr(self, "steer_inbox", None)
@@ -2320,8 +2463,12 @@ class AgentStreamExecutor:
                 except Exception:
                     pass
                 time.sleep(wait)
-                # retry_count increments so the next empty stream waits longer
-                # (3s, then 8s) and the budget eventually runs out.
+                # The retry itself is paced: it goes through the same
+                # The recursive call below re-enters _call_llm_stream, whose
+                # entry throttle already paces the retry — throttling here as
+                # well would double-book the same retry into the window and
+                # waste a slot on every attempt.
+                # retry_count increments so the budget eventually runs out.
                 return self._call_llm_stream(
                     retry_on_empty=True,
                     retry_count=retry_count + 1,
@@ -2886,6 +3033,54 @@ class AgentStreamExecutor:
         )
         budget = int((window - completion - system_tokens) * 0.9)
         return max(2000, budget)
+
+    def _compact_if_over_budget(self) -> None:
+        """Compact the context when the estimated input would exceed the budget.
+
+        The proactive _trim_messages runs once before the loop; a long tool
+        run then grows the context unchecked. This guard fires at the top of
+        every turn: if system + history estimates pass the same input budget
+        the proactive trim would have enforced, the smart compaction runs —
+        discarding older halves (with a memory summary) or compressing turns
+        to text — before the request goes out. It never touches the current
+        run's tool chains beyond what _smart_compact_to_budget already
+        guarantees (complete turns only, newest kept).
+        """
+        try:
+            context_window = self.agent._get_model_context_window()
+            output_reserve = self.agent._get_output_reserve_tokens()
+            input_ceiling = max(1, context_window - output_reserve)
+            if getattr(self.agent, "max_context_tokens", None):
+                input_ceiling = min(input_ceiling, self.agent.max_context_tokens)
+            system_tokens = self.agent._estimate_message_tokens(
+                {"role": "system", "content": self.system_prompt}
+            )
+            budget = max(2000, input_ceiling - system_tokens)
+            turns = self._identify_complete_turns()
+            current = sum(self._estimate_turn_tokens(t) for t in turns)
+            if current <= budget:
+                return
+            logger.warning(
+                f"⚠️ Mid-run input guard: history ~{current} tok exceeds budget "
+                f"{budget} tok; compacting before the next model call"
+            )
+            # The overflow strategy compacts toward 90% of (window - reserve -
+            # system) when no provider limit is reported; passing an empty
+            # string yields exactly that, so reuse it instead of duplicating
+            # the arithmetic.
+            if self._smart_compact_to_budget(""):
+                # run_user_message is referenced by identity in
+                # run_start_index(); compaction rebuilds self.messages and may
+                # drop it, which would make _last_run_new_messages fall back
+                # to the trimmed-length path — acceptable, but keep the run
+                # traceable by re-appending the query marker if it vanished.
+                if self.run_user_message is not None and not any(
+                    m is self.run_user_message for m in self.messages
+                ):
+                    self.messages.append(self.run_user_message)
+                self._validate_and_fix_messages()
+        except Exception as e:
+            logger.debug(f"[Agent] mid-run compaction skipped: {e}")
 
     def _smart_compact_to_budget(self, error_str: str) -> bool:
         """

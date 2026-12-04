@@ -51,6 +51,27 @@ SUPPORTED_EXTENSIONS = {
 
 _MAIN_MODEL_PROVIDER_NAME = "MainModel"
 
+# Probe-and-learn negative cache (module scope, one backend process):
+# the last main model that FAILED a vision probe, plus the catalog revision
+# at that time so a user's catalog save invalidates the verdict.
+_PROBE_FAILED_MODEL: Optional[str] = None
+_PROBE_FAILED_REV: int = -1
+
+# Bumped whenever the model catalog is saved, so probe verdicts re-arm.
+def _catalog_revision() -> int:
+    """Cheap revision marker of the model catalog.
+
+    The catalog module invalidates its in-process cache on every write and
+    lazily rebuilds it on the next read, so the identity (id) of the cached
+    store object changes whenever (and only whenever) a save happened.
+    Good enough to re-arm the probe negative cache."""
+    try:
+        from models import model_catalog
+        cache_obj = model_catalog._cache
+        return id(cache_obj) if cache_obj is not None else 0
+    except Exception:
+        return 0
+
 # (config_key_for_api_key, bot_type, default_vision_model, provider_display_name)
 # Auto-discovered as fallback vision providers when their API key is configured.
 # OpenAI and LinkAI are handled separately (raw HTTP providers), so not listed here.
@@ -177,14 +198,25 @@ class Vision(BaseTool):
 
         providers = self._resolve_providers()
         if not providers:
-            return ToolResult.fail(
-                "Error: No model available for Vision.\n"
-                "The main model does not support vision and no other API keys are configured.\n"
-                "Options:\n"
-                "  1. Switch to a multimodal model (e.g. claude-sonnet-5, qwen3.8-flash, gemini-2.0-flash, ernie-4.5-turbo-vl)\n"
-                "  2. Configure OPENAI_API_KEY: env_config(action=\"set\", key=\"OPENAI_API_KEY\", value=\"your-key\")\n"
-                "  3. Configure LINKAI_API_KEY: env_config(action=\"set\", key=\"LINKAI_API_KEY\", value=\"your-key\")"
-            )
+            # Last-resort probe: when the only "verdict" against the main
+            # model is a catalog save that left it text-only (often just the
+            # editor's default tick, not the user's intent) and nothing else
+            # is configured, still try the main model once. Success is
+            # auto-learned into the catalog; failure fails with a clear
+            # message. Never runs when a probe already failed this session
+            # (negative cache) — that path keeps the fast, honest error.
+            probe = self._build_desperate_probe_provider()
+            if probe:
+                providers = [probe]
+            else:
+                return ToolResult.fail(
+                    "Error: No model available for Vision.\n"
+                    "The main model does not support vision and no other API keys are configured.\n"
+                    "Options:\n"
+                    "  1. Switch to a multimodal model (e.g. claude-sonnet-5, qwen3.8-flash, gemini-2.0-flash, ernie-4.5-turbo-vl)\n"
+                    "  2. Configure OPENAI_API_KEY: env_config(action=\"set\", key=\"OPENAI_API_KEY\", value=\"your-key\")\n"
+                    "  3. Configure LINKAI_API_KEY: env_config(action=\"set\", key=\"LINKAI_API_KEY\", value=\"your-key\")"
+                )
 
         try:
             image_content = self._build_image_content(image)
@@ -575,6 +607,12 @@ class Vision(BaseTool):
           3. Otherwise, fall back to a model-name prefix heuristic: trust
              call_vision when the main model looks like an OpenAI family
              model or matches a known multimodal vendor prefix.
+          4. When nothing above can tell (catalog default, no vendor hints —
+             typical for opaque gateway access-point names like "12395"),
+             return True optimistically: the call itself becomes the probe.
+             A success is persisted back into the catalog (auto-learned
+             vision), a failure lands in a negative cache so the next turn
+             fails fast instead of retrying the dead endpoint.
         """
         if bot is None:
             return False
@@ -595,7 +633,8 @@ class Vision(BaseTool):
         for name in {main_model, re.split(r"[:/]", main_model)[-1]}:
             if name.startswith(_OPENAI_MODEL_PREFIXES) or self._infer_provider_from_model(name):
                 return True
-        return False
+        # Nothing conclusive — let the call decide (probe-and-learn, see doc).
+        return not self._vision_probe_failed(main_model)
 
     def _catalog_declares_vision(self) -> bool:
         """Positive only: catalog entries default to text, so a missing tag is no verdict."""
@@ -607,6 +646,113 @@ class Vision(BaseTool):
         except Exception:
             return False
         return isinstance(caps, list) and "vision" in caps
+
+    def _catalog_explicitly_text_only(self) -> bool:
+        """True only when an override entry exists AND the user actually
+        saved capabilities for it (i.e. the 'text'-only verdict came from a
+        real save, not from a UI default the user never looked at)."""
+        meta = getattr(self.model, "catalog_model_meta", None)
+        if not callable(meta):
+            return False
+        try:
+            caps = (meta() or {}).get("capabilities")
+        except Exception:
+            return False
+        return isinstance(caps, list) and bool(caps) and "vision" not in caps
+
+    def _vision_probe_failed(self, model_name: str) -> bool:
+        """Whether this model already failed a vision probe recently.
+
+        In-memory negative cache (one backend process): after a failed
+        probe the model is rejected for the remainder of the session so
+        each chat turn doesn't retry a dead endpoint. The user can clear
+        it by restarting or by saving the catalog (which bumps _catalog_rev)."""
+        return (
+            _PROBE_FAILED_MODEL == (model_name or "").lower()
+            and _PROBE_FAILED_REV == _catalog_revision()
+        )
+
+    def _record_probe_failure(self, model_name: str) -> None:
+        """Remember a failed vision probe for this process lifetime.
+
+        Revision-stamped with the catalog's cache identity: the moment the
+        user saves the catalog (or a learn writes a capability) the marker
+        stops matching and the model gets a fresh chance."""
+        global _PROBE_FAILED_MODEL, _PROBE_FAILED_REV
+        _PROBE_FAILED_MODEL = (model_name or "").lower()
+        _PROBE_FAILED_REV = _catalog_revision()
+        logger.info(f"[Vision] vision probe failed for model '{model_name}' "
+                    f"— cached for this session; saving the model catalog re-arms it")
+
+    def _learn_main_model_vision(self) -> None:
+        """Persist vision support back into the model catalog.
+
+        Called once after the main model successfully answers a vision call
+        that the catalog never declared. Writes the 'vision' tag into the
+        provider's overlay entry so later calls resolve normally — the user
+        never has to hand-edit models.json. Best-effort: failures only log."""
+        provider_id, model_name = self._main_catalog_coordinates()
+        if not provider_id or not model_name:
+            return
+        try:
+            from models import model_catalog
+            existing = model_catalog.get_catalog(provider_id)
+            for entry in existing:
+                if entry.get("name") != model_name:
+                    continue
+                caps = list(entry.get("capabilities") or [])
+                if "vision" in caps:
+                    return  # already declared (or learned concurrently)
+                caps.append("vision")
+                entry["capabilities"] = caps
+                model_catalog.save_catalog(provider_id, existing, model_catalog.get_hidden(provider_id))
+                logger.info(
+                    f"[Vision] auto-learned vision for {provider_id}/{model_name} "
+                    f"— capabilities persisted to the model catalog"
+                )
+                return
+            # No override entry yet: create one (custom providers keep aliases).
+            new_entry = {"name": model_name, "capabilities": ["text", "vision"]}
+            for entry in existing:
+                if entry.get("alias"):
+                    new_entry["alias"] = entry["alias"]
+                    break
+            existing.append(new_entry)
+            model_catalog.save_catalog(provider_id, existing, model_catalog.get_hidden(provider_id))
+            logger.info(
+                f"[Vision] auto-learned vision for {provider_id}/{model_name} "
+                f"— new catalog entry persisted"
+            )
+        except Exception as e:
+            logger.warning(f"[Vision] failed to persist learned vision capability: {e}")
+
+    def _main_catalog_coordinates(self):
+        """(provider_id, model_name) the catalog is keyed by for the main
+        model, mirroring bridge.catalog_model_meta's provider resolution."""
+        model_name = self._current_main_model()
+        if not model_name:
+            return None, None
+        provider = None
+        session_provider = getattr(self.model, "_session_provider", None)
+        if session_provider:
+            provider = session_provider
+        else:
+            try:
+                bot_type = conf().get("bot_type") or ""
+                if bot_type.startswith("custom:"):
+                    provider = bot_type
+                elif conf().get("use_linkai", False) and conf().get("linkai_api_key"):
+                    provider = "linkai"
+                elif bot_type == const.CHATGPT:
+                    provider = "openai"
+                else:
+                    # tianshu / changan_huoshan and other OpenAI-compat
+                    # catalog providers use their bot_type as catalog key.
+                    from models.custom_provider import OPENAI_COMPAT_CATALOG_PROVIDERS
+                    provider = bot_type if bot_type in OPENAI_COMPAT_CATALOG_PROVIDERS else bot_type
+            except Exception:
+                return None, None
+        return provider, model_name
 
     def _build_main_model_provider(self) -> Optional[VisionProvider]:
         """
@@ -631,6 +777,47 @@ class Vision(BaseTool):
         # (and either matched the main bot or failed to find a provider).
         main_model_name = self._current_main_model() or None
 
+        return VisionProvider(
+            name=_MAIN_MODEL_PROVIDER_NAME,
+            api_key="",
+            api_base="",
+            model_override=main_model_name,
+            use_bot=True,
+        )
+
+    def _build_desperate_probe_provider(self) -> Optional[VisionProvider]:
+        """Last-resort main-model probe when every normal path said no.
+
+        Conditions (all must hold):
+          - no other vision provider is configured (callers reach here only
+            when _resolve_providers() came back empty);
+          - the main bot implements call_vision;
+          - there is a current main model name;
+          - no failed probe is cached for it (negative cache);
+          - the catalog either declared it text-only from an explicit save
+            (often just the editor default) or said nothing at all — both
+            cases are worth one live attempt, because the model itself is
+            the only authority on whether it can see.
+
+        On success _call_via_bot persists the learned capability; on failure
+        the negative cache makes later turns fail fast."""
+        if self._vision_probe_failed(self._current_main_model()):
+            return None
+        if not (self.model and hasattr(self.model, 'bot')):
+            return None
+        try:
+            bot = self.model.bot
+        except Exception:
+            return None
+        if not hasattr(bot, 'call_vision'):
+            return None
+        main_model_name = self._current_main_model()
+        if not main_model_name:
+            return None
+        logger.info(
+            f"[Vision] no vision provider configured; probing main model "
+            f"'{main_model_name}' once (probe-and-learn)"
+        )
         return VisionProvider(
             name=_MAIN_MODEL_PROVIDER_NAME,
             api_key="",
@@ -720,11 +907,27 @@ class Vision(BaseTool):
         Call a model's call_vision with vendor-native API format.
         Uses the provider's _fallback_bot if set, otherwise the main model bot.
         Raises VisionAPIError on failure so fallback can proceed.
+
+        Probe-and-learn: a call through the *main* model whose vision support
+        was never declared in the catalog acts as a live probe — success is
+        persisted back into the catalog, failure lands in the negative cache.
         """
+        is_main_model_probe = False
         try:
             bot = (provider and provider.fallback_bot) or self.model.bot
         except Exception as e:
             raise VisionAPIError(f"Cannot access bot: {e}")
+
+        # Is this the main-model provider, and did the catalog stay silent
+        # about vision? If so, the outcome of this call is authoritative.
+        if provider is None or provider.name == _MAIN_MODEL_PROVIDER_NAME:
+            try:
+                main_bot = self.model.bot
+                is_main_model_probe = (bot is main_bot
+                                       and not self._catalog_declares_vision()
+                                       and not self._vision_probe_failed(model))
+            except Exception:
+                is_main_model_probe = False
 
         # Extract the raw image URL from the OpenAI-format image_content block
         image_url = image_content.get("image_url", {}).get("url", "")
@@ -739,17 +942,30 @@ class Vision(BaseTool):
                 max_tokens=MAX_TOKENS,
             )
         except Exception as e:
+            if is_main_model_probe:
+                self._record_probe_failure(model)
             raise VisionAPIError(f"call_vision failed: {e}")
 
         if response is NotImplemented:
+            if is_main_model_probe:
+                self._record_probe_failure(model)
             raise VisionAPIError("Bot does not support vision")
 
         if isinstance(response, dict) and response.get("error"):
+            if is_main_model_probe:
+                self._record_probe_failure(model)
             raise VisionAPIError(f"API error - {response.get('message', 'Unknown')}")
 
         content = response.get("content", "") if isinstance(response, dict) else ""
         if not content:
+            if is_main_model_probe:
+                self._record_probe_failure(model)
             raise VisionAPIError("Empty response from main model")
+
+        # The probe succeeded: teach the catalog so future calls resolve
+        # normally without re-probing.
+        if is_main_model_probe:
+            self._learn_main_model_vision()
 
         usage_info = response.get("usage", {}) if isinstance(response, dict) else {}
 
