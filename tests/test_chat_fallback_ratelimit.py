@@ -15,7 +15,7 @@ from agent.protocol.agent_stream import AgentStreamExecutor
 
 RATE_LIMITED = "Rate limit reached (Status: 429)"
 OTHER_ERROR = "server is busy (Status: 503)"
-PRIMARY_ATTEMPTS = 4  # 1 attempt + max_retries (3)
+PRIMARY_ATTEMPTS = 11  # 1 attempt + max_retries (company-API profile: 10)
 
 
 class _Model:
@@ -59,6 +59,12 @@ def _executor(model, monkeypatch):
     monkeypatch.setattr(executor, "_emit_event", lambda *a, **k: None)
     monkeypatch.setattr(executor, "_is_thinking_enabled", lambda: False)
     monkeypatch.setattr("agent.protocol.agent_stream.time.sleep", lambda s: None)
+    # The process-wide sliding-window throttle must not run in unit tests:
+    # it would really sleep (up to 60s) once a file's worth of calls accumulates
+    # across tests, and it carries state between tests. The retry pacing these
+    # tests assert lives in the wait curves, which are checked directly.
+    monkeypatch.setattr("agent.protocol.agent_stream._throttle_api_window",
+                        lambda: None)
     return executor
 
 
@@ -138,10 +144,9 @@ class TestRateLimitWithoutABackup:
         with pytest.raises(Exception):
             executor._call_llm_stream(retry_on_empty=False)
 
-        # 5s, 10s, 20s — the gentler curve: most TPM windows reset within
-        # seconds and the wait is surfaced in the UI, so the old 30/45/60
-        # ladder (a two-minute blank bubble) is no longer the contract.
-        assert slept == [5, 10, 20]
+        # Fixed 6s interval every time — the company API allows 10 req/min,
+        # so the retry paces at 10/min instead of an exponential burst.
+        assert slept == [6] * 10
 
 
 class TestOtherErrorsAreUnaffected:

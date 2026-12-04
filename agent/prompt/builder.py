@@ -235,6 +235,7 @@ def _build_tooling_section(tools: List[Any], language: str) -> List[str]:
             "memory_get": "read memory content",
             "env_config": "manage API keys and skill config",
             "time": "get the current date and time",
+            "task_plan": "maintain a visible task list (timeline) for multi-step work",
             "scheduler": "manage scheduled tasks and reminders",
             "send": "send a local file to the user (local files only; put URLs directly in the reply text)",
             "vision": "analyze images (recognition, description, OCR, etc.)",
@@ -256,6 +257,7 @@ def _build_tooling_section(tools: List[Any], language: str) -> List[str]:
             "memory_get": "读取记忆内容",
             "env_config": "管理API密钥和技能配置",
             "time": "获取当前日期和时间",
+            "task_plan": "维护多步任务的可见任务清单（任务轴）",
             "scheduler": "管理定时任务和提醒",
             "send": "发送本地文件给用户（仅限本地文件，URL直接放在回复文本中）",
             "vision": "分析图片内容（识别、描述、OCR文字提取等）",
@@ -268,7 +270,7 @@ def _build_tooling_section(tools: List[Any], language: str) -> List[str]:
         "bash", "terminal",
         "web_search", "web_fetch", "browser",
         "memory_search", "memory_get",
-        "env_config", "time", "scheduler", "send", "vision", "subagent",
+        "env_config", "time", "task_plan", "scheduler", "send", "vision", "subagent",
     ]
 
     # Build name -> summary mapping for available tools
@@ -306,6 +308,7 @@ def _build_tooling_section(tools: List[Any], language: str) -> List[str]:
             "- For multi-step tasks, complex decisions or sensitive operations, briefly explain what you are doing and why, so the user follows key progress",
             "- Never just announce intent and stop: if you say you will do something, actually call the tool in the same turn. A text-only reply ends the turn, so only reply with plain text once the work is genuinely finished",
             "- Keep going until the task is done, then report the result to the user",
+            "- For a multi-step task, lay the steps out with `task_plan` before starting, mark each step completed as you finish it and mark the next one in_progress — the user watches the task axis fill up live",
             "- Always redact secrets, tokens and other sensitive info in replies",
             "- Put URLs directly in the reply text; the system handles and renders them. Don't download and re-send them via the send tool",
             "",
@@ -330,6 +333,7 @@ def _build_tooling_section(tools: List[Any], language: str) -> List[str]:
             "- 多步骤任务、复杂决策、敏感操作时，应简要说明当前在做什么、为什么这样做，让用户了解关键进展",
             "- 不要只宣告意图就停下：一旦你说要做某事，就必须在同一轮真正发起工具调用。纯文本回复会立即结束本轮，因此只有在任务真正完成后才用纯文本收尾",
             "- 持续推进直到任务完成，完成后向用户报告结果",
+            "- 多步任务开始前，先用 `task_plan` 列出任务轴（各步骤及顺序）；每完成一步立即标记 completed 并把下一步标记 in_progress，让用户实时看到任务轴的推进",
             "- 回复中涉及密钥、令牌等敏感信息必须脱敏",
             "- URL链接直接放在回复文本中即可，系统会自动处理和渲染。无需下载后使用send工具发送",
             "",

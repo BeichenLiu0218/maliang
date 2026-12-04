@@ -368,6 +368,28 @@ class WebChannel(ChatChannel):
                 reasoning_chars_sent[0] += len(delta)
                 publish({"type": "reasoning", "content": delta})
 
+            elif event_type == "reasoning":
+                # Retry/backoff notices (LLM error retries, empty-response
+                # backoff). agent_stream emits these as bare "reasoning"
+                # events; without this branch they were silently dropped and
+                # a rate-limited or unreachable provider looked like a frozen
+                # app — the bubble sat blank for minutes with no explanation.
+                notice = data.get("content") or ""
+                if notice:
+                    publish({"type": "reasoning", "content": notice})
+
+            elif event_type == "model_fallback":
+                # A provider failed and the chain moved to the next model.
+                # Surfacing this turns "why is it slow?" into "primary model
+                # is down, switched to X" in the user's own timeline.
+                reason = data.get("reason") or ""
+                model = data.get("model") or ""
+                notice = i18n.t(
+                    f"🔄 主模型请求失败（{reason}），已切换到备用模型 {model} 继续…\n",
+                    f"🔄 Primary model failed ({reason}); switched to fallback {model}…\n",
+                )
+                publish({"type": "reasoning", "content": notice})
+
             elif event_type == "message_update":
                 delta = data.get("delta", "")
                 if delta:
@@ -576,6 +598,19 @@ class WebChannel(ChatChannel):
                 payload = _build_artifact_payload(data)
                 if payload:
                     publish(payload)
+
+            elif event_type == "turn_start":
+                # Surface run progress: the frontend shows a live status bar
+                # ("run for Xm, turn N") instead of an opaque spinner.
+                publish({"type": "turn_start", "turn": data.get("turn")})
+
+            elif event_type == "task_update":
+                # Task axis from the task_plan tool: the frontend renders the
+                # item list as a timeline (done / in-progress / pending).
+                publish({
+                    "type": "task_update",
+                    "items": data.get("items") or [],
+                })
 
             elif event_type in ("agent_start", "turn_end"):
                 self._mark_stored_point(request_id, advance_only=event_type == "turn_end")

@@ -369,13 +369,13 @@ const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function ChatInput
   const handleSubmit = useCallback(() => {
     const trimmed = text.trim()
     if (!trimmed && attachments.length === 0) return
-    if (isStreaming) return
+    if (compacting) return
     onSend(trimmed, attachments)
     setText('')
     setAttachments([])
     setSlashOpen(false)
     resetHeight()
-  }, [text, attachments, isStreaming, onSend])
+  }, [text, attachments, compacting, onSend])
 
   // The picker shows agents (group chats) then files; either being non-empty
   // keeps it open. `mentionCount` is the combined length for keyboard nav.
@@ -679,7 +679,10 @@ const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function ChatInput
     }
   }, [])
 
-  const canSend = !isStreaming && !compacting && (!!text.trim() || attachments.length > 0)
+  // Streaming no longer blocks sending: a message typed mid-run is queued and
+  // auto-sent when the turn finishes (the backend session queue serializes
+  // turns anyway). Only a running compaction still locks the composer.
+  const canSend = !compacting && (!!text.trim() || attachments.length > 0)
 
   return (
     <div className="composer-bar flex-shrink-0 border-t border-default bg-surface px-4 py-3">
@@ -962,7 +965,7 @@ const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function ChatInput
                 </button>
               </Tooltip>
             )}
-            {isStreaming ? (
+            {isStreaming && !text.trim() && attachments.length === 0 ? (
               <Tooltip label={t('msg_stop')}>
                 <button
                   onClick={onStop}
@@ -972,7 +975,7 @@ const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(function ChatInput
                 </button>
               </Tooltip>
             ) : (
-              <Tooltip label={t('chat_send')}>
+              <Tooltip label={isStreaming ? t('chat_queue_send') : t('chat_send')}>
                 <button
                   onClick={handleSubmit}
                   disabled={!canSend}
