@@ -329,6 +329,13 @@ export interface ProjectState {
 }
 
 /** A user-facing file the agent wrote during a turn. */
+/** One item of the task axis the task_plan tool maintains. */
+export interface TaskItem {
+  id: string
+  content: string
+  status: 'pending' | 'in_progress' | 'completed'
+}
+
 export interface Artifact {
   abs_path: string
   rel_path: string

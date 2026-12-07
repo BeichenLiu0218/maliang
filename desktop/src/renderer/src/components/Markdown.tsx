@@ -1,4 +1,4 @@
-import React, { useMemo, useRef, useCallback } from 'react'
+import React, { useMemo, useRef, useCallback, useEffect } from 'react'
 import MarkdownIt from 'markdown-it'
 import hljs from 'highlight.js'
 import { t } from '../i18n'
@@ -188,6 +188,21 @@ const defaultFence =
 md.renderer.rules.fence = function (tokens, idx, options, env, self) {
   const token = tokens[idx]
   const info = token.info ? token.info.trim().split(/\s+/)[0] : ''
+  // Mermaid fences render as diagrams: emit a placeholder div carrying the
+  // source; the React component post-processes these after mount (async
+  // mermaid.render). Kept as a fence handler so it survives streaming —
+  // during streaming the source shows as a regular code block, then flips
+  // to a diagram once the closing fence arrives.
+  if (info.toLowerCase() === 'mermaid') {
+    const src = token.content || ''
+    const id = `mmd-${Math.random().toString(36).slice(2, 10)}`
+    return (
+      `<div class="mermaid-block" data-mermaid-id="${id}">` +
+      `<pre class="mermaid-src" style="display:none">${md.utils.escapeHtml(src)}</pre>` +
+      `<div class="mermaid-diagram" data-mermaid-target="${id}"></div>` +
+      `</div>`
+    )
+  }
   // Ensure the `hljs` class is present so the GitHub theme background/base
   // color applies (markdown-it only adds language-* by default).
   let rendered = defaultFence(tokens, idx, options, env, self)
@@ -233,6 +248,56 @@ const Markdown: React.FC<MarkdownProps> = ({ content, onInternalLink, imageBaseD
   const rootRef = useRef<HTMLDivElement>(null)
 
   const html = useMemo(() => md.render(content || '', { imageBaseDir }), [content, imageBaseDir])
+
+  // Render ```mermaid blocks into diagrams. mermaid is loaded lazily on first
+  // use (it is ~1MB); failures fall back to showing the raw source as code.
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    const blocks = root.querySelectorAll<HTMLElement>('.mermaid-block')
+    if (blocks.length === 0) return
+    let cancelled = false
+    ;(async () => {
+      try {
+        const mermaid = (await import('mermaid')).default
+        mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: 'strict',
+          theme: 'default',
+          fontFamily: 'Microsoft YaHei, PingFang SC, Segoe UI, sans-serif',
+        })
+        for (const block of Array.from(blocks)) {
+          if (cancelled) return
+          const srcEl = block.querySelector('.mermaid-src')
+          const target = block.querySelector<HTMLElement>('[data-mermaid-target]')
+          const src = srcEl?.textContent || ''
+          if (!target || target.dataset.rendered === '1' || !src.trim()) continue
+          try {
+            const { svg } = await mermaid.render(`svg-${block.dataset.mermaidId || 'x'}`, src)
+            if (cancelled) return
+            target.innerHTML = svg
+            target.dataset.rendered = '1'
+          } catch {
+            // Syntax error (often mid-stream): show the source as a code block
+            if (cancelled) return
+            target.textContent = ''
+            const pre = document.createElement('pre')
+            const code = document.createElement('code')
+            code.className = 'hljs language-mermaid'
+            code.textContent = src
+            pre.appendChild(code)
+            target.appendChild(pre)
+            target.dataset.rendered = '1'
+          }
+        }
+      } catch {
+        /* mermaid failed to load; placeholders stay empty */
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [html])
 
   // Delegate clicks: images zoom, copy buttons on code blocks, internal doc links.
   const handleClick = useCallback(

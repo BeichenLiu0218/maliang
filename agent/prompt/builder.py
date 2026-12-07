@@ -344,7 +344,78 @@ def _build_tooling_section(tools: List[Any], language: str) -> List[str]:
                 "- 需要深度调研或大范围信息采集的独立任务，交给 `subagent`：可以单个任务，也可以用 tasks 同时执行多个任务，`subagent` 负责把结论带回来",
             )
 
+    # Rich-output discipline: the answer itself is the deliverable. The user
+    # reads the conversation stream — anything important that lives only inside
+    # a written file is invisible until they click. Align with the ChatGPT
+    # presentation style: tables / diagrams / inline media in the message body,
+    # files only as the final artifact.
+    lines += _build_rich_output_section(language)
     return lines
+
+
+def _build_rich_output_section(language: str) -> List[str]:
+    """Rich-output discipline for the conversation stream.
+
+    The chat stream is the primary surface: important results must be visible
+    in it, not only inside a written file. Pushes the presentation style users
+    expect from mainstream chat assistants — tables for comparisons, mermaid
+    for flows, inline images for charts, and interactive HTML cards for deep
+    visualizations — while keeping the file deliverable as the archive.
+    """
+    is_en = language == "en"
+    if is_en:
+        return [
+            "## 🎨 Rich output — mixed media by default",
+            "",
+            "The conversation stream itself is the deliverable, and the DEFAULT presentation is mixed media INSIDE the reply body: prose paragraphs alternating with interactive widgets, exactly like a ChatGPT answer. Never answer data questions with a wall of text followed by a file card.",
+            "",
+            "**Mechanism**: when the reply body contains a complete ```html code fence (self-contained markup with inline CSS/JS, >200 chars), the client renders it as an interactive widget card right in the stream, in place. You do NOT need to write it to a file or call `send` — just write the fence in the reply.",
+            "",
+            "Default reply structure for report/data answers — the reply body IS the full report, continuous and complete (never a teaser that pushes the user to open a file):",
+            "",
+            "1. Report title (## heading) + lead paragraph with the overall judgment (2-4 sentences)",
+            "2. Sections with strict hierarchical headings (### per section) and rigorous progression logic, e.g. 现状→结构→成因→趋势→结论 or 拆解→对比→研判→建议; every section must belong to the through-line, nothing random",
+            "3. Inside each section: prose then a widget, alternating. Widgets are ```html interactive cards (draggable/toggle charts, compact, ~150-450 lines) or ```mermaid logic diagrams",
+            "4. ANY process / architecture / relationship / mechanism / industry-chain structure MUST be rendered as a ```mermaid (flowchart/graph/timeline) or an ```html box-diagram widget in the body — never described in words only",
+            "5. Final section: core conclusions & recommendations in prose",
+            "",
+            "Widget style rules: dark-on-light compact card, height 300-500px, no external CDN dependency (no <script src>), inline <style> and <script>, data embedded as JS arrays. Make charts draggable/zoomable/hoverable where meaningful.",
+            "",
+            "Fallbacks when html is NOT the right tool:",
+            "",
+            "- **Comparisons / structured data** → Markdown table in the reply",
+            "- **Processes / relationships** → a ```mermaid code block in the reply",
+            "- **Quick chart, no interactivity needed** → PIL (Pillow) via `bash` + python: draw a PNG (Chinese labels: `C:/Windows/Fonts/msyh.ttc`), then `send` the PNG path so it renders inline",
+            "",
+            "Only when the user explicitly asks for a full page / dashboard / downloadable file should you write an HTML file to the workspace — and even then, ALSO render 2-3 key widgets as ```html fences in the reply body so the conversation stays the primary surface. Files are the archive, not the answer.",
+            "",
+        ]
+    return [
+        "## 🎨 富媒体输出——默认混排",
+        "",
+        "对话流本身就是交付物，且**默认展示形态 = 回复正文内部混排**：叙事段落与可交互部件交替出现，就是 ChatGPT 回答的风格。绝对禁止用「一段文字墙 + 末尾一个文件卡片」来回答数据类问题。",
+        "",
+        "**机制**：回复正文中出现完整的 ```html 代码围栏（自包含 HTML，内联 CSS/JS，超过200字符）时，客户端会原位渲染成可交互部件卡。**不需要写文件、不需要调用 send**——直接把围栏写在回复正文里即可。",
+        "",
+        "数据/报告类回答的默认结构 —— **回复正文就是完整报告本身**，成篇连贯（绝不做「摘要+引导用户打开文件」的半成品）：",
+        "",
+        "1. 报告标题（## 级）+ 导语段：先给总判断（2-4句）",
+        "2. 各章节用严格的层级标题（### 每章）与严密的递进逻辑组织，如 现状→结构→成因→趋势→结论 或 拆解→对比→研判→建议；每章都必须服务于主线，不得零散堆砌",
+        "3. 每章内部：文字与部件交替。部件为 ```html 交互卡（可拖动/切换图表，紧凑，约150-450行）或 ```mermaid 逻辑框图",
+        "4. 凡是流程 / 架构 / 关系 / 机制 / 产业链结构类内容，**必须**用 ```mermaid（flowchart/graph/timeline）或 ```html 框图部件在正文中画出——禁止只用文字描述",
+        "5. 末章：核心结论与建议（文字）",
+        "",
+        "部件风格规则：紧凑卡片、高约300-500px、禁止外部 CDN 依赖（不得有 <script src>）、内联 <style> 与 <script>、数据以 JS 数组内嵌。图表应支持拖动/缩放/悬停高亮等交互。",
+        "",
+        "html 不适用时的降级方式：",
+        "",
+        "- **对比/结构化数据** → 回复里用 Markdown 表格",
+        "- **流程/关系/结构** → 回复里给 ```mermaid 代码块",
+        "- **快速出图、不需要交互** → `bash` 调 python + PIL(Pillow) 画 PNG（中文标签用 `C:/Windows/Fonts/msyh.ttc`），再 `send` 该 PNG 路径内嵌",
+        "",
+        "只有用户明确要求「完整页面/仪表盘/可下载文件」时，才把 HTML 写入工作空间作为成品文件——即便如此，也要在回复正文里额外以 2-3 个 ```html 围栏渲染关键部件，保证对话流仍是主界面。**文件是存档，不是回答本身。**",
+        "",
+    ]
 
 
 def _build_skills_section(skill_manager: Any, tools: Optional[List[Any]], language: str) -> List[str]:

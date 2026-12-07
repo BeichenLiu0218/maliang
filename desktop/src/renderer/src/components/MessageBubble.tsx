@@ -8,11 +8,13 @@ import Markdown from './Markdown'
 import MentionText from './MentionText'
 import MessageSteps, { ReplyStatus, ThinkingStep } from './MessageSteps'
 import FileCard from './FileCard'
+import InlineHtmlCard from './InlineHtmlCard'
 import { useLightboxStore } from './Lightbox'
 import AgentAvatar from './AgentAvatar'
 import Tooltip from './Tooltip'
 import { useAgentStore } from '../store/agentStore'
 import { useSessionSettingsStore, selectSharedConversation } from '../store/sessionSettingsStore'
+import { kindOf } from '../lib/fileKind'
 import { product } from '@product'
 
 interface MessageBubbleProps {
@@ -35,6 +37,43 @@ function fmtTime(ts: number): string {
   if (!ts) return ''
   const d = new Date(ts * 1000)
   return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+}
+
+/**
+ * Split a reply into prose / html-fence segments: text between fences renders
+ * as Markdown, complete ```html fences render as interactive InlineHtmlCards
+ * right in the stream (the ChatGPT mixed prose + interactive artifact style).
+ * Only complete fences participate — mid-stream partial fences stay plain text
+ * until the closing fence arrives, then the card appears.
+ */
+interface ContentSegment {
+  type: 'markdown' | 'html'
+  content: string
+  lang?: string
+}
+function splitHtmlFences(content: string): ContentSegment[] {
+  const segments: ContentSegment[] = []
+  const re = /```(\w+)?\n([\s\S]*?)```/g
+  let last = 0
+  let m: RegExpExecArray | null
+  while ((m = re.exec(content)) !== null) {
+    const lang = (m[1] || '').toLowerCase()
+    const code = m[2] || ''
+    // An html fence worth rendering: has real markup (a tag), not a tiny
+    // snippet. Small fragments (<script setup> etc.) stay as code blocks.
+    const isHtmlPage = lang === 'html' && /<[a-z!]/i.test(code) && code.trim().length > 200
+    if (m.index > last) segments.push({ type: 'markdown', content: content.slice(last, m.index) })
+    if (isHtmlPage) {
+      segments.push({ type: 'html', content: code, lang: 'html' })
+    } else {
+      // Keep the fence verbatim (including its newlines) so the Markdown
+      // renderer sees the same fence it would have seen without us.
+      segments.push({ type: 'markdown', content: content.slice(m.index, re.lastIndex) })
+    }
+    last = re.lastIndex
+  }
+  if (last < content.length) segments.push({ type: 'markdown', content: content.slice(last) })
+  return segments
 }
 
 const HoverAction: React.FC<{ onClick: () => void; title: string; danger?: boolean; children: React.ReactNode }> = ({
@@ -245,15 +284,40 @@ const MessageBubble: React.FC<MessageBubbleProps> = ({
             </div>
           )}
 
-          {/* Final answer */}
-          {message.content && <Markdown content={message.content} />}
+          {/* Final answer. Complete ```html fences in the body render as
+              interactive cards between prose segments (mixed media stream);
+              everything else goes through the Markdown renderer. */}
+          {message.content &&
+            (message.isStreaming ? (
+              <Markdown content={message.content} />
+            ) : (
+              splitHtmlFences(message.content).map((seg, i) =>
+                seg.type === 'html' ? (
+                  <InlineHtmlCard
+                    key={i}
+                    meta={{ file_name: t('html_card_inline_title'), rel_path: '' }}
+                    inlineSource={seg.content}
+                  />
+                ) : (
+                  <Markdown key={i} content={seg.content} />
+                ),
+              )
+            ))}
 
-          {/* Files the agent wrote this turn — click to open the preview panel. */}
+          {/* Files the agent wrote this turn. HTML artifacts render inline as
+              interactive cards (ChatGPT/Claude artifact style) once the turn
+              finishes; while streaming they stay plain file cards, and the
+              switch-over doubles as the "done" signal. Everything else keeps
+              the classic card (click to open the preview panel). */}
           {message.artifacts && message.artifacts.length > 0 && (
-            <div className="flex flex-col items-start">
-              {message.artifacts.map((a) => (
-                <FileCard key={a.abs_path || a.rel_path} meta={a} turnSeq={turnSeq} />
-              ))}
+            <div className="flex flex-col items-start w-full">
+              {message.artifacts.map((a) => {
+                const kind = a.kind || kindOf(a.file_name)
+                if (kind === 'html' && !message.isStreaming) {
+                  return <InlineHtmlCard key={a.abs_path || a.rel_path} meta={a} />
+                }
+                return <FileCard key={a.abs_path || a.rel_path} meta={a} turnSeq={turnSeq} />
+              })}
             </div>
           )}
 

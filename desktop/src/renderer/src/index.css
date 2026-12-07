@@ -524,6 +524,33 @@ body * {
   padding: 0;
 }
 
+/* Inline mermaid diagrams (```mermaid fences rendered by Markdown.tsx):
+   a card-like block holding the diagram, horizontally scrollable for wide
+   graphs. While mermaid is loading/rendering the container shows nothing. */
+.msg-content .mermaid-block {
+  margin: 0.7em 0;
+  border-radius: 10px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  overflow-x: auto;
+}
+.msg-content .mermaid-block .mermaid-diagram {
+  display: flex;
+  justify-content: center;
+  padding: 12px 10px;
+  min-height: 60px;
+}
+.msg-content .mermaid-block .mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+.msg-content .mermaid-block .mermaid-diagram pre {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  width: 100%;
+}
+
 /* Message list only. It follows the chat pane (a small side gutter,
    not a locked 48rem / 768px strip) so a large window uses the width,
    capped at 64rem so ultra-wide screens keep readable line lengths.

@@ -587,6 +587,19 @@ class ApiClient {
     return this.request(`/api/workspace/resolve?path=${encodeURIComponent(path)}${this.sessionQuery(session)}`)
   }
 
+  /** Raw text of a workspace URL (raw_url), for inline code views. */
+  async fetchText(previewPath: string): Promise<string> {
+    const url = /^https?:\/\//.test(previewPath)
+      ? previewPath
+      : `${this.baseUrl}${previewPath}`
+    const res = await fetch(this.withToken(url), {
+      credentials: 'include',
+      headers: this.authToken ? { Authorization: `Bearer ${this.authToken}` } : undefined,
+    })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    return res.text()
+  }
+
   /**
    * Text content of one workspace file, for the preview panel's editor.
    *
