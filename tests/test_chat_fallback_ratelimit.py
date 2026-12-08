@@ -64,7 +64,12 @@ def _executor(model, monkeypatch):
     # across tests, and it carries state between tests. The retry pacing these
     # tests assert lives in the wait curves, which are checked directly.
     monkeypatch.setattr("agent.protocol.agent_stream._throttle_api_window",
-                        lambda: None)
+                        lambda provider_id, rpm: None)
+    # The retry pacing depends on the provider's rate-limit profile. The test
+    # model carries no bot routing, so resolution degrades to unlimited — the
+    # 429 curve below pins exactly that: exponential 2→4→8… capped at 60s.
+    monkeypatch.setattr("agent.protocol.agent_stream._resolve_rate_limit",
+                        lambda model: ("", None))
     return executor
 
 
@@ -144,9 +149,11 @@ class TestRateLimitWithoutABackup:
         with pytest.raises(Exception):
             executor._call_llm_stream(retry_on_empty=False)
 
-        # Fixed 6s interval every time — the company API allows 10 req/min,
-        # so the retry paces at 10/min instead of an exponential burst.
-        assert slept == [6] * 10
+        # Uncapped provider (resolution degrades to unlimited for a model
+        # with no routing): the 429 curve is exponential 2→4→8… capped at
+        # 60s, not the company-API fixed interval.
+        expected = [min(60, 2 ** min(i, 5)) for i in range(10)]
+        assert slept == expected
 
 
 class TestOtherErrorsAreUnaffected:
