@@ -108,7 +108,7 @@ export function resolveInstancePaths(fromDir: string = __dirname): InstancePaths
     ? path.resolve(envData)
     : override.dataDir
       ? override.dataDir
-      : sentinelDir
+      : sentinelDir && sentinelDir !== process.resourcesPath
         ? path.join(sentinelDir, 'data')
         : path.join(os.homedir(), '.maliang')
 

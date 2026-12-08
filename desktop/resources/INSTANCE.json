@@ -1,18 +1,7 @@
 {
   "instance": "maliang",
-  "purpose": "四链融合独立安装版（创新链/产业链/人才链/资本链，团队只含这四个智能体）",
-  "isolated_from": {
-    "program": "E:\\maliang",
-    "data_dir": "C:\\Users\\202313680\\.maliang",
-    "workspace": "C:\\Users\\202313680\\maliang",
-    "web_port": 9876
-  },
-  "this_instance": {
-    "program": "E:\\maliangv1",
-    "workspace": "E:\\maliangv1-workspace",
-    "web_port": 9881
-  },
-  "data_dir": "E:\\maliangv1-data",
-  "note": "安装版哨兵：随 extraResources 打进 resources 目录。打包模式下主进程从这里读取 data_dir（显式覆盖），实现程序目录与数据目录解耦。删除或改动 data_dir 会使实例退回 ~/.maliang，与现有马良冲突。instance 字段为产品名标识（maliang）；程序/数据/工作空间路径保持本机现状（E:\\maliangv1*），与数据目录 config.json 绑定。",
-  "created": "2026-11-27"
+  "purpose": "桌面安装版数据目录声明（程序目录与数据目录解耦）",
+  "data_dir": "",
+  "note": "安装版哨兵：随 extraResources 打进 resources 目录。data_dir 留空 = 数据目录按默认规则落位（%USERPROFILE%\\.maliang），与本机其他实例的隔离靠 electron userData 与端口协商机制保证。开发机如需多实例隔离，用环境变量 MALIANG_DATA_DIR 显式指定，不要改本文件。",
+  "created": "2026-12-08"
 }
