@@ -202,48 +202,107 @@ def _nonnegative_int(value: Any) -> int:
 # 8th retry; capping each wait at 60s keeps the cumulative sleep in bounds.
 RATE_LIMIT_MAX_WAIT = 60  # seconds
 
-# Company API rate-limit profile: at most 10 requests per minute are allowed,
-# so retries pace at a fixed 6-second interval (10/min) instead of an
-# exponential curve that would burst against the same window it just tripped.
+# Company API rate-limit profile: the internal gateway (天枢) allows at most
+# 10 requests per minute, so its retries pace at a fixed 6-second interval
+# (10/min) instead of an exponential curve that would burst against the same
+# window it just tripped. These are the DEFAULTS: the effective profile is
+# looked up per provider at call time (see _resolve_rate_limit), so external
+# providers run unthrottled and the user can re-configure the internal one
+# from the models console.
 RATE_LIMIT_RETRY_INTERVAL = 6   # seconds between attempts
 RATE_LIMIT_MAX_RETRIES = 10     # attempts within one retry sequence
 
-# Sliding-window throttle applied to EVERY model call (not just retries).
-# A multi-turn agent run issues one LLM request per tool round; a fast run
-# with quick tools can easily fire more than 10 in a minute even when each
-# individual call succeeds — and the gateway then starts killing streams
-# mid-response, which shows up as empty replies with stop_reason=None, not
-# as a 429. Throttling the call itself is the only place that can prevent
+# Per-provider sliding-window throttle applied to EVERY model call (not just
+# retries). A multi-turn agent run issues one LLM request per tool round; a
+# fast run with quick tools can easily fire more than 10 in a minute even when
+# each individual call succeeds — and the internal gateway then starts killing
+# streams mid-response, which shows up as empty replies with stop_reason=None,
+# not as a 429. Throttling the call itself is the only place that can prevent
 # that: by the time the empty response arrives the window is already spent.
+#
+# The window is keyed by provider id (bot_type), NOT process-wide: the old
+# single global window throttled external providers by the internal gateway's
+# quota, and the two providers' windows must never cross-count. The cap for
+# each provider comes from the user's models-console configuration
+# (rate_limit_rpm); None means unlimited — the throttle is a no-op for that
+# provider. A provider id of "" (unset routing) shares the "tianshu-like"
+# internal default only when config resolves it to one; otherwise unlimited.
 _API_WINDOW_SECONDS = 60.0
-_API_WINDOW_MAX_CALLS = 10
-_api_call_timestamps: List[float] = []  # process-wide, all agent sessions
+_api_call_timestamps: Dict[str, List[float]] = {}  # {provider_id: [timestamps]}
 # Parallel tool rounds fire one LLM call per worker thread (subagents run
 # their own agent loops in a ThreadPoolExecutor), and title generation runs
 # on yet another thread — without a lock, N concurrent threads all observe
-# len(window) < 10 before any of them appends and all pass through, which is
+# len(window) < cap before any of them appends and all pass through, which is
 # exactly how a 15-subagent burst blew the window to 28 entries in the logs
 # while the throttle reported "waiting 0.0s".
 _api_window_lock = threading.Lock()
 
 
-def _throttle_api_window() -> None:
-    """Sleep until this process's call rate fits 10 requests per 60 seconds.
+def _resolve_rate_limit(model):
+    """Effective rate-limit profile of the provider the model routes to.
 
-    Keeps the most recent timestamps in a module-level sliding window; the
-    agent loop calls this right before every model request. The check-then-
-    append is atomic under ``_api_window_lock``: concurrent callers queue on
-    the lock and each one re-evaluates the window after the previous holder
-    has registered its call, so a parallel burst is spread across the window
-    instead of racing through it.
+    Returns ``(provider_id, rpm_or_None)``. ``rpm`` is the requests-per-minute
+    cap configured for that provider — an int when the provider sits behind a
+    quota (the internal gateway defaults to 10, user-overridable from the
+    models console), and None when the provider has no cap (external vendors).
+
+    The provider id comes from the model's own ``_resolve_bot_type``, which is
+    the authoritative routing resolution (it accounts for an engaged fallback,
+    session overrides, and Agent pins). Any resolution failure degrades to
+    unlimited: a misconfigured resolver must never wedge every model call
+    behind a wrong quota.
     """
+    provider_id = ""
+    rpm = None
+    try:
+        # AgentLLMModel._resolve_bot_type: accounts for the engaged fallback,
+        # session overrides and Agent pins. The plain ``bot`` attribute is
+        # created lazily and may not exist yet — asking the model is cheaper
+        # and always current.
+        resolver = getattr(model, "_resolve_bot_type", None)
+        if callable(resolver):
+            bot_type = resolver(getattr(model, "model", "") or "")
+        else:
+            bot = getattr(model, "bot", None)
+            bot_type = getattr(bot, "_bot_type", None) or getattr(bot, "bot_type", None)
+            if not bot_type:
+                bot_type = getattr(model, "bot_type", "") or ""
+        provider_id = (bot_type or "").strip() if isinstance(bot_type, str) else ""
+
+        from models.custom_provider import resolve_rate_limit_rpm
+        rpm = resolve_rate_limit_rpm(provider_id)
+    except Exception as e:
+        logger.debug(f"[Agent] rate-limit profile unresolved (unlimited): {e}")
+        rpm = None
+    return provider_id, rpm
+
+
+def _throttle_api_window(provider_id: str, rpm: Optional[int]) -> None:
+    """Sleep until this process's call rate fits the provider's RPM cap.
+
+    Keeps the most recent timestamps per provider in a module-level sliding
+    window; the agent loop calls this right before every model request. The
+    check-then-append is atomic under ``_api_window_lock``: concurrent callers
+    queue on the lock and each one re-evaluates the window after the previous
+    holder has registered its call, so a parallel burst is spread across the
+    window instead of racing through it.
+
+    ``rpm=None`` (external providers, or any provider the user left uncapped)
+    is a no-op — external models have no company gateway quota to obey.
+    ``rpm=0`` is also unlimited: the models console stores 0 as an explicit
+    "no limit" so a user can lift even the internal default.
+    """
+    if rpm is None or rpm <= 0:
+        return
+    cap = int(rpm)
     with _api_window_lock:
+        window = _api_call_timestamps.setdefault(provider_id, [])
         now = time.monotonic()
         # Drop timestamps that left the window.
-        while _api_call_timestamps and now - _api_call_timestamps[0] >= _API_WINDOW_SECONDS:
-            _api_call_timestamps.pop(0)
-        if len(_api_call_timestamps) < _API_WINDOW_MAX_CALLS:
-            _api_call_timestamps.append(now)
+        while window and now - window[0] >= _API_WINDOW_SECONDS:
+            window.pop(0)
+        if len(window) < cap:
+            window.append(now)
             return
         # Window full: wait until the oldest call leaves it. Other threads
         # queue on the lock behind this one and may take the freed slot while
@@ -251,21 +310,22 @@ def _throttle_api_window() -> None:
         # slot is actually available. Each iteration sleeps only until the
         # next timestamp leaves the window, so the loop always makes progress
         # and terminates once the real clock advances past stale entries.
-        for _ in range(_API_WINDOW_MAX_CALLS + 1):
+        for _ in range(cap + 1):
             now = time.monotonic()
-            while _api_call_timestamps and now - _api_call_timestamps[0] >= _API_WINDOW_SECONDS:
-                _api_call_timestamps.pop(0)
-            if len(_api_call_timestamps) < _API_WINDOW_MAX_CALLS:
+            while window and now - window[0] >= _API_WINDOW_SECONDS:
+                window.pop(0)
+            if len(window) < cap:
                 break
-            wait = _API_WINDOW_SECONDS - (now - _api_call_timestamps[0])
+            wait = _API_WINDOW_SECONDS - (now - window[0])
             if wait <= 0:
                 break
             logger.info(
-                f"⏳ API rate-limit pacing: {len(_api_call_timestamps)} calls in the "
-                f"last {_API_WINDOW_SECONDS:.0f}s, waiting {wait:.1f}s before the next"
+                f"⏳ API rate-limit pacing [{provider_id or 'default'}]: {len(window)}/{cap} "
+                f"calls in the last {_API_WINDOW_SECONDS:.0f}s, waiting {wait:.1f}s "
+                f"before the next"
             )
             time.sleep(wait)
-        _api_call_timestamps.append(now)
+        window.append(now)
 
 
 # Once a trim is due, history is cut to this share of the token budget and of
@@ -1896,12 +1956,15 @@ class AgentStreamExecutor:
 
         self._emit_event("message_start", {"role": "assistant"})
 
-        # Pace every model call to the company API's 10 req/min window. This
-        # must happen before the request is sent: a stream the gateway kills
-        # for exceeding the rate arrives as an empty response, which no amount
-        # of retrying afterwards can fix (each retry spends another slot).
+        # Pace every model call to its provider's rate limit. This must
+        # happen before the request is sent: a stream the gateway kills for
+        # exceeding the rate arrives as an empty response, which no amount of
+        # retrying afterwards can fix (each retry spends another slot). The
+        # cap is per provider — the internal gateway defaults to 10 req/min
+        # (user-configurable), external providers are unlimited.
         try:
-            _throttle_api_window()
+            _provider_id, _rpm = _resolve_rate_limit(self.model)
+            _throttle_api_window(_provider_id, _rpm)
         except Exception as e:
             logger.debug(f"[Agent] api throttle skipped: {e}")
 
@@ -2253,15 +2316,23 @@ class AgentStreamExecutor:
                             and retry_count < link_retries)
 
             if should_retry:
-                # Company API allows at most 10 requests per minute, so a
-                # 429 is paced at a fixed 6-second interval (10/min) — an
-                # exponential curve would burst against the very window that
-                # just tripped. Other retryable errors keep the short ramp.
-                if is_rate_limit:
-                    wait_time = RATE_LIMIT_RETRY_INTERVAL
+                # Retry pacing branches on the provider's configured rate
+                # limit. A provider with an RPM cap (the internal gateway)
+                # paces 429s at 60/RPM — a fixed interval that never bursts
+                # against the very window that just tripped. An uncapped
+                # provider (external vendors) hit a 429 for its own reasons
+                # (its quota, shared infrastructure) — an exponential ramp
+                # respects that without assuming any particular number.
+                # Other retryable errors keep the short ramp in both cases.
+                _provider_id, _provider_rpm = _resolve_rate_limit(self.model)
+                if is_rate_limit and _provider_rpm:
+                    wait_time = max(1.0, 60.0 / int(_provider_rpm))
+                elif is_rate_limit:
+                    # Uncapped provider: exponential 2→4→8→…s, capped at 60s.
+                    wait_time = min(RATE_LIMIT_MAX_WAIT, 2 ** min(retry_count, 5))
                 else:
                     wait_time = (retry_count + 1) * 2  # 2s, 4s, 6s for other errors
-                
+
                 logger.warning(f"⚠️ LLM API error (attempt {retry_count + 1}/{link_retries}): {e}")
                 logger.info(f"Retrying in {wait_time}s...")
 
@@ -2269,10 +2340,16 @@ class AgentStreamExecutor:
                 # model looks like a hung client; with it the wait is legible.
                 try:
                     if is_rate_limit:
-                        notice = _t(
-                            f"⏳ 触发模型服务限流（API 每分钟最多 10 次），每 {RATE_LIMIT_RETRY_INTERVAL} 秒重试一次，第 {retry_count + 1}/{RATE_LIMIT_MAX_RETRIES} 次…",
-                            f"⏳ Rate limited (API allows 10 requests/min); retrying every {RATE_LIMIT_RETRY_INTERVAL}s, attempt {retry_count + 1}/{RATE_LIMIT_MAX_RETRIES}…",
-                        )
+                        if _provider_rpm:
+                            notice = _t(
+                                f"⏳ 触发模型服务限流（该服务每分钟最多 {int(_provider_rpm)} 次），每 {wait_time:.0f} 秒重试一次，第 {retry_count + 1}/{RATE_LIMIT_MAX_RETRIES} 次…",
+                                f"⏳ Rate limited (provider allows {int(_provider_rpm)} requests/min); retrying every {wait_time:.0f}s, attempt {retry_count + 1}/{RATE_LIMIT_MAX_RETRIES}…",
+                            )
+                        else:
+                            notice = _t(
+                                f"⏳ 触发模型服务限流，{wait_time:.0f} 秒后自动重试（第 {retry_count + 1}/{RATE_LIMIT_MAX_RETRIES} 次）…",
+                                f"⏳ Rate limited by the model provider; retrying in {wait_time:.0f}s (attempt {retry_count + 1}/{RATE_LIMIT_MAX_RETRIES})…",
+                            )
                     else:
                         notice = _t(
                             f"⏳ 请求出错，{wait_time} 秒后自动重试（第 {retry_count + 1} 次）…",
@@ -2430,13 +2507,21 @@ class AgentStreamExecutor:
         # arrives as HTTP 200 with nothing) cluster in time — retrying one
         # second later lands in the same window, so the old single-shot retry
         # converted one failure into a guaranteed one. A burst can burn the
-        # whole 10-call/60s quota in a heartbeat, and the gateway then keeps
-        # cutting streams until the window refills — so the retry budget must
-        # outlast a full minute: ten attempts at the company API's 6-second
-        # pace (~60s+ of coverage, same budget as the 429 path). Each retry
-        # goes through _throttle_api_window() too, so the retries themselves
-        # can never push the call rate over 10/min and dig the hole deeper.
-        EMPTY_RESPONSE_BACKOFF_SECONDS = (RATE_LIMIT_RETRY_INTERVAL,) * RATE_LIMIT_MAX_RETRIES
+        # whole quota in a heartbeat, and the gateway then keeps cutting
+        # streams until the window refills — so the retry budget must outlast
+        # a full minute. The pace follows the provider's configured RPM (the
+        # internal gateway: 10 attempts at 60/RPM ≈ 6s each, ~60s+ of
+        # coverage); uncapped providers get the same attempt budget at the
+        # gentle 2s pace — their empty responses come from transient gateway
+        # hiccups, not a quota window. Each retry goes through
+        # _throttle_api_window() too, so the retries themselves can never
+        # push the call rate over the provider's cap and dig the hole deeper.
+        _empty_pace_provider, _empty_pace_rpm = _resolve_rate_limit(self.model)
+        if _empty_pace_rpm:
+            _empty_step = max(1.0, 60.0 / int(_empty_pace_rpm))
+        else:
+            _empty_step = 2.0
+        EMPTY_RESPONSE_BACKOFF_SECONDS = (_empty_step,) * RATE_LIMIT_MAX_RETRIES
         if (retry_on_empty and not full_content and not tool_calls
                 and not self.allow_empty_response):
             steer_inbox = getattr(self, "steer_inbox", None)

@@ -20,6 +20,16 @@ TIANSHU_API_BASE = "https://ai.sda.changan.com.cn/api/v1"
 CHANGAN_HUOSHAN_API_BASE = "https://ark.cn-beijing.volces.com/api/v3"
 _PLACEHOLDER_V1 = "https://...../v1"
 
+# Per-provider rate-limit defaults, in requests per minute. Only the internal
+# gateway (天枢 / 长安火山) sits behind a company quota — the historical hard
+# limit was 10 req/min. External / custom providers have no such gateway, so
+# their default is unlimited (None). Each value is user-overridable via the
+# models console; a user-entered 0 means "explicitly unlimited".
+PROVIDER_DEFAULT_RPM = {
+    "tianshu": 10,
+    "changan_huoshan": 10,
+}
+
 # User-facing chat model catalog. Only these three options appear in the
 # desktop/web provider pickers. Other vendor bot implementations remain
 # in the codebase for compatibility, but they are not offered in the UI.

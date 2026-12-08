@@ -176,6 +176,71 @@ def resolve_custom_headers(bot_type=None):
 TIANSHU_DEFAULT_BASE = "https://ai.sda.changan.com.cn/api/v1"
 CHANGAN_HUOSHAN_DEFAULT_BASE = "https://ark.cn-beijing.volces.com/api/v3"
 
+# Per-provider rate-limit defaults live in the vendor catalogue
+# (channel.web.core.providers) next to PROVIDER_MODELS; import lazily inside
+# resolve_rate_limit_rpm to keep this module importable without the web
+# channel package (it pulls in the config module chain).
+
+
+def _parse_rpm_value(raw):
+    """Normalize a user-entered RPM value to ``int >= 0`` or None.
+
+    Returns None for empty/missing/invalid values (= use the provider
+    default), and the integer itself otherwise. 0 means unlimited.
+    """
+    if raw is None:
+        return None
+    if isinstance(raw, str):
+        raw = raw.strip()
+        if not raw:
+            return None
+    try:
+        value = int(float(raw))
+    except (TypeError, ValueError):
+        return None
+    return value if value >= 0 else None
+
+
+def resolve_rate_limit_rpm(bot_type=None):
+    """Requests-per-minute cap of the provider ``bot_type`` routes to.
+
+    Resolution order:
+      1. ``custom:<id>`` → the entry's ``rate_limit_rpm`` field.
+      2. Catalog providers (tianshu / changan_huoshan) → the
+         ``<id>_rate_limit_rpm`` config field, falling back to
+         ``PROVIDER_DEFAULT_RPM``.
+      3. Everything else (openai-compatible vendors, legacy flat custom,
+         linkai, ...) → None = unlimited.
+
+    :return: ``int`` requests-per-minute (0 = explicitly unlimited), or
+             ``None`` when the provider has no cap configured.
+    """
+    if bot_type is None:
+        bot_type = conf().get("bot_type", "")
+    bt = (bot_type or "").strip()
+
+    if bt.startswith("custom:"):
+        provider = _find_provider_by_id(get_custom_providers(), bt[7:])
+        if provider is None:
+            return None
+        value = _parse_rpm_value(provider.get("rate_limit_rpm"))
+        return value  # None = unlimited for custom providers
+
+    if bt in OPENAI_COMPAT_CATALOG_PROVIDERS:
+        value = _parse_rpm_value(conf().get(f"{bt}_rate_limit_rpm"))
+        if value is not None:
+            return value
+        # Lazy import: PROVIDER_DEFAULT_RPM lives with the vendor catalogue,
+        # which imports heavier web-channel machinery.
+        try:
+            from channel.web.core.providers import PROVIDER_DEFAULT_RPM
+        except Exception:
+            PROVIDER_DEFAULT_RPM = {"tianshu": 10, "changan_huoshan": 10}
+        return PROVIDER_DEFAULT_RPM.get(bt)  # 10 for internal, None otherwise
+
+    # Legacy flat "custom" and every other vendor: no gateway quota.
+    return None
+
 OPENAI_COMPAT_CATALOG_PROVIDERS = {
     "tianshu": ("tianshu_api_key", "tianshu_api_base", TIANSHU_DEFAULT_BASE),
     "changan_huoshan": ("changan_huoshan_api_key", "changan_huoshan_api_base", CHANGAN_HUOSHAN_DEFAULT_BASE),

@@ -24,6 +24,7 @@ from channel.web.core._common import (
 )
 from channel.web.core.providers import (
     PROVIDER_MODELS,
+    PROVIDER_DEFAULT_RPM,
     is_real_key,
     legacy_custom_in_use,
     mask_key,
@@ -782,6 +783,9 @@ class ModelsHandler:
                 "custom_name": name,
                 "active": (pid == active_id),
                 "model": p.get("model") or "",
+                # User-configured rate limit (requests per minute); absent
+                # means unlimited for external providers.
+                "rate_limit_rpm": p.get("rate_limit_rpm"),
                 # Custom cards are edited via the dedicated set_custom_provider
                 # action, not the field-based set_provider flow, so the field
                 # names are intentionally null.
@@ -850,6 +854,11 @@ class ModelsHandler:
                 "api_base": raw_base or (p.get("api_base_default") or ""),
                 "api_base_default": p.get("api_base_default") or "",
                 "api_base_placeholder": p.get("api_base_placeholder") or "",
+                # Rate limit: the user's explicit override when present,
+                # otherwise the provider's built-in default (10 for the
+                # internal gateway, None = unlimited for everything else).
+                "rate_limit_rpm": local_config.get(f"{pid}_rate_limit_rpm",
+                                                   PROVIDER_DEFAULT_RPM.get(pid)),
                 # Raw stored overlay (overrides + tombstones), so the editor can
                 # tell what the user actually changed from the presets.
                 "catalog": overrides,
@@ -1975,6 +1984,26 @@ class ModelsHandler:
             file_cfg[base_field] = api_base
             applied[base_field] = True
 
+        # Per-provider rate limit (requests per minute). Presence is
+        # significant like api_base: an explicit "" / missing key means "no
+        # change", while a submitted number persists it and a submitted 0
+        # means "explicitly unlimited". The default for internal gateway
+        # providers (10 req/min) lives in PROVIDER_DEFAULT_RPM and applies
+        # only while the user has never touched this field.
+        rate_field = f"{provider_id}_rate_limit_rpm"
+        if "rate_limit_rpm" in data:
+            from models.custom_provider import _parse_rpm_value
+            rpm_value = _parse_rpm_value(data.get("rate_limit_rpm"))
+            if rpm_value is None:
+                # Explicitly clearing the field restores the built-in default.
+                local_config.pop(rate_field, None)
+                file_cfg.pop(rate_field, None)
+                applied[rate_field] = "default"
+            else:
+                local_config[rate_field] = rpm_value
+                file_cfg[rate_field] = rpm_value
+                applied[rate_field] = rpm_value
+
         if not applied:
             # Nothing actually changed (e.g. user opened the modal and hit
             # save without editing). Treat as a successful no-op so the
@@ -2152,6 +2181,11 @@ class ModelsHandler:
             entry = {"id": provider_id, "name": name, "api_key": api_key, "api_base": api_base}
             if model:
                 entry["model"] = model
+            if "rate_limit_rpm" in data:
+                from models.custom_provider import _parse_rpm_value
+                rpm_value = _parse_rpm_value(data.get("rate_limit_rpm"))
+                if rpm_value is not None:
+                    entry["rate_limit_rpm"] = rpm_value
             providers.append(entry)
             created = True
         else:
@@ -2175,6 +2209,19 @@ class ModelsHandler:
                     existing["model"] = model
                 else:
                     existing.pop("model", None)
+            # Per-provider rate limit (requests per minute). Same presence
+            # contract as model: an explicit "" clears it (= unlimited for
+            # external providers), a missing key keeps it.
+            if "rate_limit_rpm" in data:
+                from models.custom_provider import _parse_rpm_value
+                rpm_value = _parse_rpm_value(data.get("rate_limit_rpm"))
+                if rpm_value is None:
+                    existing.pop("rate_limit_rpm", None)
+                else:
+                    existing["rate_limit_rpm"] = rpm_value
+            else:
+                # Editing other fields must not silently drop a saved RPM.
+                existing.setdefault("rate_limit_rpm", existing.get("rate_limit_rpm"))
             created = False
 
         # Decide bot_type — only switch when explicitly requested.
@@ -2274,7 +2321,6 @@ class ModelsHandler:
         try:
             from models.custom_provider import (
                 OPENAI_COMPAT_CATALOG_PROVIDERS, resolve_custom_credentials,
-                parse_custom_bot_type,
             )
             from models.openai.openai_http_client import OpenAIHTTPClient
 

@@ -63,10 +63,14 @@ class TestEmptyResponseBackoff:
 
         assert text == ""
         assert tool_calls == []
-        # 1s, then 3s, then 8s — outlasting a short gateway outage window.
-        assert sleeps == [1, 3, 8]
-        # 1 original attempt + 3 backoff retries.
-        assert executor.model.calls == 4
+        # 1044561a replaced the 1s/3s/8s curve with the rate-limit budget
+        # (10 attempts) so the retries always outlast the gateway's 60s quota
+        # window: a 1s/3s/8s ramp lands back inside the same outage. The
+        # test model has no resolvable provider, so the uncapped pace (2s)
+        # applies.
+        assert sleeps == [2.0] * 10
+        # 1 original attempt + 10 backoff retries.
+        assert executor.model.calls == 11
 
     def test_a_disabled_retry_gets_a_single_attempt(self, monkeypatch):
         executor, sleeps = _empty_executor(monkeypatch)
@@ -139,8 +143,9 @@ class TestEmptyResponseFallsBack:
 
         assert text == "ok"
         assert tool_calls == []
-        # 4 primary attempts (1 + 3 backoff), then the backup answers.
-        assert executor.model.models.count("primary-model") == 4
+        # 11 primary attempts (1 + the 6s x 10 rate-limit profile backoff),
+        # then the backup answers.
+        assert executor.model.models.count("primary-model") == 11
         assert executor.model.models[-1] == "backup-model"
 
 

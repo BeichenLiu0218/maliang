@@ -5,7 +5,7 @@ The frontend renders every update as a task axis (timeline): done / in-progress
 The tool is deliberately tiny - it only records what the model declares - and
 it never blocks the run: a failed update costs a hint, not the turn.
 """
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 from agent.tools.base_tool import BaseTool, ToolResult
 from common.log import logger

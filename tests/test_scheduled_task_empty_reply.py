@@ -67,7 +67,14 @@ class EmptyResponseFallbackTest(unittest.TestCase):
         response = _run_with_silent_model(_make_executor(allow_empty_response=False))
 
         self.assertTrue(response)
-        self.assertIn("无法生成回复", response)
+        # d9ba1902 made the fallback text honest about the upstream outage
+        # ("the model service returned no content after retries") instead of
+        # implying a rephrase would help ("无法生成回复"); either way it must
+        # be a real apology addressed to the user, never silence.
+        self.assertTrue(
+            "无法生成回复" in response or "没有返回任何内容" in response,
+            f"unexpected fallback text: {response!r}",
+        )
 
     def test_explicit_response_prompt_permits_silence_only_when_allowed(self):
         self.assertIn("返回空", _make_executor(True)._explicit_response_prompt())

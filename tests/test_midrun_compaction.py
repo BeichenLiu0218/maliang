@@ -6,7 +6,6 @@ the model echoed the restored-history interruption note verbatim as its "final
 answer". The note was then persisted, and the next run's model read it as
 genuine history and invented a "the system cut me off" story.
 """
-import pytest
 
 from agent.protocol import agent_stream as mod
 from agent.protocol.agent_stream import _is_interruption_note_echo
