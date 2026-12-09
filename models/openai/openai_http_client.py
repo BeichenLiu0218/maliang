@@ -159,7 +159,7 @@ def schedule_http_warmup(api_base: Optional[str] = None) -> None:
 
 
 _APP_TITLE = "maliang"
-_APP_REFERER = "https://changanqianzhan.local/maliang"
+_APP_REFERER = "http://localhost/maliang"
 
 
 # Optional client-source tag. Only sent to the source-tagged hosts below, so no
