@@ -5,7 +5,7 @@ import os from 'os'
 /**
  * 多实例隔离的路径解析（maliang-4chain，2026-11-26）。
  *
- * 背景：本机上还装着另一个 maliang 实例（E:\maliang，数据 ~/.maliang，
+ * 背景：本机上可能还装着另一个 maliang 实例（数据 ~/.maliang，
  * 工作空间 ~/maliang，端口 9876）。原版把数据目录和 Electron 的 userData 都
  * 写死成单一位置，两个实例会互相踩：
  *   · MALIANG_DATA_DIR 恒为 ~/.maliang → 两实例共写同一份 config.json / run.log
@@ -83,7 +83,7 @@ export function resolveInstancePaths(fromDir: string = __dirname): InstancePaths
   //   · 安装版：asar 的 fs 补丁让向上爬同样能命中 resources/INSTANCE.json
   //     （随 extraResources 打进安装包）。
   // 关键：命中后一律读取哨兵内的 data_dir 显式覆盖。安装版的程序目录
-  // （如 E:\maliang\resources）不是数据目录，若不读覆盖，dataDir 会
+  // （如 <安装目录>\resources）不是数据目录，若不读覆盖，dataDir 会
   // 落到 resources/data——一份空目录，config.json 读不到，端口与工作
   // 空间全部回退默认值，从而与现有马良实例撞库。
   let sentinelDir = findSentinelDir(fromDir)

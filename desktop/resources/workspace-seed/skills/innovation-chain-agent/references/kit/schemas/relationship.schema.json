@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "Relationship",
+  "required": [
+    "relationship_id",
+    "source_id",
+    "target_id",
+    "relationship_type",
+    "evidence_ids"
+  ],
+  "properties": {
+    "relationship_id": {
+      "type": "string"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "target_id": {
+      "type": "string"
+    },
+    "relationship_type": {
+      "enum": [
+        "depends_on",
+        "integrates_with",
+        "substitutes",
+        "competes_with",
+        "complements",
+        "upstream_of",
+        "downstream_of",
+        "co_evolves_with",
+        "co_occurs_with",
+        "hypothesized"
+      ]
+    },
+    "direction": {
+      "enum": [
+        "directed",
+        "undirected"
+      ]
+    },
+    "valid_from": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "valid_until": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    }
+  }
+}

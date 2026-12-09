@@ -1,0 +1,86 @@
+{
+  "project": "ChangAn Industry Chain Agent",
+  "version": "1.0.0",
+  "chain": "产业链",
+  "skills": [
+    {
+      "id": "industry_landscape_mapping",
+      "code": "I01",
+      "name": "产业链全景图谱构建",
+      "path": "skills/I01_industry_landscape_mapping/SKILL.md"
+    },
+    {
+      "id": "enterprise_supplier_discovery",
+      "code": "I02",
+      "name": "企业与供应商识别",
+      "path": "skills/I02_enterprise_supplier_discovery/SKILL.md"
+    },
+    {
+      "id": "supply_chain_dependency_analysis",
+      "code": "I03",
+      "name": "供应链依赖度分析",
+      "path": "skills/I03_supply_chain_dependency_analysis/SKILL.md"
+    },
+    {
+      "id": "industrial_chain_risk_identification",
+      "code": "I04",
+      "name": "产业链风险与断点识别",
+      "path": "skills/I04_industrial_chain_risk_identification/SKILL.md"
+    },
+    {
+      "id": "partner_matching",
+      "code": "I05",
+      "name": "合作伙伴匹配",
+      "path": "skills/I05_partner_matching/SKILL.md"
+    },
+    {
+      "id": "industrialization_readiness_assessment",
+      "code": "I06",
+      "name": "产业化条件评价",
+      "path": "skills/I06_industrialization_readiness_assessment/SKILL.md"
+    },
+    {
+      "id": "make_buy_partner_decision",
+      "code": "I07",
+      "name": "自研自制外购合作决策",
+      "path": "skills/I07_make_buy_partner_decision/SKILL.md"
+    },
+    {
+      "id": "ecosystem_cooperation_design",
+      "code": "I08",
+      "name": "产业生态协同设计",
+      "path": "skills/I08_ecosystem_cooperation_design/SKILL.md"
+    },
+    {
+      "id": "supply_chain_resilience_evaluation",
+      "code": "I09",
+      "name": "供应链韧性评价",
+      "path": "skills/I09_supply_chain_resilience_evaluation/SKILL.md"
+    },
+    {
+      "id": "industrial_trend_forecasting",
+      "code": "I10",
+      "name": "产业趋势与结构演变研判",
+      "path": "skills/I10_industrial_trend_forecasting/SKILL.md"
+    },
+    {
+      "id": "industrial_cost_value_analysis",
+      "code": "I11",
+      "name": "产业成本与价值分布分析",
+      "path": "skills/I11_industrial_cost_value_analysis/SKILL.md"
+    },
+    {
+      "id": "industrial_chain_optimization",
+      "code": "I12",
+      "name": "产业链优化与布局规划",
+      "path": "skills/I12_industrial_chain_optimization/SKILL.md"
+    }
+  ],
+  "core_files": [
+    "AGENT.md",
+    "USER.md",
+    "RULE.md",
+    "MEMORY.md"
+  ],
+  "platform_neutral": true
+}

@@ -1,0 +1,23 @@
+{
+  "workflow_id": "topic_research",
+  "scope": "ICA_internal_only",
+  "description": "产业专题研究，按主题追加对应专业Skill",
+  "skills": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S18",
+    "S19",
+    "S20"
+  ],
+  "team_collaboration": "If specialist work outside ICA scope is required, emit a collaboration request; do not launch another role.",
+  "completion_status": [
+    "completed",
+    "partial",
+    "blocked"
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ICA Task",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "user_goal": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "technology_topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "geography": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "time_range": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "industry_context": {
+          "type": "string"
+        },
+        "enterprise_view": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deliverable_format": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "data_cutoff": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        }
+      },
+      "required": [
+        "technology_topics",
+        "geography",
+        "industry_context"
+      ],
+      "additionalProperties": true
+    },
+    "source_constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "upstream_outputs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "output_requirements": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "task_id",
+    "user_goal",
+    "scope"
+  ]
+}

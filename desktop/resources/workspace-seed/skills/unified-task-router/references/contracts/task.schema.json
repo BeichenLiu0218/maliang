@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://maliang.local/schemas/task.schema.json",
+  "title": "Task Envelope",
+  "type": "object",
+  "required": [
+    "task_id",
+    "user_request",
+    "task_mode",
+    "deliverable"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "user_request": {
+      "type": "string"
+    },
+    "task_mode": {
+      "enum": [
+        "single_function",
+        "single_chain",
+        "cross_chain",
+        "opportunity_discovery",
+        "strategic_planning",
+        "monitoring"
+      ]
+    },
+    "subject": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "geography": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "time_range": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "industry": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "technology": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "company_perspective": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "required_agents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "required_skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "constraints": {
+      "type": "object"
+    },
+    "deliverable": {
+      "type": "object",
+      "required": [
+        "artifact_type",
+        "depth"
+      ],
+      "properties": {
+        "artifact_type": {
+          "type": "string"
+        },
+        "depth": {
+          "enum": [
+            "quick",
+            "professional",
+            "deep"
+          ]
+        },
+        "format": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "max_search_rounds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_sources": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_runtime_steps": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

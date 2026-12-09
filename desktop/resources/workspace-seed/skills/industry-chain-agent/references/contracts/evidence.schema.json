@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence Record",
+  "type": "object",
+  "required": [
+    "evidence_id",
+    "claim",
+    "evidence_type",
+    "source_id",
+    "strength"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string"
+    },
+    "claim": {
+      "type": "string"
+    },
+    "evidence_type": {
+      "enum": [
+        "supports",
+        "contradicts",
+        "context",
+        "absence_check",
+        "forecast_assumption"
+      ]
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "locator": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "quote_or_paraphrase": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "strength": {
+      "enum": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "unrated"
+      ]
+    },
+    "independence_cluster": {
+      "type": "string"
+    },
+    "confidence_note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

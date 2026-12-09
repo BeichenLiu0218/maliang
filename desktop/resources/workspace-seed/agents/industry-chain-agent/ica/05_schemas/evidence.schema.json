@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "evidence_id",
+    "source_title",
+    "source_type",
+    "url_or_location",
+    "published_at",
+    "verification_status"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string"
+    },
+    "source_title": {
+      "type": "string"
+    },
+    "source_type": {
+      "enum": [
+        "government",
+        "company",
+        "academic",
+        "industry_association",
+        "media",
+        "database",
+        "other"
+      ]
+    },
+    "url_or_location": {
+      "type": "string"
+    },
+    "published_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "event_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "retrieved_at": {
+      "type": "string"
+    },
+    "excerpt_or_locator": {
+      "type": "string"
+    },
+    "verification_status": {
+      "enum": [
+        "verified",
+        "pending",
+        "not_found",
+        "no_access",
+        "source_unavailable",
+        "conflicting"
+      ]
+    },
+    "reliability_note": {
+      "type": "string"
+    }
+  }
+}

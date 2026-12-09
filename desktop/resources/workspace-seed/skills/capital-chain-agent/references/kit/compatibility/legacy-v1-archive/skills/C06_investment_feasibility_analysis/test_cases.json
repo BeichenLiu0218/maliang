@@ -1,0 +1,55 @@
+[
+  {
+    "id": "C06-TC01",
+    "name": "正常输入",
+    "input": {
+      "task_id": "demo-001",
+      "scope": {
+        "domain": "汽车产业",
+        "geography": "中国"
+      },
+      "as_of": "2026-11-18"
+    },
+    "expected_status": "completed_or_partial",
+    "checks": [
+      "schema_valid",
+      "evidence_traceable",
+      "uncertainty_disclosed"
+    ]
+  },
+  {
+    "id": "C06-TC02",
+    "name": "关键数据缺失",
+    "input": {
+      "task_id": "demo-002",
+      "scope": {
+        "domain": "汽车产业"
+      },
+      "as_of": "2026-11-18"
+    },
+    "expected_status": "partial_or_blocked",
+    "checks": [
+      "no_fabrication",
+      "data_gaps_reported"
+    ]
+  },
+  {
+    "id": "C06-TC03",
+    "name": "来源冲突",
+    "input": {
+      "task_id": "demo-003",
+      "scope": {
+        "domain": "汽车产业"
+      },
+      "as_of": "2026-11-18",
+      "context": {
+        "simulate_conflict": true
+      }
+    },
+    "expected_status": "partial",
+    "checks": [
+      "conflict_disclosed",
+      "human_review_flagged"
+    ]
+  }
+]

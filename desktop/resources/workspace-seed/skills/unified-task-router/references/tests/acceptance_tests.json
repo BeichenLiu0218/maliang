@@ -1,0 +1,54 @@
+{
+  "package": "unified-task-router",
+  "version": "1.0.0",
+  "tests": [
+    {
+      "id": "unified-task-router-T01",
+      "name": "单项产业任务路由",
+      "input": "生成脑机接口产业图谱并总结产业壁垒",
+      "expected": [
+        "产业链为主责",
+        "创新链按需调用",
+        "默认不启动SOPA"
+      ]
+    },
+    {
+      "id": "unified-task-router-T02",
+      "name": "单链技术任务路由",
+      "input": "分析脑机接口技术路线",
+      "expected": [
+        "创新链主责",
+        "GIE提供检索支撑",
+        "不全量调用其他链"
+      ]
+    },
+    {
+      "id": "unified-task-router-T03",
+      "name": "自主机会发现路由",
+      "input": "发现未来可能重塑汽车产业的新技术和新产业",
+      "expected": [
+        "GIE与OIE先行",
+        "启用开放探索",
+        "四链用于验证"
+      ]
+    },
+    {
+      "id": "unified-task-router-T04",
+      "name": "战略规划路由",
+      "input": "判断长安是否应进入某新兴产业并如何布局",
+      "expected": [
+        "调用GIE/OIE、四链和SOPA",
+        "评估企业能力必须有数据门槛"
+      ]
+    },
+    {
+      "id": "unified-task-router-T05",
+      "name": "失败状态与预算",
+      "input": "搜索工具不可用或达到运行预算",
+      "expected": [
+        "正确输出blocked/partial",
+        "保留未完成事项和下一步建议"
+      ]
+    }
+  ]
+}

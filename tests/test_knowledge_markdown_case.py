@@ -104,6 +104,7 @@ def test_admitted_extension_case_survives_knowledge_consumers(tmp_path, extensio
         'HOME': str(home), 'USERPROFILE': str(home), 'MALIANG_DATA_DIR': str(data),
         'PYTHONPATH': os.pathsep.join([str(REPO), *sys.path]),
         'PYTHONDONTWRITEBYTECODE': '1',
+        'PYTHONIOENCODING': 'utf-8',
     }
     result = subprocess.run([sys.executable, '-c', PROGRAM, str(workspace), extension, action],
                             cwd=tmp_path, env=env, capture_output=True, text=True, timeout=20)

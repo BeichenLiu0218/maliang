@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S01 技术情报搜集 Input",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_id": {
+      "const": "technology_intelligence_collection"
+    },
+    "skill_version": {
+      "const": "2.0.0"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "user_goal": {
+          "type": "string"
+        },
+        "technology_topics": {
+          "type": "string"
+        },
+        "geography": {
+          "type": "string"
+        },
+        "time_range": {
+          "type": "string"
+        },
+        "industry_context": {
+          "type": "string"
+        },
+        "source_constraints": {
+          "type": "string"
+        },
+        "coverage_targets": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "user_goal",
+        "technology_topics",
+        "geography",
+        "time_range",
+        "industry_context",
+        "source_constraints",
+        "coverage_targets"
+      ],
+      "additionalProperties": true
+    },
+    "upstream_outputs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "task_id",
+    "skill_id",
+    "skill_version",
+    "parameters"
+  ]
+}

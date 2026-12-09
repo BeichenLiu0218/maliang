@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S15 技术趋势预测 Input",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_id": {
+      "const": "technology_trend_forecasting"
+    },
+    "skill_version": {
+      "const": "2.0.0"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "technology_scope": {
+          "type": "string"
+        },
+        "historical_evidence": {
+          "type": "string"
+        },
+        "event_series": {
+          "type": "string"
+        },
+        "roadmap_analysis": {
+          "type": "string"
+        },
+        "forecast_horizon": {
+          "type": "string"
+        },
+        "scenario_factors": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "technology_scope",
+        "historical_evidence",
+        "event_series",
+        "roadmap_analysis",
+        "forecast_horizon",
+        "scenario_factors"
+      ],
+      "additionalProperties": true
+    },
+    "upstream_outputs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "task_id",
+    "skill_id",
+    "skill_version",
+    "parameters"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S06 技术概念解析 Input",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_id": {
+      "const": "technology_concept_analysis"
+    },
+    "skill_version": {
+      "const": "2.0.0"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "technology_name": {
+          "type": "string"
+        },
+        "source_facts": {
+          "type": "string"
+        },
+        "related_terms": {
+          "type": "string"
+        },
+        "required_depth": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "technology_name",
+        "source_facts",
+        "related_terms",
+        "required_depth"
+      ],
+      "additionalProperties": true
+    },
+    "upstream_outputs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "task_id",
+    "skill_id",
+    "skill_version",
+    "parameters"
+  ]
+}

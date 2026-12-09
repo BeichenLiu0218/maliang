@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "C18 企业上市与资本市场机会识别 Input",
+  "type": "object",
+  "required": [
+    "task_id",
+    "business_question",
+    "scope",
+    "as_of",
+    "parameters"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "business_question": {
+      "type": "string",
+      "minLength": 5
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "subject",
+        "geography",
+        "period"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "geography": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        },
+        "organization": {
+          "type": "string"
+        },
+        "product_or_project": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "data_access": {
+      "type": "object",
+      "properties": {
+        "internal_authorized": {
+          "type": "boolean"
+        },
+        "authorized_datasets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "external_source_policy": {
+          "type": "string"
+        },
+        "data_classification": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "budget": {
+          "type": "number"
+        },
+        "deadline": {
+          "type": "string"
+        },
+        "hard_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "risk_appetite": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "output_preferences": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "default": "zh-CN"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "html",
+            "markdown",
+            "json",
+            "xlsx",
+            "docx",
+            "pptx",
+            "other"
+          ],
+          "default": "html"
+        },
+        "visual_depth": {
+          "type": "string",
+          "enum": [
+            "brief",
+            "standard",
+            "deep"
+          ],
+          "default": "deep"
+        }
+      },
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "company_set": {
+          "type": "string",
+          "description": "company_set；采用业务确认的口径填写。"
+        },
+        "market": {
+          "type": "string",
+          "description": "market；采用业务确认的口径填写。"
+        },
+        "listing_rules_reference": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "listing_rules_reference列表；每项应可追溯或有定义。"
+        },
+        "financial_disclosures": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "financial_disclosures列表；每项应可追溯或有定义。"
+        },
+        "time_window": {
+          "type": "string",
+          "description": "time_window；采用业务确认的口径填写。"
+        }
+      },
+      "required": [
+        "company_set",
+        "market",
+        "listing_rules_reference",
+        "financial_disclosures",
+        "time_window"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

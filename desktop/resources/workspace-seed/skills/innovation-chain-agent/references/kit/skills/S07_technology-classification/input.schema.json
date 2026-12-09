@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S07 技术分类识别 Input",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_id": {
+      "const": "technology_classification"
+    },
+    "skill_version": {
+      "const": "2.0.0"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "technology_facts": {
+          "type": "string"
+        },
+        "taxonomy_version": {
+          "type": "string"
+        },
+        "enterprise_tech_map_version": {
+          "type": "string"
+        },
+        "classification_policy": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "technology_facts",
+        "taxonomy_version",
+        "enterprise_tech_map_version",
+        "classification_policy"
+      ],
+      "additionalProperties": true
+    },
+    "upstream_outputs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "task_id",
+    "skill_id",
+    "skill_version",
+    "parameters"
+  ]
+}

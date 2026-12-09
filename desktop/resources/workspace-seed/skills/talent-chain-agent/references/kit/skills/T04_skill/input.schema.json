@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T04 人才画像抽取 Input",
+  "type": "object",
+  "required": [
+    "task_id",
+    "business_question",
+    "scope",
+    "as_of",
+    "parameters"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "business_question": {
+      "type": "string",
+      "minLength": 5
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "subject",
+        "geography",
+        "period"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "geography": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        },
+        "organization": {
+          "type": "string"
+        },
+        "product_or_project": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "data_access": {
+      "type": "object",
+      "properties": {
+        "internal_authorized": {
+          "type": "boolean"
+        },
+        "authorized_datasets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "external_source_policy": {
+          "type": "string"
+        },
+        "data_classification": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "budget": {
+          "type": "number"
+        },
+        "deadline": {
+          "type": "string"
+        },
+        "hard_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "risk_appetite": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "output_preferences": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "default": "zh-CN"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "html",
+            "markdown",
+            "json",
+            "xlsx",
+            "docx",
+            "pptx",
+            "other"
+          ],
+          "default": "html"
+        },
+        "visual_depth": {
+          "type": "string",
+          "enum": [
+            "brief",
+            "standard",
+            "deep"
+          ],
+          "default": "deep"
+        }
+      },
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "person_records": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "person_records列表；每项应可追溯或有定义。"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "source_refs列表；每项应可追溯或有定义。"
+        },
+        "profile_schema": {
+          "type": "object",
+          "description": "profile_schema对象；需遵循对应业务字段字典。",
+          "additionalProperties": true
+        },
+        "identity_context": {
+          "type": "string",
+          "description": "identity_context；采用业务确认的口径填写。"
+        }
+      },
+      "required": [
+        "person_records",
+        "source_refs",
+        "profile_schema",
+        "identity_context"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

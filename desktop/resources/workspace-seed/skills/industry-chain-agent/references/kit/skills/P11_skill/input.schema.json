@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P11 产业化条件与市场空间评价 Input",
+  "type": "object",
+  "required": [
+    "task_id",
+    "business_question",
+    "scope",
+    "as_of",
+    "parameters"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "business_question": {
+      "type": "string",
+      "minLength": 5
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "subject",
+        "geography",
+        "period"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "geography": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        },
+        "organization": {
+          "type": "string"
+        },
+        "product_or_project": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "data_access": {
+      "type": "object",
+      "properties": {
+        "internal_authorized": {
+          "type": "boolean"
+        },
+        "authorized_datasets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "external_source_policy": {
+          "type": "string"
+        },
+        "data_classification": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "budget": {
+          "type": "number"
+        },
+        "deadline": {
+          "type": "string"
+        },
+        "hard_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "risk_appetite": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "output_preferences": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "default": "zh-CN"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "html",
+            "markdown",
+            "json",
+            "xlsx",
+            "docx",
+            "pptx",
+            "other"
+          ],
+          "default": "html"
+        },
+        "visual_depth": {
+          "type": "string",
+          "enum": [
+            "brief",
+            "standard",
+            "deep"
+          ],
+          "default": "deep"
+        }
+      },
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "technology_or_product": {
+          "type": "string",
+          "description": "technology_or_product；采用业务确认的口径填写。"
+        },
+        "target_use_cases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "target_use_cases列表；每项应可追溯或有定义。"
+        },
+        "market_segments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "market_segments列表；每项应可追溯或有定义。"
+        },
+        "readiness_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "readiness_evidence列表；每项应可追溯或有定义。"
+        },
+        "cost_inputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "cost_inputs列表；每项应可追溯或有定义。"
+        }
+      },
+      "required": [
+        "technology_or_product",
+        "target_use_cases",
+        "market_segments",
+        "readiness_evidence",
+        "cost_inputs"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

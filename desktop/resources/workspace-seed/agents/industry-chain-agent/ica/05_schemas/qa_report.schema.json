@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "qa_id",
+    "overall_status",
+    "checks"
+  ],
+  "properties": {
+    "qa_id": {
+      "type": "string"
+    },
+    "overall_status": {
+      "enum": [
+        "pass",
+        "pass_with_gaps",
+        "fail"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "check_id",
+          "status"
+        ],
+        "properties": {
+          "check_id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "warning",
+              "fail",
+              "not_applicable"
+            ]
+          },
+          "finding": {
+            "type": "string"
+          },
+          "remediation": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

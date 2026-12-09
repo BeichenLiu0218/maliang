@@ -1,0 +1,1206 @@
+<!doctype html>
+<!--
+================================================================================
+[AI LIVING GENERATIVE TEMPLATE DIRECTIVE — 资本链活模板仿写指令]
+模板编号：T02｜情报与证据分析（关联技能：C13 · C14 · C15）
+使用范式：本文件为 AI 提供的【资本链视觉风格与多图数据分析活模板样板】，绝非死板 JSON 填空表单！
+AI 生成行为铁律：
+1. 复用本页的出版级企业蓝/长安蓝配色、左侧目录长画布、原生矢量 SVG 图表语法（柱状图/折线图/饼图/散点图/气泡图/雷达图/热力图/箱线图/桑基图/地图/漏斗图/关系网）与打印保护；
+2. 严守资本链口径规则（RULE.md）：区分披露金额与媒体估算、区分交易状态、分离事实与判断、包含反方论证与证伪条件；
+3. 生成正式报告时，必须用真实检索数据全面替换示例数据，移除顶部示例提示条，不得保留未核验示例数字；
+4. 配套蓝图：`references/templates/specs/T02.md` 与 `references/templates/DESIGN_SYSTEM_LIVING_GUIDE.md`。
+================================================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T02｜情报与证据分析</title>
+  <style>:root {
+  --navy: #0A192F;
+  --navy-2: #112240;
+  --primary: #1A356C;
+  --accent: #1677FF;
+  --accent-soft: #EFF6FF;
+  --accent-border: #BFDBFE;
+  --teal: #0D9488;
+  --teal-soft: #F0FDFA;
+  --teal-border: #99F6E4;
+  --amber: #D97706;
+  --amber-soft: #FFFBEB;
+  --amber-border: #FDE68A;
+  --red: #DC2626;
+  --red-soft: #FEF2F2;
+  --red-border: #FECACA;
+  --ink: #0F172A;
+  --ink-2: #334155;
+  --muted: #64748B;
+  --subtle: #94A3B8;
+  --bg: #ECF1F7;
+  --paper: #FFFFFF;
+  --surface: #F8FAFC;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --font-sans: 'Inter', 'Microsoft YaHei', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  position: fixed; top: 0; left: 0; width: 272px; height: 100vh;
+  background: var(--navy); color: #CBD5E1;
+  display: flex; flex-direction: column;
+  border-right: 1px solid #1E293B; z-index: 40;
+}
+.sb-brand { padding: 18px 18px 14px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.sb-kicker { font-family: var(--font-mono); font-size: 10px; font-weight: 800; color: #38BDF8; letter-spacing: 0.8px; text-transform: uppercase; }
+.sb-title { font-size: 14.8px; font-weight: 800; color: #FFFFFF; margin-top: 4px; line-height: 1.35; }
+.sb-sub { font-size: 11.2px; color: #94A3B8; margin-top: 3px; }
+.sb-back { display: inline-block; margin-top: 8px; font-size: 11.5px; color: #93C5FD; text-decoration: none; font-weight: 700; }
+.sb-back:hover { color: #FFFFFF; text-decoration: underline; }
+
+.sb-nav { flex: 1; overflow-y: auto; padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; }
+.sb-nav::-webkit-scrollbar { width: 5px; }
+.sb-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 3px; }
+.toc-ch { display: block; padding: 6.5px 10px; border-radius: 5px; font-size: 12.2px; font-weight: 700; color: #E2E8F0; text-decoration: none; transition: background 0.15s; }
+.toc-ch:hover, .toc-ch.active { background: rgba(22, 119, 255, 0.30); color: #FFFFFF; }
+.toc-sub { display: block; padding: 3.5px 10px 3.5px 21px; border-radius: 4px; font-size: 11.5px; color: #94A3B8; text-decoration: none; }
+.toc-sub:hover { color: #FFFFFF; background: rgba(255,255,255,0.06); }
+
+.sb-actions { padding: 12px 14px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 7px; }
+.sb-btn-row { display: flex; gap: 7px; }
+.sb-btn {
+  flex: 1; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
+  color: #FFFFFF; font-size: 11.5px; font-weight: 700; padding: 7px 8px; border-radius: 4px; cursor: pointer;
+}
+.sb-btn:hover { background: var(--accent); border-color: var(--accent); }
+.sb-btn.primary { background: var(--teal); border-color: var(--teal); }
+.sb-btn.primary:hover { background: #0F766E; }
+
+.main-pane { margin-left: 272px; flex: 1; padding: 22px 30px 60px; min-width: 0; }
+.dossier {
+  max-width: 1120px; margin: 0 auto; background: var(--paper);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 20px 50px rgba(10, 25, 47, 0.08);
+}
+.top-accent { height: 6px; background: linear-gradient(90deg, var(--navy) 0%, var(--primary) 42%, var(--accent) 78%, #0D9488 100%); }
+
+/* 示例数据与活模板透明声明条（严格遵守 RULE.md 第4条） */
+.sample-banner {
+  background: #F0F9FF; border-bottom: 1px solid #BAE6FD; padding: 8px 36px;
+  font-size: 12px; color: var(--primary); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.sample-tag { font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; background: var(--accent); color: #FFF; padding: 1.5px 7px; border-radius: 3px; margin-right: 6px; }
+
+/* Masthead */
+.masthead {
+  padding: 28px 36px 24px; border-bottom: 1px solid var(--border-strong);
+  display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+}
+.eyebrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.doc-badge { font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: #FFFFFF; background: var(--navy); padding: 2px 9px; letter-spacing: 0.6px; }
+.role-badge { font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 1px 9px; }
+.wf-badge { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--teal); background: var(--teal-soft); border: 1px solid var(--teal-border); padding: 1px 8px; }
+.h1-title { font-size: 28px; font-weight: 800; color: var(--navy); letter-spacing: -0.4px; line-height: 1.24; }
+.en-sub { font-family: var(--font-mono); font-size: 11.8px; color: var(--muted); margin-top: 4px; letter-spacing: 0.4px; }
+.lead-desc { margin-top: 9px; font-size: 13.8px; color: var(--ink-2); max-width: 800px; }
+.meta-chips { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+.meta-chip { font-size: 11.5px; color: var(--ink-2); background: #FFFFFF; border: 1px solid var(--border-strong); padding: 2px 9px; }
+
+.mosaic-box {
+  display: flex; align-items: center; gap: 14px; padding: 13px 17px;
+  background: #FFFFFF; border: 1px solid var(--border-strong); border-left: 4px solid var(--accent);
+  min-width: 240px;
+}
+.gauge-wrap { width: 74px; height: 74px; flex-shrink: 0; }
+.mosaic-k { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.5px; text-transform: uppercase; }
+.mosaic-v { font-size: 15.5px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+.mosaic-s { font-size: 11.2px; color: var(--muted); margin-top: 2px; }
+
+/* 遥测 KPI 条 */
+.tele-strip { display: grid; grid-template-columns: repeat(6, 1fr); border-bottom: 1px solid var(--border-strong); background: var(--surface); }
+.tele-cell { padding: 13px 15px; border-right: 1px solid var(--border); }
+.tele-cell:last-child { border-right: none; }
+.tele-k { font-size: 10.6px; font-weight: 700; color: var(--muted); letter-spacing: 0.2px; }
+.tele-v { font-size: 18.5px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; margin-top: 3px; line-height: 1.2; }
+.tele-d { font-family: var(--font-mono); font-size: 10.8px; font-weight: 700; color: var(--teal); margin-top: 2px; }
+.tele-d.warn { color: var(--amber); }
+.tele-d.danger { color: var(--red); }
+.tele-s { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.38; }
+
+/* 章节与段落 */
+.chapter { padding: 30px 36px; border-bottom: 1px solid var(--border-strong); }
+.chapter:last-of-type { border-bottom: none; }
+.ch-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 12px; margin-bottom: 20px; border-bottom: 2px solid var(--navy); flex-wrap: wrap; }
+.ch-head.risk-head { border-bottom-color: var(--red); }
+.ch-num { font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.7px; }
+.ch-head.risk-head .ch-num { color: var(--red); }
+.ch-title { font-size: 20px; font-weight: 800; color: var(--navy); margin-top: 2px; line-height: 1.28; }
+.ch-kicker { font-family: var(--font-mono); font-size: 10.5px; color: var(--subtle); text-transform: uppercase; }
+.ch-lead { font-size: 13.8px; color: var(--ink-2); margin-top: -10px; margin-bottom: 20px; }
+
+.sub-block { margin-bottom: 26px; }
+.sub-block:last-child { margin-bottom: 0; }
+.sub-h { font-size: 15.5px; font-weight: 800; color: var(--primary); margin-bottom: 10px; padding-left: 11px; border-left: 4px solid var(--accent); line-height: 1.35; }
+.prose-p { margin-bottom: 10px; color: var(--ink-2); text-align: justify; }
+
+/* 结论与警示 Callout（红色仅用于风险/异常/核心警示） */
+.callout { background: var(--accent-soft); border: 1px solid var(--accent-border); border-left: 5px solid var(--primary); padding: 13px 17px; margin-bottom: 16px; font-size: 13.6px; color: var(--navy); }
+.callout.teal { background: var(--teal-soft); border-color: var(--teal-border); border-left-color: var(--teal); }
+.callout.amber { background: var(--amber-soft); border-color: var(--amber-border); border-left-color: var(--amber); }
+.callout.red { background: var(--red-soft); border-color: var(--red-border); border-left-color: var(--red); color: #7F1D1D; }
+.callout-k { font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; color: var(--accent); text-transform: uppercase; margin-bottom: 3px; letter-spacing: 0.5px; }
+.callout.teal .callout-k { color: var(--teal); }
+.callout.amber .callout-k { color: var(--amber); }
+.callout.red .callout-k { color: var(--red); }
+
+/* 图表画布 */
+.chart-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 16px 0 20px; }
+.figure-box { margin: 16px 0 20px; border: 1px solid var(--border-strong); background: var(--surface); break-inside: avoid; page-break-inside: avoid; }
+.chart-grid-2 .figure-box { margin: 0; }
+.fig-head { padding: 9px 14px; background: #FFFFFF; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.fig-title { font-size: 13px; font-weight: 800; color: var(--navy); }
+.fig-tag { font-family: var(--font-mono); font-size: 10px; color: var(--muted); background: var(--surface); border: 1px solid var(--border); padding: 1px 6px; }
+.fig-canvas { padding: 12px 14px 8px; }
+.fig-canvas svg { width: 100%; height: auto; display: block; }
+.fig-cap { padding: 7px 14px 9px; font-size: 11.4px; color: var(--muted); border-top: 1px dashed var(--border); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.fig-cap strong { color: var(--primary); }
+
+/* 卡片、时间轴、机会/反方卡 */
+.cards-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0 18px; }
+.cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0 18px; }
+.cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0 18px; }
+.card-item { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--primary); padding: 13px 15px; break-inside: avoid; }
+.card-item.teal { border-top-color: var(--teal); }
+.card-item.amber { border-top-color: var(--amber); }
+.card-item.red { border-top-color: var(--red); background: #FFFDFD; }
+.ci-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+.ci-title { font-size: 13.5px; font-weight: 800; color: var(--navy); line-height: 1.35; }
+.ci-desc { font-size: 12.6px; color: var(--ink-2); line-height: 1.6; }
+
+.timeline { position: relative; padding-left: 22px; display: flex; flex-direction: column; gap: 11px; margin: 14px 0 18px; }
+.timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--accent), var(--teal)); }
+.tl-item { position: relative; background: var(--surface); border: 1px solid var(--border); padding: 11px 14px; break-inside: avoid; }
+.tl-item::before { content: ""; position: absolute; left: -20px; top: 14px; width: 10px; height: 10px; border-radius: 50%; background: #FFF; border: 2.5px solid var(--accent); }
+.tl-item.hot { background: var(--accent-soft); border-color: var(--accent-border); }
+.tl-item.hot::before { background: var(--accent); }
+.tl-item.risk { background: var(--red-soft); border-color: var(--red-border); }
+.tl-item.risk::before { border-color: var(--red); background: var(--red); }
+
+/* 表格与交互筛选 */
+.table-block { margin: 16px 0 22px; }
+.table-title { font-size: 13.5px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+.filter-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.search-input { border: 1px solid var(--border-strong); padding: 6px 10px; font-size: 12.5px; min-width: 220px; outline: none; font-family: var(--font-sans); }
+.search-input:focus { border-color: var(--accent); }
+.filter-btn { background: var(--surface); border: 1px solid var(--border-strong); padding: 5px 10px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); cursor: pointer; }
+.filter-btn.active { background: var(--navy); color: #FFF; border-color: var(--navy); }
+.btn-csv { background: var(--teal); color: #FFF; border: none; padding: 5px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+
+.table-scroll { width: 100%; overflow-x: auto; border: 1px solid var(--border-strong); }
+table.data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; background: #FFF; }
+.data-table th { text-align: left; padding: 9px 10px; background: var(--navy); color: #FFF; font-weight: 700; font-size: 11.6px; white-space: nowrap; }
+.data-table th.center, .data-table td.center { text-align: center; }
+.data-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--ink-2); }
+.data-table tbody tr:nth-child(even) { background: #FAFCFF; }
+.data-table tbody tr.hl-row { background: var(--accent-soft); }
+.mono { font-family: var(--font-mono); font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table-note { margin-top: 6px; font-size: 11.6px; color: var(--muted); }
+
+.ibar { display: flex; align-items: center; gap: 7px; min-width: 96px; }
+.ibar-t { flex: 1; height: 7px; background: var(--border); overflow: hidden; }
+.ibar-f { height: 100%; background: var(--accent); }
+.ibar-f.teal { background: var(--teal); }
+.ibar-f.amber { background: var(--amber); }
+.ibar-f.red { background: var(--red); }
+
+.pill { display: inline-block; font-size: 10.8px; font-weight: 700; padding: 1.5px 7px; border-radius: 3px; white-space: nowrap; }
+.pill-blue { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+.pill-navy { background: #E2E8F0; color: var(--navy); border: 1px solid #94A3B8; }
+.pill-teal { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal-border); }
+.pill-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+.pill-red { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
+
+.colophon { padding: 15px 36px; background: var(--navy); color: #94A3B8; font-size: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.colophon strong { color: #FFFFFF; }
+
+@media (max-width: 1100px) {
+  .sidebar { display: none; }
+  .main-pane { margin-left: 0; padding: 14px; }
+  .tele-strip { grid-template-columns: repeat(2, 1fr); }
+  .masthead, .chart-grid-2, .cards-2, .cards-3, .cards-4 { grid-template-columns: 1fr; }
+  .masthead, .chapter { padding: 20px; }
+}
+@media print {
+  .sidebar, .filter-bar, .btn-csv, .sample-banner { display: none !important; }
+  .main-pane { margin-left: 0; padding: 0; }
+  .dossier { box-shadow: none; border: none; }
+  .top-accent, .data-table th, .colophon, .ibar-f { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-kicker" id="sb-kicker"></div>
+        <div class="sb-title" id="sb-title"></div>
+        <div class="sb-sub" id="sb-sub"></div>
+        <a href="index.html" class="sb-back">← 返回资本链 8 大模板门户</a>
+      </div>
+      <nav class="sb-nav" id="toc-nav"></nav>
+      <div class="sb-actions">
+        <button class="sb-btn primary" type="button" onclick="window.print()">导出 PDF / 打印</button>
+        <div class="sb-btn-row">
+          <button class="sb-btn" type="button" id="btn-json">导出 JSON</button>
+          <a href="T08_comprehensive_report_audit.html" class="sb-btn" style="text-align:center;text-decoration:none;line-height:1.4;">综合审计 →</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-pane">
+      <article class="dossier">
+        <div class="top-accent"></div>
+        <div class="sample-banner">
+          <div><span class="sample-tag">示例演示数据 · AI 活模板样板</span><strong>当前展示内容为「车规级固态电池与具身智能赛道」示例演示数据</strong>，正式交付时由智能体替换为真实核验结果并移除本提示条。</div>
+          <span style="font-family:var(--font-mono);font-size:11px;">规范：specs/T02.md</span>
+        </div>
+
+        <header class="masthead">
+          <div>
+            <div class="eyebrow" id="eyebrow"></div>
+            <h1 class="h1-title" id="h1-title">-</h1>
+            <div class="en-sub" id="en-sub"></div>
+            <p class="lead-desc" id="lead-desc"></p>
+            <div class="meta-chips" id="meta-chips"></div>
+          </div>
+          <div class="mosaic-box">
+            <div class="gauge-wrap" id="gauge-wrap"></div>
+            <div>
+              <div class="mosaic-k" id="mosaic-k"></div>
+              <div class="mosaic-v" id="mosaic-v"></div>
+              <div class="mosaic-s" id="mosaic-s"></div>
+            </div>
+          </div>
+        </header>
+
+        <section class="tele-strip" id="tele-strip"></section>
+        <div id="chapters-root"></div>
+
+        <footer class="colophon">
+          <div><strong>长安汽车 · 资本链智能体 (Capital Chain Agent )</strong> · 辅助研究参考，不构成投资或法律建议</div>
+          <div id="footer-meta">-</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script id="report-data" type="application/json">
+{
+  "meta": {
+    "code": "T02",
+    "name": "情报与证据分析",
+    "short_title": "T02 情报与证据溯源分析",
+    "stage": "情报搜集 · 证据审计",
+    "skills": "C13 · C14 · C15",
+    "workflow": "CAP-WF-03 / 证据底座",
+    "currency_basis": "多源去重 · 双源交叉核验"
+  },
+  "hero": {
+    "title": "多源资本情报统计、可信度分布与证据关联网络分析",
+    "en_title": "CAPITAL INTELLIGENCE SOURCING, CREDIBILITY AUDIT & EVIDENCE GRAPH",
+    "subtitle": "将海量媒体报道、监管公告、工商变更与基金备案去重归一化，严格区分原始抓取与独立信源，构建“信源 → 资本事件 → 投融资主体”可追溯证据网络。",
+    "tags": [
+      "一源多转去重",
+      "5级置信度分级",
+      "冲突口径裁定"
+    ],
+    "chips": [
+      "示例样本：428条原始情报 → 146条独立事件",
+      "高置信度(Confirmed/Corroborated)：78.8%",
+      "剔除重复转载：282条"
+    ],
+    "score": 91,
+    "score_label": "EVIDENCE INTEGRITY",
+    "grade": "A 级 · 高可信底稿",
+    "grade_sub": "监管/公告占比 54% · 冲突全披露"
+  },
+  "telemetry": [
+    {
+      "label": "原始扫描情报总量",
+      "value": "428 条",
+      "delta": "覆盖 6 类信源",
+      "sub": "含交易所、工商、官网与财经媒体"
+    },
+    {
+      "label": "去重后独立事件数",
+      "value": "146 起",
+      "delta": "去重率 65.9%",
+      "sub": "同一轮融资多媒转载合并为1起"
+    },
+    {
+      "label": "权威一级信源占比",
+      "value": "54.1%",
+      "delta": "79 起有官方披露",
+      "sub": "交易所/证监会/基金业协会/公司公告"
+    },
+    {
+      "label": "高置信事件比例",
+      "value": "78.8%",
+      "delta": "Confirmed+Corroborated",
+      "sub": "满足高影响字段双源交叉核验"
+    },
+    {
+      "label": "传闻/未证实事件",
+      "value": "11 起",
+      "delta": "7.5% · 显式隔离",
+      "tone": "warn",
+      "sub": "严禁当作已交割交易计入总额"
+    },
+    {
+      "label": "口径冲突裁定记录",
+      "value": "9 项",
+      "delta": "100% 留痕披露",
+      "tone": "danger",
+      "sub": "主要集中于估值与意向金额夸大"
+    }
+  ],
+  "chapters": [
+    {
+      "title": "一、信息来源结构统计与数据可信度分布",
+      "short_title": "信源与可信度分布",
+      "kicker": "SOURCE BREAKDOWN & CREDIBILITY PIE",
+      "blocks": [
+        {
+          "sub_title": "1.1 原始情报 vs 独立去重信源柱状图 & 证据置信度环形饼图",
+          "callout": "证据治理铁律（RULE.md）：同一轮融资被 20 家媒体转载只算 1 个独立信源；对于估值、融资金额、持股比例等高影响字段，必须穿透至交易所公告、工商变更或机构官方声明进行双源核验，否则显式降级为 Reported / Inferred。",
+          "side_by_side": true,
+          "charts": [
+            {
+              "type": "grouped_bars",
+              "title": "六大情报渠道原始采集量 vs 去重独立信源数（条）",
+              "tag": "SOURCE DEDUPLICATION BAR",
+              "label_a": "原始采集情报数",
+              "label_b": "去重独立信源数",
+              "color_a": "#94A3B8",
+              "color_b": "#1A356C",
+              "items": [
+                {
+                  "label": "交易所/监管公告",
+                  "a": 46,
+                  "b": 44
+                },
+                {
+                  "label": "工商/基金备案",
+                  "a": 38,
+                  "b": 35
+                },
+                {
+                  "label": "公司/机构官网",
+                  "a": 52,
+                  "b": 41
+                },
+                {
+                  "label": "专业投融数据库",
+                  "a": 84,
+                  "b": 56
+                },
+                {
+                  "label": "主流财经媒体",
+                  "a": 148,
+                  "b": 32
+                },
+                {
+                  "label": "行业自媒体/传闻",
+                  "a": 60,
+                  "b": 11
+                }
+              ],
+              "cap_l": "媒体与自媒体转载水分最高，监管与工商记录独立性最强",
+              "cap_r": "时间：2023–2026（示例数据）"
+            },
+            {
+              "type": "donut",
+              "title": "146 起独立资本事件置信度等级分布",
+              "tag": "CREDIBILITY DONUT CHART",
+              "unit": "起",
+              "center_val": "146 起",
+              "center_sub": "独立核验事件",
+              "items": [
+                {
+                  "label": "Confirmed (原始披露确认)",
+                  "val": 68,
+                  "color": "#0A192F"
+                },
+                {
+                  "label": "Corroborated (多源交叉)",
+                  "val": 47,
+                  "color": "#1677FF"
+                },
+                {
+                  "label": "Reported (单源可信报道)",
+                  "val": 20,
+                  "color": "#0D9488"
+                },
+                {
+                  "label": "Inferred / Rumored (推断/传闻)",
+                  "val": 11,
+                  "color": "#DC2626"
+                }
+              ],
+              "cap_l": "前两档高可信事件占比达 78.8%，红色档严禁计入已交割统计"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "二、重大资本情报时间轴与证据关联网络图",
+      "short_title": "时间轴与证据网络",
+      "kicker": "INTELLIGENCE TIMELINE & EVIDENCE RELATION GRAPH",
+      "blocks": [
+        {
+          "sub_title": "2.1 多源证据 → 标准化事件 → 投融资主体关联网络（关系图）",
+          "charts": [
+            {
+              "type": "network",
+              "title": "「权威证据源 → 标准化资本事件 → 投融资主体」三层溯源关系图",
+              "tag": "EVIDENCE-EVENT-ENTITY GRAPH",
+              "layers": [
+                {
+                  "title": "一级权威证据源 (Evidence)",
+                  "color": "#0A192F",
+                  "nodes": [
+                    {
+                      "id": "ev1",
+                      "label": "EV-014 上交所/证监会披露",
+                      "sub": "上市公司定增与对外投资公告",
+                      "to": [
+                        "ce1"
+                      ]
+                    },
+                    {
+                      "id": "ev2",
+                      "label": "EV-029 国家企业信用信息系统",
+                      "sub": "注册资本变更与新增股东穿透",
+                      "to": [
+                        "ce1",
+                        "ce2"
+                      ]
+                    },
+                    {
+                      "id": "ev3",
+                      "label": "EV-041 中基协私募基金备案",
+                      "sub": "产业基金备案编码与管理人核验",
+                      "to": [
+                        "ce3"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "标准化资本事件 (CapitalEvent)",
+                  "color": "#1677FF",
+                  "nodes": [
+                    {
+                      "id": "ce1",
+                      "label": "CE-2026-08 某固态龙头C轮",
+                      "sub": "披露金额 15亿元 · 状态：交割完成",
+                      "to": [
+                        "en1",
+                        "en2"
+                      ]
+                    },
+                    {
+                      "id": "ce2",
+                      "label": "CE-2026-15 某具身智能A+轮",
+                      "sub": "工商变更确认 · 金额：未披露(数亿级)",
+                      "to": [
+                        "en2",
+                        "en3"
+                      ]
+                    },
+                    {
+                      "id": "ce3",
+                      "label": "CE-2026-22 车企智能出行基金",
+                      "sub": "目标规模 50亿 / 首关 20亿 · 已备案",
+                      "to": [
+                        "en1"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "关联资本主体 (Entities)",
+                  "color": "#0D9488",
+                  "nodes": [
+                    {
+                      "id": "en1",
+                      "label": "车企CVC / 产业引导基金",
+                      "sub": "领投方与有限合伙人(LP)"
+                    },
+                    {
+                      "id": "en2",
+                      "label": "标杆固态/具身被投企业",
+                      "sub": "融资主体，绑定商业化定点"
+                    },
+                    {
+                      "id": "en3",
+                      "label": "头部市场化财务VC机构",
+                      "sub": "联合领投方，提供投后生态赋能"
+                    }
+                  ]
+                }
+              ],
+              "cap_l": "每条边均记录 event_date、announced_date 与 accessed_at",
+              "cap_r": "示例数据：演示证据链穿透结构"
+            }
+          ]
+        },
+        {
+          "sub_title": "2.2 关键资本情报演进时间轴（区分公告日与交割日）",
+          "timeline": [
+            {
+              "date": "2026-09-18 (交割完成)",
+              "tag": "Confirmed · 公告+工商",
+              "tone": "pill-teal",
+              "hot": true,
+              "title": "某头部固态电解质企业完成 15 亿元 C 轮交割（EV-014 / EV-029）",
+              "desc": "官方公告与工商股东名录同步完成变更，资金专项用于千吨级硫化锂产线建设；媒体此前传闻“估值超 200 亿”未获官方证实，估值字段按规则记为“未披露”。"
+            },
+            {
+              "date": "2026-07-04 (基金备案)",
+              "tag": "Confirmed · 中基协备案",
+              "tone": "pill-blue",
+              "hot": true,
+              "title": "某主机厂联合地方国资设立前沿科技产业基金（目标50亿 / 首关20亿）",
+              "desc": "严格区分基金目标规模（50亿元）与首关认缴规模（20亿元），不将目标规模直接计入当期市场实际投资额。"
+            },
+            {
+              "date": "2026-05-12 (传闻隔离)",
+              "tag": "Rumored · 风险警示",
+              "tone": "pill-red",
+              "risk": true,
+              "title": "某海外固态初创“获10亿美元主权基金注资”市场传闻核验降级",
+              "desc": "经核查 SEC 8-K 文件与该主权基金官网均无记录，仅属非正式意向接触，列为 Rumored 隔离，不计入有效融资统计。"
+            }
+          ]
+        },
+        {
+          "sub_title": "2.3 标准化证据核验与口径冲突裁定台账",
+          "tables": [
+            {
+              "title": "表 2-1：资本情报证据核验与冲突裁定明细表（示例数据）",
+              "filter_key": "conf",
+              "columns": [
+                {
+                  "key": "eid",
+                  "label": "证据ID",
+                  "kind": "mono"
+                },
+                {
+                  "key": "event",
+                  "label": "关联资本事件"
+                },
+                {
+                  "key": "src",
+                  "label": "权威信源名称"
+                },
+                {
+                  "key": "dates",
+                  "label": "发生日 / 披露日",
+                  "kind": "mono"
+                },
+                {
+                  "key": "conf",
+                  "label": "置信度",
+                  "kind": "pill"
+                },
+                {
+                  "key": "conflict",
+                  "label": "口径差异与裁定处理"
+                }
+              ],
+              "rows": [
+                {
+                  "eid": "EV-014",
+                  "event": "某固态材料企业 C 轮 15 亿元融资",
+                  "src": "上市公司对外投资公告 + 工商变更",
+                  "dates": "2026-09-18 / 09-20",
+                  "conf": "Confirmed",
+                  "conf_tone": "pill-teal",
+                  "conflict": "媒体报道称“近20亿”，以公告披露 15 亿元为准，剔除媒体夸大口径",
+                  "_hl": true
+                },
+                {
+                  "eid": "EV-029",
+                  "event": "某具身智能公司 A+ 轮融资",
+                  "src": "企业官方公众号 + 工商股东变更",
+                  "dates": "2026-08-11 / 08-15",
+                  "conf": "Corroborated",
+                  "conf_tone": "pill-blue",
+                  "conflict": "官方披露“数亿元”，未公布精确数字与估值，按规则记为“未披露(数亿级)”"
+                },
+                {
+                  "eid": "EV-041",
+                  "event": "某车企前沿产业基金设立",
+                  "src": "中基协私募基金公示平台",
+                  "dates": "2026-07-04 / 07-09",
+                  "conf": "Confirmed",
+                  "conf_tone": "pill-teal",
+                  "conflict": "新闻标题写“50亿基金落地”，核验备案实为“目标50亿、首关20亿”"
+                },
+                {
+                  "eid": "EV-058",
+                  "event": "某激光雷达企业战略并购传闻",
+                  "src": "单一自媒体匿名爆料",
+                  "dates": "2026-05-12 / 05-12",
+                  "conf": "Rumored",
+                  "conf_tone": "pill-red",
+                  "conflict": "涉事双方未发公告且无工商变动，标记为 Rumored，禁止计入已发生交易"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+const CCA_ENGINE = (function () {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+  function harvey(score, size = 17) {
+    const s = Math.max(0, Math.min(4, Number(score) || 0));
+    let p = '';
+    if (s === 1) p = '<path d="M10,10 L10,2 A8,8 0 0,1 18,10 Z" fill="#1A356C"/>';
+    else if (s === 2) p = '<path d="M10,10 L10,2 A8,8 0 0,1 10,18 Z" fill="#1A356C"/>';
+    else if (s === 3) p = '<path d="M10,10 L10,2 A8,8 0 1,1 2,10 Z" fill="#1A356C"/>';
+    else if (s === 4) p = '<circle cx="10" cy="10" r="8" fill="#1A356C"/>';
+    return `<svg width="${size}" height="${size}" viewBox="0 0 20 20" style="vertical-align:middle;"><circle cx="10" cy="10" r="8" fill="#FFF" stroke="#1A356C" stroke-width="1.5"/>${p}</svg>`;
+  }
+
+  function gauge(score, color = '#1677FF') {
+    const v = Math.max(0, Math.min(100, Number(score) || 0));
+    const R = 30, C = 2 * Math.PI * R, off = C * (1 - v / 100);
+    return `<svg viewBox="0 0 76 76">
+      <circle cx="38" cy="38" r="${R}" fill="none" stroke="#E2E8F0" stroke-width="6.5"/>
+      <circle cx="38" cy="38" r="${R}" fill="none" stroke="${color}" stroke-width="6.5" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 38 38)"/>
+      <text x="38" y="42" text-anchor="middle" font-size="18.5" font-weight="800" fill="#0A192F" font-family="ui-monospace,monospace">${v}</text>
+      <text x="38" y="54" text-anchor="middle" font-size="8.5" fill="#64748B">/ 100</text>
+    </svg>`;
+  }
+
+  function barV(c) {
+    const items = c.items || []; if (!items.length) return '';
+    const W = 540, H = 225, pL = 36, pR = 20, pT = 30, pB = 38;
+    const maxV = Math.max(...items.map(d => Number(d.val) || 0), 10) * 1.18;
+    const slot = (W - pL - pR) / items.length, bw = Math.min(44, slot * 0.56);
+    const grid = [0.25, 0.5, 0.75, 1].map(r => `<line x1="${pL}" y1="${((H - pB) - r * (H - pT - pB)).toFixed(1)}" x2="${W - pR}" y2="${((H - pB) - r * (H - pT - pB)).toFixed(1)}" stroke="#E2E8F0"/>`).join('');
+    return `<svg viewBox="0 0 ${W} ${H}">${grid}<line x1="${pL}" y1="${H - pB}" x2="${W - pR}" y2="${H - pB}" stroke="#94A3B8"/>
+      ${items.map((d, i) => {
+        const cx = pL + slot * (i + 0.5), h = ((Number(d.val) || 0) / maxV) * (H - pT - pB), y = (H - pB) - h;
+        const col = d.highlight ? '#1677FF' : (d.color || c.color || '#1A356C');
+        return `<rect x="${(cx - bw / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${col}" rx="2"/>
+          <text x="${cx.toFixed(1)}" y="${(y - 7).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#0A192F" font-family="ui-monospace,monospace">${esc(d.val)}${esc(c.unit || '')}</text>
+          <text x="${cx.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">${esc(d.label)}</text>`;
+      }).join('')}</svg>`;
+  }
+
+  function barH(c) {
+    const items = c.items || []; if (!items.length) return '';
+    const W = 680, rH = 35, pL = 185, pR = 84, pT = 14, H = pT + items.length * rH + 12;
+    const maxV = Math.max(...items.map(d => Number(d.val) || 0), 1) * 1.12;
+    return `<svg viewBox="0 0 ${W} ${H}">${items.map((d, i) => {
+      const y = pT + i * rH, bw = ((Number(d.val) || 0) / maxV) * (W - pL - pR);
+      const col = d.highlight ? '#1677FF' : (d.color || c.color || '#1A356C');
+      return `<text x="${pL - 10}" y="${y + 20}" text-anchor="end" font-size="11.6" font-weight="700" fill="#0A192F">${esc(d.label)}</text>
+        <rect x="${pL}" y="${y + 6}" width="${W - pL - pR}" height="18" fill="#F1F5F9" rx="2"/>
+        <rect x="${pL}" y="${y + 6}" width="${bw.toFixed(1)}" height="18" fill="${col}" rx="2"/>
+        <text x="${(pL + bw + 8).toFixed(1)}" y="${y + 20}" font-size="11.4" font-weight="800" fill="${col}" font-family="ui-monospace,monospace">${esc(d.val_text || d.val)}</text>`;
+    }).join('')}</svg>`;
+  }
+
+  function groupedBars(c) {
+    const items = c.items || []; if (!items.length) return '';
+    const W = 560, H = 225, pL = 34, pR = 20, pT = 36, pB = 36;
+    const maxV = Math.max(...items.flatMap(d => [Number(d.a) || 0, Number(d.b) || 0]), 10) * 1.18;
+    const slot = (W - pL - pR) / items.length, bw = Math.min(28, slot * 0.30);
+    const ca = c.color_a || '#1A356C', cb = c.color_b || '#0D9488';
+    return `<svg viewBox="0 0 ${W} ${H}">
+      <rect x="${W - 265}" y="6" width="11" height="11" fill="${ca}" rx="2"/><text x="${W - 249}" y="15" font-size="11" font-weight="600" fill="#334155">${esc(c.label_a)}</text>
+      <rect x="${W - 130}" y="6" width="11" height="11" fill="${cb}" rx="2"/><text x="${W - 114}" y="15" font-size="11" font-weight="600" fill="#334155">${esc(c.label_b)}</text>
+      <line x1="${pL}" y1="${H - pB}" x2="${W - pR}" y2="${H - pB}" stroke="#94A3B8"/>
+      ${items.map((d, i) => {
+        const cx = pL + slot * (i + 0.5), ha = ((Number(d.a) || 0) / maxV) * (H - pT - pB), hb = ((Number(d.b) || 0) / maxV) * (H - pT - pB);
+        return `<rect x="${(cx - bw - 2).toFixed(1)}" y="${(H - pB - ha).toFixed(1)}" width="${bw}" height="${ha.toFixed(1)}" fill="${ca}" rx="2"/>
+          <text x="${(cx - bw / 2 - 2).toFixed(1)}" y="${(H - pB - ha - 5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${ca}" font-family="ui-monospace,monospace">${esc(d.a)}</text>
+          <rect x="${(cx + 2).toFixed(1)}" y="${(H - pB - hb).toFixed(1)}" width="${bw}" height="${hb.toFixed(1)}" fill="${cb}" rx="2"/>
+          <text x="${(cx + bw / 2 + 2).toFixed(1)}" y="${(H - pB - hb - 5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${cb}" font-family="ui-monospace,monospace">${esc(d.b)}</text>
+          <text x="${cx.toFixed(1)}" y="${H - 13}" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${esc(d.label)}</text>`;
+      }).join('')}</svg>`;
+  }
+
+  function comboBarLine(c) {
+    const items = c.items || []; if (!items.length) return '';
+    const W = 720, H = 245, pL = 44, pR = 44, pT = 36, pB = 38;
+    const maxBar = Math.max(...items.map(d => Number(d.bar) || 0), 10) * 1.22;
+    const maxLine = Math.max(...items.map(d => Number(d.line) || 0), 5) * 1.25;
+    const slot = (W - pL - pR) / items.length, bw = Math.min(36, slot * 0.48);
+    const grid = [0.25, 0.5, 0.75, 1].map(r => `<line x1="${pL}" y1="${((H - pB) - r * (H - pT - pB)).toFixed(1)}" x2="${W - pR}" y2="${((H - pB) - r * (H - pT - pB)).toFixed(1)}" stroke="#E2E8F0"/>`).join('');
+    let bars = '', pts = [];
+    items.forEach((d, i) => {
+      const cx = pL + slot * (i + 0.5);
+      const bh = ((Number(d.bar) || 0) / maxBar) * (H - pT - pB);
+      const by = (H - pB) - bh;
+      const ly = (H - pB) - ((Number(d.line) || 0) / maxLine) * (H - pT - pB);
+      pts.push({ x: cx, y: ly, v: d.line });
+      bars += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" fill="#1677FF" fill-opacity="0.85" rx="2"/>
+        <text x="${cx.toFixed(1)}" y="${(by - 5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#1A356C" font-family="ui-monospace,monospace">${esc(d.bar)}</text>
+        <text x="${cx.toFixed(1)}" y="${H - 13}" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${esc(d.label)}</text>`;
+    });
+    const lp = pts.map((p, i) => `${i ? 'L' : 'M'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+    const dots = pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#FFF" stroke="#0D9488" stroke-width="2.4"/>
+      <text x="${p.x.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0D9488" font-family="ui-monospace,monospace">${esc(p.v)}起</text>`).join('');
+    return `<svg viewBox="0 0 ${W} ${H}">
+      <rect x="${pL}" y="8" width="12" height="12" fill="#1677FF" rx="2"/><text x="${pL + 17}" y="18" font-size="11" font-weight="700" fill="#334155">${esc(c.bar_label || '披露金额(亿元)')}</text>
+      <circle cx="${pL + 155}" cy="14" r="4.5" fill="#FFF" stroke="#0D9488" stroke-width="2.2"/><text x="${pL + 165}" y="18" font-size="11" font-weight="700" fill="#0D9488">${esc(c.line_label || '融资事件数(起)')}</text>
+      ${grid}<line x1="${pL}" y1="${H - pB}" x2="${W - pR}" y2="${H - pB}" stroke="#94A3B8"/>
+      ${bars}<path d="${lp}" fill="none" stroke="#0D9488" stroke-width="2.6"/>${dots}</svg>`;
+  }
+
+  function areaTrend(c) {
+    const s = c.series || []; if (!s.length) return '';
+    const W = 520, H = 215, pL = 38, pR = 26, pT = 28, pB = 34;
+    const maxV = Math.max(...s.map(x => Math.max(Number(x.val) || 0, Number(x.val2) || 0)), 10) * 1.18;
+    const pts = s.map((x, i) => ({ x: pL + (i / Math.max(1, s.length - 1)) * (W - pL - pR), y: (H - pB) - ((Number(x.val) || 0) / maxV) * (H - pT - pB), ...x }));
+    const lp = pts.map((p, i) => `${i ? 'L' : 'M'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+    const col = c.color || '#1677FF', gid = 'ag_' + Math.random().toString(36).slice(2, 7);
+    let line2 = '';
+    if (s.some(x => x.val2 !== undefined)) {
+      const pts2 = s.map((x, i) => ({ x: pL + (i / Math.max(1, s.length - 1)) * (W - pL - pR), y: (H - pB) - ((Number(x.val2) || 0) / maxV) * (H - pT - pB), v: x.val2 }));
+      const lp2 = pts2.map((p, i) => `${i ? 'L' : 'M'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+      line2 = `<path d="${lp2}" fill="none" stroke="#DC2626" stroke-width="2.2" stroke-dasharray="5 3"/>` +
+        pts2.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.8" fill="#FFF" stroke="#DC2626" stroke-width="2"/>
+          <text x="${p.x.toFixed(1)}" y="${(p.y + 15).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="#DC2626" font-family="ui-monospace,monospace">${esc(p.v)}</text>`).join('');
+    }
+    const grid = [0.25, 0.5, 0.75, 1].map(r => `<line x1="${pL}" y1="${((H - pB) - r * (H - pT - pB)).toFixed(1)}" x2="${W - pR}" y2="${((H - pB) - r * (H - pT - pB)).toFixed(1)}" stroke="#E2E8F0"/>`).join('');
+    return `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col}" stop-opacity="0.22"/><stop offset="100%" stop-color="${col}" stop-opacity="0.02"/></linearGradient></defs>
+      ${grid}<line x1="${pL}" y1="${H - pB}" x2="${W - pR}" y2="${H - pB}" stroke="#94A3B8"/>
+      <path d="${lp} L ${pts[pts.length - 1].x.toFixed(1)} ${H - pB} L ${pts[0].x.toFixed(1)} ${H - pB} Z" fill="url(#${gid})"/>
+      <path d="${lp}" fill="none" stroke="${col}" stroke-width="2.6"/>${line2}
+      ${pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.2" fill="#FFF" stroke="${col}" stroke-width="2.2"/>
+        <text x="${p.x.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0A192F" font-family="ui-monospace,monospace">${esc(p.val)}${esc(c.unit || '')}</text>
+        <text x="${p.x.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11" font-weight="600" fill="#64748B">${esc(p.label)}</text>`).join('')}</svg>`;
+  }
+
+  function donut(c) {
+    const items = c.items || []; if (!items.length) return '';
+    const W = 500, H = 225, cx = 122, cy = 112, R = 78, rIn = 46;
+    const total = items.reduce((s, d) => s + (Number(d.val) || 0), 0) || 1;
+    const palette = ['#1A356C', '#1677FF', '#0D9488', '#D97706', '#64748B', '#DC2626'];
+    let ang = -Math.PI / 2, slices = '', leg = '';
+    items.forEach((d, i) => {
+      const v = Number(d.val) || 0, frac = v / total, a2 = ang + frac * 2 * Math.PI;
+      const col = d.color || palette[i % palette.length];
+      const large = frac > 0.5 ? 1 : 0;
+      const x1 = cx + R * Math.cos(ang), y1 = cy + R * Math.sin(ang);
+      const x2 = cx + R * Math.cos(a2), y2 = cy + R * Math.sin(a2);
+      const ix1 = cx + rIn * Math.cos(a2), iy1 = cy + rIn * Math.sin(a2);
+      const ix2 = cx + rIn * Math.cos(ang), iy2 = cy + rIn * Math.sin(ang);
+      slices += `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${R} ${R} 0 ${large} 1 ${x2.toFixed(1)} ${y2.toFixed(1)} L ${ix1.toFixed(1)} ${iy1.toFixed(1)} A ${rIn} ${rIn} 0 ${large} 0 ${ix2.toFixed(1)} ${iy2.toFixed(1)} Z" fill="${col}" stroke="#FFF" stroke-width="1.8"/>`;
+      const ly = 26 + i * 32;
+      leg += `<rect x="236" y="${ly}" width="11" height="11" rx="2" fill="${col}"/>
+        <text x="254" y="${ly + 10}" font-size="11.5" font-weight="700" fill="#0A192F">${esc(d.label)}</text>
+        <text x="488" y="${ly + 10}" text-anchor="end" font-size="11.5" font-weight="800" fill="${col}" font-family="ui-monospace,monospace">${esc(d.val_text || (v + (c.unit || '')))} (${(frac * 100).toFixed(1)}%)</text>`;
+      ang = a2;
+    });
+    return `<svg viewBox="0 0 ${W} ${H}">${slices}
+      <text x="${cx}" y="${cy - 3}" text-anchor="middle" font-size="15" font-weight="800" fill="#0A192F" font-family="ui-monospace,monospace">${esc(c.center_val || total)}</text>
+      <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="10" fill="#64748B">${esc(c.center_sub || '样本总量')}</text>${leg}</svg>`;
+  }
+
+  function boxplot(c) {
+    const items = c.items || []; if (!items.length) return '';
+    const W = 680, H = 245, pL = 52, pR = 24, pT = 28, pB = 38;
+    const maxV = Math.max(...items.map(d => Number(d.max) || 0), 10) * 1.15;
+    const yP = v => (H - pB) - (v / maxV) * (H - pT - pB);
+    const slot = (W - pL - pR) / items.length, bw = Math.min(44, slot * 0.42);
+    const grid = [0.25, 0.5, 0.75, 1].map(r => {
+      const val = maxV * r;
+      return `<line x1="${pL}" y1="${yP(val).toFixed(1)}" x2="${W - pR}" y2="${yP(val).toFixed(1)}" stroke="#E2E8F0"/>
+        <text x="${pL - 8}" y="${(yP(val) + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748B" font-family="ui-monospace,monospace">${val.toFixed(1)}</text>`;
+    }).join('');
+    const boxes = items.map((d, i) => {
+      const cx = pL + slot * (i + 0.5);
+      const yMin = yP(d.min), yQ1 = yP(d.q1), yMed = yP(d.med), yQ3 = yP(d.q3), yMax = yP(d.max);
+      return `<line x1="${cx.toFixed(1)}" y1="${yMax.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${yMin.toFixed(1)}" stroke="#1A356C" stroke-width="1.6"/>
+        <line x1="${(cx - bw * 0.35).toFixed(1)}" y1="${yMax.toFixed(1)}" x2="${(cx + bw * 0.35).toFixed(1)}" y2="${yMax.toFixed(1)}" stroke="#1A356C" stroke-width="1.6"/>
+        <line x1="${(cx - bw * 0.35).toFixed(1)}" y1="${yMin.toFixed(1)}" x2="${(cx + bw * 0.35).toFixed(1)}" y2="${yMin.toFixed(1)}" stroke="#1A356C" stroke-width="1.6"/>
+        <rect x="${(cx - bw / 2).toFixed(1)}" y="${yQ3.toFixed(1)}" width="${bw}" height="${Math.max(4, yQ1 - yQ3).toFixed(1)}" fill="#EFF6FF" stroke="#1677FF" stroke-width="2" rx="2"/>
+        <line x1="${(cx - bw / 2).toFixed(1)}" y1="${yMed.toFixed(1)}" x2="${(cx + bw / 2).toFixed(1)}" y2="${yMed.toFixed(1)}" stroke="#DC2626" stroke-width="2.5"/>
+        <text x="${cx.toFixed(1)}" y="${(yMax - 6).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#475569" font-family="ui-monospace,monospace">Max:${d.max}</text>
+        <text x="${(cx + bw / 2 + 5).toFixed(1)}" y="${(yMed + 3).toFixed(1)}" font-size="10" font-weight="800" fill="#DC2626" font-family="ui-monospace,monospace">中位:${d.med}</text>
+        <text x="${cx.toFixed(1)}" y="${H - 13}" text-anchor="middle" font-size="11" font-weight="700" fill="#0A192F">${esc(d.label)}</text>`;
+    }).join('');
+    return `<svg viewBox="0 0 ${W} ${H}">${grid}<line x1="${pL}" y1="${H - pB}" x2="${W - pR}" y2="${H - pB}" stroke="#94A3B8"/>${boxes}
+      <text x="${pL}" y="16" font-size="10.5" font-weight="700" fill="#64748B">单位：${esc(c.unit || '亿元人民币')}（箱体为 Q1–Q3 分位，红线为中位数）</text></svg>`;
+  }
+
+  function scatter(c) {
+    const W = 680, H = 295, pL = 50, pR = 26, pT = 24, pB = 38;
+    const midX = (pL + W - pR) / 2, midY = (pT + H - pB) / 2;
+    const ql = c.q_labels || ['高估值·早期', '双高核心靶区', '低热观察区', '高性价比落地'];
+    const cols = ['#1677FF', '#0D9488', '#D97706', '#1A356C', '#DC2626'];
+    return `<svg viewBox="0 0 ${W} ${H}"><rect x="${pL}" y="${pT}" width="${W - pL - pR}" height="${H - pT - pB}" fill="#FFF" stroke="#CBD5E1"/>
+      <rect x="${midX}" y="${pT}" width="${W - pR - midX}" height="${midY - pT}" fill="#EFF6FF" fill-opacity="0.68"/>
+      <line x1="${midX}" y1="${pT}" x2="${midX}" y2="${H - pB}" stroke="#94A3B8" stroke-dasharray="4 3"/>
+      <line x1="${pL}" y1="${midY}" x2="${W - pR}" y2="${midY}" stroke="#94A3B8" stroke-dasharray="4 3"/>
+      <text x="${pL + 9}" y="${pT + 16}" font-size="10.5" font-weight="700" fill="#64748B">${esc(ql[0])}</text>
+      <text x="${W - pR - 9}" y="${pT + 16}" text-anchor="end" font-size="10.5" font-weight="800" fill="#1677FF">${esc(ql[1])}</text>
+      <text x="${pL + 9}" y="${H - pB - 9}" font-size="10.5" font-weight="700" fill="#94A3B8">${esc(ql[2])}</text>
+      <text x="${W - pR - 9}" y="${H - pB - 9}" text-anchor="end" font-size="10.5" font-weight="700" fill="#0D9488">${esc(ql[3])}</text>
+      <text x="${midX}" y="${H - 10}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">${esc(c.x_label)} →</text>
+      <text x="15" y="${midY}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" transform="rotate(-90 15 ${midY})">${esc(c.y_label)} →</text>
+      ${(c.points || []).map((pt, i) => {
+        const px = pL + (Math.min(94, Math.max(6, Number(pt.x) || 50)) / 100) * (W - pL - pR);
+        const py = (H - pB) - (Math.min(94, Math.max(6, Number(pt.y) || 50)) / 100) * (H - pT - pB);
+        const r = Math.min(20, Math.max(7, Number(pt.r) || 11)), col = pt.color || cols[i % cols.length];
+        return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r}" fill="${col}" fill-opacity="0.22" stroke="${col}" stroke-width="1.8"/>
+          <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.2" fill="${col}"/>
+          <text x="${px.toFixed(1)}" y="${(py - r - 4).toFixed(1)}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0A192F">${esc(pt.name)}</text>`;
+      }).join('')}</svg>`;
+  }
+
+  function radar(c) {
+    const items = c.items || []; if (items.length < 3) return '';
+    const cx = 185, cy = 135, R = 86, N = items.length;
+    const pt = (i, r) => [cx + r * Math.cos(-Math.PI / 2 + i * 2 * Math.PI / N), cy + r * Math.sin(-Math.PI / 2 + i * 2 * Math.PI / N)];
+    let grids = '', axes = '', lbls = '';
+    [0.25, 0.5, 0.75, 1].forEach(f => { grids += `<polygon points="${items.map((_, i) => pt(i, R * f).map(v => v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#E2E8F0"/>`; });
+    const ptsA = items.map((it, i) => {
+      const [ax, ay] = pt(i, R); axes += `<line x1="${cx}" y1="${cy}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="#E2E8F0"/>`;
+      const [lx, ly] = pt(i, R + 20); const anc = Math.abs(lx - cx) < 8 ? 'middle' : (lx > cx ? 'start' : 'end');
+      lbls += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anc}" font-size="10.8" font-weight="700" fill="#334155">${esc(it.axis)} (${it.score})</text>`;
+      return pt(i, R * Math.min(100, Math.max(0, Number(it.score) || 0)) / 100);
+    });
+    let polyB = '';
+    if (items.some(it => it.score_b !== undefined)) {
+      const ptsB = items.map((it, i) => pt(i, R * Math.min(100, Math.max(0, Number(it.score_b) || 0)) / 100));
+      polyB = `<polygon points="${ptsB.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="rgba(13,148,136,0.14)" stroke="#0D9488" stroke-width="1.8" stroke-dasharray="4 3"/>`;
+    }
+    return `<svg viewBox="0 0 370 268">${grids}${axes}${polyB}
+      <polygon points="${ptsA.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ')}" fill="rgba(22,119,255,0.2)" stroke="#1677FF" stroke-width="2.2"/>
+      ${ptsA.map(p => `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6" fill="#1677FF" stroke="#FFF" stroke-width="1.5"/>`).join('')}${lbls}</svg>`;
+  }
+
+  function heatmap(c) {
+    const rows = c.rows || [], cols = c.cols || [], mat = c.matrix || [];
+    const lw = 175, cw = 96, ch = 35, th = 32, W = lw + cols.length * cw + 14, H = th + rows.length * ch + 10;
+    const cf = v => v >= 85 ? ['#0F2958', '#FFF'] : v >= 70 ? ['#1677FF', '#FFF'] : v >= 50 ? ['#93C5FD', '#0A192F'] : ['#E2E8F0', '#475569'];
+    return `<svg viewBox="0 0 ${W} ${H}">${cols.map((k, j) => `<text x="${lw + j * cw + cw / 2}" y="20" text-anchor="middle" font-size="11.2" font-weight="800" fill="#334155">${esc(k)}</text>`).join('')}
+      ${rows.map((r, i) => {
+        const y = th + i * ch;
+        return `<text x="${lw - 10}" y="${y + 21}" text-anchor="end" font-size="11.2" font-weight="700" fill="#0A192F">${esc(r)}</text>` +
+          cols.map((_, j) => {
+            const v = Number(mat[i]?.[j] ?? 0), [bg, fg] = cf(v);
+            return `<rect x="${lw + j * cw + 3}" y="${y + 3}" width="${cw - 6}" height="${ch - 6}" rx="3" fill="${bg}"/>
+              <text x="${lw + j * cw + cw / 2}" y="${y + 21}" text-anchor="middle" font-size="11.2" font-weight="800" fill="${fg}" font-family="ui-monospace,monospace">${v}</text>`;
+          }).join('');
+      }).join('')}</svg>`;
+  }
+
+  function sankey(c) {
+    // 3-column proportional ribbon Sankey diagram
+    const cols = c.columns || [], flows = c.flows || [];
+    if (!cols.length) return '';
+    const W = 900, H = 310, nodeW = 148, pT = 34, pB = 18;
+    const xPos = [24, (W - nodeW) / 2, W - nodeW - 24];
+    const nodeCoords = {};
+    let nodesSvg = '', ribbonsSvg = '';
+
+    cols.forEach((col, ci) => {
+      const x = xPos[ci], color = col.color || '#1A356C';
+      nodesSvg += `<text x="${x + nodeW / 2}" y="19" text-anchor="middle" font-size="12" font-weight="800" fill="${color}">${esc(col.title)}</text>`;
+      const items = col.items || [];
+      const totalV = items.reduce((s, it) => s + (Number(it.val) || 10), 0);
+      const availH = H - pT - pB - (items.length - 1) * 10;
+      let curY = pT;
+      items.forEach(it => {
+        const h = Math.max(26, ((Number(it.val) || 10) / totalV) * availH);
+        nodeCoords[it.id] = { x, w: nodeW, y: curY, h, outUsed: 0, inUsed: 0, total: Number(it.val) || 10 };
+        nodesSvg += `<rect x="${x}" y="${curY.toFixed(1)}" width="${nodeW}" height="${h.toFixed(1)}" rx="3" fill="#FFF" stroke="${color}" stroke-width="1.4"/>
+          <rect x="${x}" y="${curY.toFixed(1)}" width="4.5" height="${h.toFixed(1)}" fill="${color}"/>
+          <text x="${x + 11}" y="${(curY + h / 2 - 2).toFixed(1)}" font-size="11.2" font-weight="700" fill="#0A192F">${esc(it.label)}</text>
+          <text x="${x + 11}" y="${(curY + h / 2 + 11).toFixed(1)}" font-size="10" font-weight="700" fill="${color}" font-family="ui-monospace,monospace">${esc(it.val_text || it.val)}</text>`;
+        curY += h + 10;
+      });
+    });
+
+    flows.forEach(fl => {
+      const a = nodeCoords[fl.from], b = nodeCoords[fl.to];
+      if (!a || !b) return;
+      const v = Number(fl.val) || 5;
+      const ha = (v / a.total) * a.h, hb = (v / b.total) * b.h;
+      const y1 = a.y + a.outUsed, y2 = b.y + b.inUsed;
+      a.outUsed += ha; b.inUsed += hb;
+      const x1 = a.x + a.w, x2 = b.x, mx = (x1 + x2) / 2;
+      const col = fl.color || '#1677FF';
+      ribbonsSvg += `<path d="M ${x1} ${y1.toFixed(1)} C ${mx} ${y1.toFixed(1)}, ${mx} ${y2.toFixed(1)}, ${x2} ${y2.toFixed(1)} L ${x2} ${(y2 + hb).toFixed(1)} C ${mx} ${(y2 + hb).toFixed(1)}, ${mx} ${(y1 + ha).toFixed(1)}, ${x1} ${(y1 + ha).toFixed(1)} Z" fill="${col}" fill-opacity="0.22"/>`;
+    });
+
+    return `<svg viewBox="0 0 ${W} ${H}">${ribbonsSvg}${nodesSvg}</svg>`;
+  }
+
+  function geoMap(c) {
+    const W = 720, H = 270;
+    const zones = [
+      { n: '京津冀科研与国资高地', x: 355, y: 42, w: 145, h: 64 },
+      { n: '长三角全链与市场化中心', x: 405, y: 120, w: 165, h: 72 },
+      { n: '成渝先进制造与产业基金带', x: 215, y: 132, w: 165, h: 68 },
+      { n: '粤港澳硬科技与跨境资本带', x: 345, y: 204, w: 175, h: 52 },
+      { n: '海外战区（北美 / 欧洲 / 日韩）', x: 28, y: 55, w: 168, h: 160 }
+    ];
+    return `<svg viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#F8FAFC"/>
+      ${zones.map(z => `<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="6" fill="#E2E8F0" fill-opacity="0.58" stroke="#CBD5E1" stroke-dasharray="3 2"/>
+        <text x="${z.x + 8}" y="${z.y + 15}" font-size="10" font-weight="700" fill="#64748B">${z.n}</text>`).join('')}
+      ${(c.hubs || []).map(h => {
+        const cx = (Number(h.x) || 50) / 100 * W, cy = (Number(h.y) || 50) / 100 * H, r = Math.max(9, Math.min(22, Number(h.r) || 14));
+        const col = h.color || '#1677FF';
+        return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${col}" fill-opacity="0.24" stroke="${col}" stroke-width="1.8"/>
+          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.4" fill="#0A192F"/>
+          <text x="${cx.toFixed(1)}" y="${(cy - r - 4).toFixed(1)}" text-anchor="middle" font-size="10.6" font-weight="800" fill="#0A192F">${esc(h.name)}</text>`;
+      }).join('')}</svg>`;
+  }
+
+  function funnel(c) {
+    const stages = c.stages || []; if (!stages.length) return '';
+    const W = 760, rH = 48, H = stages.length * rH + 16, cx = 220, maxW = 360;
+    return `<svg viewBox="0 0 ${W} ${H}">${stages.map((st, i) => {
+      const y = 8 + i * rH;
+      const wTop = maxW * (st.width / 100);
+      const wBot = maxW * (((stages[i + 1]?.width ?? (st.width - 14)) + st.width) / 200);
+      const pts = `${(cx - wTop / 2).toFixed(1)},${y} ${(cx + wTop / 2).toFixed(1)},${y} ${(cx + wBot / 2).toFixed(1)},${y + rH - 7} ${(cx - wBot / 2).toFixed(1)},${y + rH - 7}`;
+      return `<polygon points="${pts}" fill="${st.color || '#1A356C'}" fill-opacity="0.92"/>
+        <text x="${cx}" y="${y + 19}" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF">${esc(st.count)}</text>
+        <text x="${cx}" y="${y + 34}" text-anchor="middle" font-size="10" fill="#DBEAFE">${esc(st.label)}</text>
+        <line x1="${(cx + wTop / 2 + 6).toFixed(1)}" y1="${y + 21}" x2="418" y2="${y + 21}" stroke="#CBD5E1" stroke-dasharray="3 2"/>
+        <rect x="422" y="${y + 4}" width="322" height="33" rx="3" fill="#FFF" stroke="#CBD5E1"/>
+        <text x="432" y="${y + 24}" font-size="11.2" font-weight="600" fill="#1E293B">${esc(st.note)}</text>`;
+    }).join('')}</svg>`;
+  }
+
+  function network(c) {
+    const layers = c.layers || []; if (!layers.length) return '';
+    const W = 900, nC = layers.length, colW = Math.min(220, Math.floor((W - (nC - 1) * 44) / nC));
+    const gap = (W - nC * colW) / Math.max(1, nC - 1);
+    const maxN = Math.max(...layers.map(l => (l.nodes || []).length), 1), H = Math.max(230, maxN * 62 + 52);
+    let coords = {}, nSvg = '', lSvg = '';
+    layers.forEach((lay, ci) => {
+      const x = ci * (colW + gap), col = lay.color || '#1A356C';
+      nSvg += `<text x="${(x + colW / 2).toFixed(1)}" y="19" text-anchor="middle" font-size="12" font-weight="800" fill="${col}">${esc(lay.title)}</text>`;
+      const ns = lay.nodes || [], step = (H - 46) / Math.max(1, ns.length);
+      ns.forEach((n, ni) => {
+        const y = 32 + ni * step + (step - 45) / 2;
+        coords[n.id] = { lx: x, rx: x + colW, cy: y + 22.5 };
+        nSvg += `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><rect width="${colW}" height="45" rx="4" fill="#FFF" stroke="${col}" stroke-width="1.3"/>
+          <rect width="4" height="45" rx="1" fill="${col}"/>
+          <text x="11" y="18" font-size="11.4" font-weight="700" fill="#0A192F">${esc(n.label)}</text>
+          <text x="11" y="34" font-size="9.8" fill="#64748B">${esc(n.sub || '')}</text></g>`;
+      });
+    });
+    layers.forEach(lay => (lay.nodes || []).forEach(n => (n.to || []).forEach(tid => {
+      const a = coords[n.id], b = coords[tid];
+      if (a && b) { const mx = (a.rx + b.lx) / 2; lSvg += `<path d="M ${a.rx} ${a.cy} C ${mx} ${a.cy}, ${mx} ${b.cy}, ${b.lx} ${b.cy}" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-opacity="0.78"/>`; }
+    })));
+    return `<svg viewBox="0 0 ${W} ${H}">${lSvg}${nSvg}</svg>`;
+  }
+
+  function gantt(c) {
+    const tasks = c.tasks || [], cols = c.cols || ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7'];
+    const W = 780, rH = 38, lw = 225, th = 28, H = th + tasks.length * rH + 10, cw = (W - lw - 14) / cols.length;
+    return `<svg viewBox="0 0 ${W} ${H}">${cols.map((k, i) => `<line x1="${(lw + i * cw).toFixed(1)}" y1="${th}" x2="${(lw + i * cw).toFixed(1)}" y2="${H - 6}" stroke="#E2E8F0"/>
+      <text x="${(lw + (i + 0.5) * cw).toFixed(1)}" y="18" text-anchor="middle" font-size="10.8" font-weight="700" fill="#475569">${esc(k)}</text>`).join('')}
+      ${tasks.map((t, i) => {
+        const y = th + i * rH, x = lw + ((Number(t.start) || 1) - 1) * cw, bw = Math.max(0.8, Number(t.dur) || 2) * cw;
+        return `<text x="${lw - 10}" y="${y + 22}" text-anchor="end" font-size="11.4" font-weight="700" fill="#0A192F">${esc(t.name)}</text>
+          <rect x="${x.toFixed(1)}" y="${y + 7}" width="${bw.toFixed(1)}" height="21" rx="3" fill="${t.color || '#1677FF'}"/>
+          <text x="${(x + bw / 2).toFixed(1)}" y="${y + 21}" text-anchor="middle" font-size="10" font-weight="700" fill="#FFF">${esc(t.tag || '')}</text>`;
+      }).join('')}</svg>`;
+  }
+
+  function renderChart(ch) {
+    const map = {
+      bar_v: barV, bar_h: barH, grouped_bars: groupedBars, combo: comboBarLine,
+      area: areaTrend, donut, boxplot, scatter, radar, heatmap, sankey,
+      geo_map: geoMap, funnel, network, gantt
+    };
+    const svg = map[ch.type] ? map[ch.type](ch) : '';
+    const cap = (ch.cap_l || ch.cap_r) ? `<div class="fig-cap"><span>${esc(ch.cap_l || '')}</span><strong>${esc(ch.cap_r || '')}</strong></div>` : '';
+    return `<figure class="figure-box"><div class="fig-head"><span class="fig-title">${esc(ch.title)}</span><span class="fig-tag">${esc(ch.tag || '')}</span></div><div class="fig-canvas">${svg}</div>${cap}</figure>`;
+  }
+
+  function renderTable(tbl, idx) {
+    const uid = 'tbl_' + idx;
+    const cols = tbl.columns || [], rows = tbl.rows || [];
+    let filterBar = '';
+    if (tbl.filter_key) {
+      const cats = ['全部', ...Array.from(new Set(rows.map(r => r[tbl.filter_key]).filter(Boolean)))];
+      filterBar = `<div class="filter-bar" data-ft="${uid}">
+        <input class="search-input" type="text" placeholder="输入关键词实时筛选任意列..." />
+        ${cats.map((c, i) => `<button type="button" class="filter-btn ${i === 0 ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}
+        <button type="button" class="btn-csv" data-csv="${uid}">导出 CSV</button></div>`;
+    }
+    const ths = cols.map(c => `<th class="${c.center ? 'center' : ''}">${esc(c.label)}</th>`).join('');
+    const trs = rows.map(r => {
+      const fv = tbl.filter_key ? `data-fval="${esc(r[tbl.filter_key] || '')}"` : '';
+      const txt = `data-text="${esc(Object.values(r).join(' ').toLowerCase())}"`;
+      const tds = cols.map(c => {
+        const v = r[c.key];
+        if (c.kind === 'harvey') return `<td class="center">${harvey(v)}</td>`;
+        if (c.kind === 'pill') return `<td><span class="pill ${esc(r[c.key + '_tone'] || 'pill-blue')}">${esc(v)}</span></td>`;
+        if (c.kind === 'mono') return `<td class="mono">${esc(v)}</td>`;
+        if (c.kind === 'bar') {
+          const pct = Math.max(4, Math.min(100, Number(v) || 0));
+          return `<td><div class="ibar"><div class="ibar-t"><div class="ibar-f ${esc(r[c.key + '_tone'] || '')}" style="width:${pct}%"></div></div><span class="mono">${pct}%</span></div></td>`;
+        }
+        return `<td>${esc(v)}</td>`;
+      }).join('');
+      return `<tr class="${r._hl ? 'hl-row' : ''}" ${fv} ${txt}>${tds}</tr>`;
+    }).join('');
+    const note = tbl.note ? `<div class="table-note">${esc(tbl.note)}</div>` : '';
+    return `<div class="table-block"><div class="table-title">${esc(tbl.title)}</div>${filterBar}
+      <div class="table-scroll"><table class="data-table" id="${uid}"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>${note}</div>`;
+  }
+
+  function renderPage(data) {
+    const m = data.meta || {}, h = data.hero || {};
+    document.getElementById('sb-kicker').textContent = `${m.code} · CAPITAL CHAIN AGENT`;
+    document.getElementById('sb-title').textContent = m.short_title || m.name;
+    document.getElementById('sb-sub').textContent = `关联技能：${m.skills || '-'}`;
+    document.getElementById('eyebrow').innerHTML = `<span class="doc-badge">${esc(m.code)} · ${esc(m.stage)}</span>` +
+      (h.tags || []).map(t => `<span class="role-badge">${esc(t)}</span>`).join('') +
+      `<span class="wf-badge">${esc(m.workflow || 'CCA')}</span>`;
+    document.getElementById('h1-title').textContent = h.title || m.name;
+    document.getElementById('en-sub').textContent = h.en_title || '';
+    document.getElementById('lead-desc').textContent = h.subtitle || '';
+    document.getElementById('meta-chips').innerHTML = (h.chips || []).map(c => `<span class="meta-chip">${esc(c)}</span>`).join('');
+    document.getElementById('gauge-wrap').innerHTML = gauge(h.score ?? 90, h.score_color || '#1677FF');
+    document.getElementById('mosaic-k').textContent = h.score_label || 'CAPITAL ANALYTICS';
+    document.getElementById('mosaic-v').textContent = h.grade || '-';
+    document.getElementById('mosaic-s').textContent = h.grade_sub || '';
+
+    document.getElementById('tele-strip').innerHTML = (data.telemetry || []).map(t => `
+      <div class="tele-cell"><div class="tele-k">${esc(t.label)}</div>
+        <div class="tele-v">${esc(t.value)}</div>
+        <div class="tele-d ${esc(t.tone || '')}">${esc(t.delta || '')}</div>
+        <div class="tele-s">${esc(t.sub || '')}</div></div>`).join('');
+
+    let toc = [], chHtml = [], tblIdx = 0;
+    (data.chapters || []).forEach((ch, ci) => {
+      const cid = 'ch_' + (ci + 1);
+      toc.push(`<a href="#${cid}" class="toc-ch ${ci === 0 ? 'active' : ''}">${String(ci + 1).padStart(2, '0')} · ${esc(ch.short_title || ch.title)}</a>`);
+      const blocksHtml = (ch.blocks || []).map((b, bi) => {
+        const bid = `${cid}_b${bi + 1}`;
+        if (b.sub_title) toc.push(`<a href="#${bid}" class="toc-sub">${esc(b.sub_title)}</a>`);
+        let inner = b.sub_title ? `<h3 class="sub-h">${esc(b.sub_title)}</h3>` : '';
+        if (b.callout) inner += `<div class="callout ${esc(b.callout_tone || '')}"><div class="callout-k">${esc(b.callout_k || '核心研判')}</div><div>${esc(b.callout)}</div></div>`;
+        if (b.paragraphs) inner += b.paragraphs.map(p => `<p class="prose-p">${esc(p)}</p>`).join('');
+        if (b.charts && b.charts.length === 2 && b.side_by_side) {
+          inner += `<div class="chart-grid-2">${b.charts.map(renderChart).join('')}</div>`;
+        } else if (b.charts) {
+          inner += b.charts.map(renderChart).join('');
+        }
+        if (b.cards) {
+          const cls = b.cols === 4 ? 'cards-4' : b.cols === 3 ? 'cards-3' : 'cards-2';
+          inner += `<div class="${cls}">${b.cards.map(it => `<div class="card-item ${esc(it.tone || '')}">
+            <div class="ci-top"><span class="ci-title">${esc(it.title)}</span>${it.badge ? `<span class="pill ${esc(it.badge_tone || 'pill-blue')}">${esc(it.badge)}</span>` : ''}</div>
+            <div class="ci-desc">${esc(it.desc)}</div></div>`).join('')}</div>`;
+        }
+        if (b.timeline) {
+          inner += `<div class="timeline">${b.timeline.map(it => `<div class="tl-item ${it.risk ? 'risk' : (it.hot ? 'hot' : '')}">
+            <div class="ci-top"><span class="mono">${esc(it.date)}</span><span class="pill ${esc(it.tone || 'pill-blue')}">${esc(it.tag || '')}</span></div>
+            <div class="ci-title" style="margin:3px 0;">${esc(it.title)}</div><div class="ci-desc">${esc(it.desc)}</div></div>`).join('')}</div>`;
+        }
+        if (b.tables) inner += b.tables.map(t => renderTable(t, ++tblIdx)).join('');
+        return `<div class="sub-block" id="${bid}">${inner}</div>`;
+      }).join('');
+
+      chHtml.push(`<section class="chapter" id="${cid}">
+        <div class="ch-head ${ch.is_risk ? 'risk-head' : ''}">
+          <div><div class="ch-num">SECTION ${String(ci + 1).padStart(2, '0')}</div><h2 class="ch-title">${esc(ch.title)}</h2></div>
+          <span class="ch-kicker">${esc(ch.kicker || '')}</span>
+        </div>
+        ${ch.lead ? `<p class="ch-lead">${esc(ch.lead)}</p>` : ''}
+        ${blocksHtml}
+      </section>`);
+    });
+
+    document.getElementById('toc-nav').innerHTML = toc.join('');
+    document.getElementById('chapters-root').innerHTML = chHtml.join('');
+    document.getElementById('footer-meta').textContent = `${m.code}｜${m.name} ｜ 统计口径：${m.currency_basis || 'CNY/USD分列核验'}`;
+
+    // Bind filter bars & CSV export
+    document.querySelectorAll('.filter-bar').forEach(bar => {
+      const uid = bar.dataset.ft, tbl = document.getElementById(uid), inp = bar.querySelector('input');
+      let cur = '全部';
+      const apply = () => {
+        const q = (inp.value || '').trim().toLowerCase();
+        tbl.querySelectorAll('tbody tr').forEach(tr => {
+          const okC = (cur === '全部') || (tr.dataset.fval === cur);
+          const okQ = !q || (tr.dataset.text || '').includes(q);
+          tr.style.display = (okC && okQ) ? '' : 'none';
+        });
+      };
+      inp.addEventListener('input', apply);
+      bar.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
+        bar.querySelectorAll('.filter-btn').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active'); cur = btn.dataset.cat; apply();
+      }));
+      const csvBtn = bar.querySelector('.btn-csv');
+      if (csvBtn) csvBtn.addEventListener('click', () => {
+        const lines = [Array.from(tbl.querySelectorAll('thead th')).map(th => `"${th.innerText.replace(/"/g, '""')}"`).join(',')];
+        tbl.querySelectorAll('tbody tr').forEach(tr => {
+          if (tr.style.display === 'none') return;
+          lines.push(Array.from(tr.querySelectorAll('td')).map(td => `"${td.innerText.replace(/\s+/g, ' ').trim().replace(/"/g, '""')}"`).join(','));
+        });
+        const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = `${m.code}_${uid}.csv`; a.click(); URL.revokeObjectURL(u);
+      });
+    });
+
+    document.getElementById('btn-json').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+      const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = `${m.code}_${m.name}.json`; a.click(); URL.revokeObjectURL(u);
+    });
+
+    // Scroll spy
+    const links = Array.from(document.querySelectorAll('#toc-nav a'));
+    const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    window.addEventListener('scroll', () => {
+      let idx = 0; const y = window.scrollY + 110;
+      targets.forEach((el, i) => { if (el.offsetTop <= y) idx = i; });
+      links.forEach((l, i) => l.classList.toggle('active', i === idx));
+    }, { passive: true });
+  }
+
+  return { renderPage, gauge, esc };
+})();
+CCA_ENGINE.renderPage(JSON.parse(document.getElementById('report-data').textContent || '{}'));
+  </script>
+</body>
+</html>

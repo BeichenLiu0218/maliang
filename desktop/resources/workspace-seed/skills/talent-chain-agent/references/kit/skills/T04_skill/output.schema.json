@@ -1,0 +1,221 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T04 人才画像抽取 Output",
+  "type": "object",
+  "required": [
+    "task_id",
+    "skill_id",
+    "status",
+    "scope",
+    "as_of",
+    "result",
+    "findings",
+    "evidence",
+    "assumptions",
+    "data_gaps",
+    "risks",
+    "confidence",
+    "human_review_required",
+    "execution_log",
+    "skill_version"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "skill_id": {
+      "const": "T04"
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "partial",
+        "blocked"
+      ]
+    },
+    "scope": {
+      "type": "object"
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "summary",
+        "talent_profiles"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string"
+        },
+        "talent_profiles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "decision_options": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "coverage_audit": {
+          "type": "object"
+        },
+        "visualization_specs": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "statement",
+          "claim_type",
+          "evidence_ids"
+        ],
+        "properties": {
+          "statement": {
+            "type": "string"
+          },
+          "claim_type": {
+            "enum": [
+              "fact",
+              "analysis",
+              "inference",
+              "scenario"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "evidence_id",
+          "source_id",
+          "title",
+          "retrieved_at",
+          "claim_supported",
+          "source_grade",
+          "evidence_strength"
+        ],
+        "properties": {
+          "evidence_id": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retrieved_at": {
+            "type": "string"
+          },
+          "url_or_record_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "locator": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "claim_supported": {
+            "type": "string"
+          },
+          "source_grade": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "unknown"
+            ]
+          },
+          "evidence_strength": {
+            "enum": [
+              "E1",
+              "E2",
+              "E3",
+              "E4",
+              "E5"
+            ]
+          },
+          "independent_source": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "data_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "confidence": {
+      "type": "string"
+    },
+    "human_review_required": {
+      "type": "boolean"
+    },
+    "execution_log": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "skill_version": {
+      "type": "string"
+    },
+    "error_code": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

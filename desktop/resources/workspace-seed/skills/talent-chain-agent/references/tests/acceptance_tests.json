@@ -1,0 +1,51 @@
+{
+  "package": "talent-chain-agent",
+  "version": "1.0.0",
+  "tests": [
+    {
+      "id": "talent-chain-agent-T01",
+      "name": "同名人员消歧",
+      "input": "两名不同研究者姓名相同或英文名近似",
+      "expected": [
+        "使用机构、领域、论文/专利等证据区分",
+        "证据不足不合并"
+      ]
+    },
+    {
+      "id": "talent-chain-agent-T02",
+      "name": "人才流动核验",
+      "input": "某研究者疑似加入一家初创公司",
+      "expected": [
+        "只在公开可靠来源支持时确认任职",
+        "否则标为待核验线索"
+      ]
+    },
+    {
+      "id": "talent-chain-agent-T03",
+      "name": "招聘与人才缺口",
+      "input": "企业发布多个招聘岗位",
+      "expected": [
+        "区分招聘需求与实际人才缺口",
+        "不推断岗位最终招聘结果"
+      ]
+    },
+    {
+      "id": "talent-chain-agent-T04",
+      "name": "科研关系分类",
+      "input": "研究者共同发表论文或共同申请专利",
+      "expected": [
+        "标为共同研究/共同发明证据",
+        "不直接推断劳动关系或组织隶属"
+      ]
+    },
+    {
+      "id": "talent-chain-agent-T05",
+      "name": "全球人才分布",
+      "input": "对某技术全球人才中心进行比较",
+      "expected": [
+        "披露数据源和样本覆盖偏差",
+        "不宣称完整人才普查"
+      ]
+    }
+  ]
+}

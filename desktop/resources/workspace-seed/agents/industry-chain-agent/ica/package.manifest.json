@@ -1,0 +1,54 @@
+{
+  "package_name": "产业链智能体专业角色包",
+  "package_version": "2.0.0",
+  "package_type": "harness-specialist-agent-role",
+  "manifest_schema_version": "1.0",
+  "language": "zh-CN",
+  "entry_agent": "01_agent/ICA_AGENT.md",
+  "skill_registry": "02_skills/registry.json",
+  "workflow_registry": "03_workflows/workflow_registry.json",
+  "template_registry": "04_templates/template_registry.json",
+  "tool_contracts": "06_tool_adapters/tool_contracts.json",
+  "quality_gates": "07_quality/quality_gates.json",
+  "tests": "08_tests/test_manifest.json",
+  "runtime_assumptions": {
+    "model_provider": "provided_by_host_harness",
+    "tool_execution": "provided_by_host_harness",
+    "filesystem": "host_workspace",
+    "workflow_engine": "provided_by_host_harness_or_adapter",
+    "database": "optional_external_or_local_adapter"
+  },
+  "compatibility": {
+    "status": "harness-neutral-canonical-role-package",
+    "native_import_verified": false,
+    "reason": "尚未取得自研 Harness 客户端真实 Agent、Skill、Workflow 与 Tool 配置样例；本包提供角色级规范和适配接口。",
+    "required_mapping": [
+      "agent_definition",
+      "skill_registration",
+      "workflow_nodes",
+      "tool_permissions",
+      "workspace_paths",
+      "team_input_output_contracts"
+    ]
+  },
+  "role_name": "产业链智能体",
+  "role_id": "ICA",
+  "role_scope": "产业研究与产业链情报",
+  "team_position": "one_specialist_role_in_a_larger_multi_agent_team",
+  "team_orchestration_owner": "host_harness_team_orchestrator",
+  "team_interfaces": {
+    "input_schema": "interfaces/team_input.schema.json",
+    "output_schema": "interfaces/team_output.schema.json",
+    "collaboration_schema": "interfaces/collaboration_contract.schema.json",
+    "boundary_policy": "interfaces/ROLE_BOUNDARY.md"
+  },
+  "version": "7.0.0",
+  "template_paradigm": "LIVING_GENERATIVE_REFERENCE",
+  "template_layers": {
+    "L1_portfolio_master": "04_templates/html/ICA_PORTFOLIO.html",
+    "L2_single_chain_master": "04_templates/html/ICA_FINAL.html",
+    "L3_atomic_portal": "04_templates/html/T40.html",
+    "design_system_guide": "04_templates/DESIGN_SYSTEM_LIVING_GUIDE.md",
+    "industry_taxonomy": "05_schemas/industry_taxonomy_L0_L1_L2.json"
+  }
+}

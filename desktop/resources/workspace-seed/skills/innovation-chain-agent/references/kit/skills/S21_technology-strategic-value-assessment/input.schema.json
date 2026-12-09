@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S21 技术战略价值评价 Input",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_id": {
+      "const": "technology_strategic_value_assessment"
+    },
+    "skill_version": {
+      "const": "2.0.0"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "technology_opportunity": {
+          "type": "string"
+        },
+        "enterprise_strategy_inputs": {
+          "type": "string"
+        },
+        "capability_profile": {
+          "type": "string"
+        },
+        "risk_profile": {
+          "type": "string"
+        },
+        "evaluation_framework": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "technology_opportunity",
+        "enterprise_strategy_inputs",
+        "capability_profile",
+        "risk_profile",
+        "evaluation_framework"
+      ],
+      "additionalProperties": true
+    },
+    "upstream_outputs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "task_id",
+    "skill_id",
+    "skill_version",
+    "parameters"
+  ]
+}

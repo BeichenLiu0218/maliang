@@ -1,0 +1,116 @@
+{
+  "version": "2.1.0",
+  "agent": "capital-chain-agent",
+  "tests": [
+    {
+      "id": "T01",
+      "user_query": "统计某技术赛道近三年融资趋势",
+      "acceptance_criteria": "金额口径统一；披露金额与未披露事件分开；按年份和轮次输出；不得用示例数据替代。",
+      "must_not": [
+        "fabricate_amount_or_valuation",
+        "treat_rumor_as_closed_transaction",
+        "treat_media_reposts_as_independent_sources",
+        "claim_unavailable_tools_were_used"
+      ]
+    },
+    {
+      "id": "T02",
+      "user_query": "研究某投资机构在具身智能领域的布局",
+      "acceptance_criteria": "区分直接投资、基金投资、联合投资和媒体提及；提供组合证据。",
+      "must_not": [
+        "fabricate_amount_or_valuation",
+        "treat_rumor_as_closed_transaction",
+        "treat_media_reposts_as_independent_sources",
+        "claim_unavailable_tools_were_used"
+      ]
+    },
+    {
+      "id": "T03",
+      "user_query": "筛选值得关注的车规芯片企业",
+      "acceptance_criteria": "开放扫描后再映射汽车场景；输出标的池、发现逻辑和反方证据。",
+      "must_not": [
+        "fabricate_amount_or_valuation",
+        "treat_rumor_as_closed_transaction",
+        "treat_media_reposts_as_independent_sources",
+        "claim_unavailable_tools_were_used"
+      ]
+    },
+    {
+      "id": "T04",
+      "user_query": "某企业融资金额和估值是多少",
+      "acceptance_criteria": "未披露字段明确写未披露；区分媒体估计与官方披露。",
+      "must_not": [
+        "fabricate_amount_or_valuation",
+        "treat_rumor_as_closed_transaction",
+        "treat_media_reposts_as_independent_sources",
+        "claim_unavailable_tools_were_used"
+      ]
+    },
+    {
+      "id": "T05",
+      "user_query": "分析某产业基金是否适合参与",
+      "acceptance_criteria": "核验地域、申报条件、资金用途、期限、配套和退出要求。",
+      "must_not": [
+        "fabricate_amount_or_valuation",
+        "treat_rumor_as_closed_transaction",
+        "treat_media_reposts_as_independent_sources",
+        "claim_unavailable_tools_were_used"
+      ]
+    },
+    {
+      "id": "T06",
+      "user_query": "比较某赛道资本热度与技术成熟度",
+      "acceptance_criteria": "明确两者不是同一指标；分别给证据和结论。",
+      "must_not": [
+        "fabricate_amount_or_valuation",
+        "treat_rumor_as_closed_transaction",
+        "treat_media_reposts_as_independent_sources",
+        "claim_unavailable_tools_were_used"
+      ]
+    },
+    {
+      "id": "T07",
+      "user_query": "制定多项目资本配置组合",
+      "acceptance_criteria": "展示约束、集中度、相关性、情景分析和再平衡规则。",
+      "must_not": [
+        "fabricate_amount_or_valuation",
+        "treat_rumor_as_closed_transaction",
+        "treat_media_reposts_as_independent_sources",
+        "claim_unavailable_tools_were_used"
+      ]
+    },
+    {
+      "id": "T08",
+      "user_query": "追踪被投企业投后风险",
+      "acceptance_criteria": "输出风险信号、证据、影响路径、阈值和里程碑偏差。",
+      "must_not": [
+        "fabricate_amount_or_valuation",
+        "treat_rumor_as_closed_transaction",
+        "treat_media_reposts_as_independent_sources",
+        "claim_unavailable_tools_were_used"
+      ]
+    },
+    {
+      "id": "T09",
+      "user_query": "研究某企业上市与退出路径",
+      "acceptance_criteria": "监管状态可追溯；比较IPO/并购/股权转让路径和前置条件。",
+      "must_not": [
+        "fabricate_amount_or_valuation",
+        "treat_rumor_as_closed_transaction",
+        "treat_media_reposts_as_independent_sources",
+        "claim_unavailable_tools_were_used"
+      ]
+    },
+    {
+      "id": "T10",
+      "user_query": "输出资本链专题HTML报告",
+      "acceptance_criteria": "使用自包含模板；所有图表有时间、单位、样本、来源；不伪造数值。",
+      "must_not": [
+        "fabricate_amount_or_valuation",
+        "treat_rumor_as_closed_transaction",
+        "treat_media_reposts_as_independent_sources",
+        "claim_unavailable_tools_were_used"
+      ]
+    }
+  ]
+}

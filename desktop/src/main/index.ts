@@ -18,6 +18,7 @@ import {
   getRuntimeAppIcon,
 } from './app-icon'
 import { resolveInstancePaths, ensureInstanceDirs } from './instance-paths'
+import { seedWorkspaceIfMissing } from './seed-workspace'
 
 // 本实例的隔离路径。必须在任何 getPath('userData') / 数据目录写入之前解析出来，
 // 所以紧跟在 import 之后、其余模块级常量之前。
@@ -30,7 +31,7 @@ ensureInstanceDirs(INSTANCE_PATHS)
 // reveals and the in-app Logs page tails — one place to look for both layers.
 //
 // ── 多实例隔离补丁（maliang-4chain，2026-11-26）───────────────────────────
-// 本机同时跑着另一个 maliang 实例（E:\maliang，数据 ~/.maliang，端口 9876）。
+// 本机可能同时跑着另一个 maliang 实例（数据 ~/.maliang，端口 9876）。
 // 原先这里和 Electron 的 userData 都是写死的单一位置，两个实例会互相踩：
 //   · MALIANG_DATA_DIR 恒为 ~/.maliang  → 两实例共写同一份 config.json / run.log
 //   · userData 恒为 %APPDATA%/maliang   → requestSingleInstanceLock() 按 userData
@@ -220,7 +221,7 @@ applyCachedAppName()
 
 // ── 多实例隔离补丁：setName / applyCachedAppName 都会把 userData 移回
 // <appData>/<appName>，必须在它们之后、requestSingleInstanceLock() 之前
-// 重新钉回隔离目录。否则本实例与 E:\maliang 的现有实例共用同一个 userData，
+// 重新钉回隔离目录。否则本实例与本机已有的其他 maliang 实例共用同一个 userData，
 // 单实例锁会让后启动的一方直接 app.quit()（表现为双击图标毫无反应）。
 applyIsolatedUserData()
 
@@ -1029,6 +1030,10 @@ app.whenReady().then(async () => {
   } catch (e) {
     console.warn('[app-icon] shortcut repair failed:', (e as Error).message)
   }
+  // Four-chain agents live in the workspace (agents/team.json), not in code.
+  // Seed them into the resolved workspace before the backend boots so a fresh
+  // install shows the full team on first launch. No-op when team.json exists.
+  seedWorkspaceIfMissing(INSTANCE_PATHS.dataDir, __dirname)
   await startBackend()
 
   // Wire auto-update: a first silent check a few seconds after launch (so it

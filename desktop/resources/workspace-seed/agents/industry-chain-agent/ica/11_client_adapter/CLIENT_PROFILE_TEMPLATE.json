@@ -1,0 +1,19 @@
+{
+  "client_name":"请填写自研Harness客户端名称",
+  "client_version":"请填写版本",
+  "agent_format":"unknown",
+  "skill_format":"unknown",
+  "workflow_format":"unknown",
+  "tool_protocol":"unknown",
+  "workspace_convention":"unknown",
+  "supported_features":{
+    "parallel_workflows":"unknown",
+    "conditional_nodes":"unknown",
+    "skill_discovery":"unknown",
+    "file_write":"unknown",
+    "web_search":"unknown",
+    "web_browse":"unknown"
+  },
+  "verified_by":"未验证",
+  "verification_date":null
+}

@@ -1,0 +1,25 @@
+{
+  "workflow_id": "competition_research",
+  "scope": "ICA_internal_only",
+  "description": "产业竞争格局及竞争者研究",
+  "skills": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S07",
+    "S14",
+    "S15",
+    "S16",
+    "S17",
+    "S19",
+    "S20"
+  ],
+  "team_collaboration": "If specialist work outside ICA scope is required, emit a collaboration request; do not launch another role.",
+  "completion_status": [
+    "completed",
+    "partial",
+    "blocked"
+  ]
+}

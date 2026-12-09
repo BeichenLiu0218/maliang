@@ -1,0 +1,160 @@
+{
+  "version": "2.0.0",
+  "project": "Innovation Chain Agent",
+  "skills": [
+    {
+      "code": "S01",
+      "id": "technology_intelligence_collection",
+      "name": "技术情报搜集",
+      "path": "skills/S01_technology-intelligence-collection/SKILL.md",
+      "layer": "sensing"
+    },
+    {
+      "code": "S02",
+      "id": "technology_event_identification",
+      "name": "技术事件识别",
+      "path": "skills/S02_technology-event-identification/SKILL.md",
+      "layer": "sensing"
+    },
+    {
+      "code": "S03",
+      "id": "technology_document_parsing",
+      "name": "技术文档解析",
+      "path": "skills/S03_technology-document-parsing/SKILL.md",
+      "layer": "sensing"
+    },
+    {
+      "code": "S04",
+      "id": "technology_information_extraction",
+      "name": "技术信息抽取",
+      "path": "skills/S04_technology-information-extraction/SKILL.md",
+      "layer": "sensing"
+    },
+    {
+      "code": "S05",
+      "id": "technology_evidence_verification",
+      "name": "技术证据核验",
+      "path": "skills/S05_technology-evidence-verification/SKILL.md",
+      "layer": "sensing"
+    },
+    {
+      "code": "S06",
+      "id": "technology_concept_analysis",
+      "name": "技术概念解析",
+      "path": "skills/S06_technology-concept-analysis/SKILL.md",
+      "layer": "cognition"
+    },
+    {
+      "code": "S07",
+      "id": "technology_classification",
+      "name": "技术分类识别",
+      "path": "skills/S07_technology-classification/SKILL.md",
+      "layer": "cognition"
+    },
+    {
+      "code": "S08",
+      "id": "technology_relationship_analysis",
+      "name": "技术关联分析",
+      "path": "skills/S08_technology-relationship-analysis/SKILL.md",
+      "layer": "cognition"
+    },
+    {
+      "code": "S09",
+      "id": "emerging_technology_identification",
+      "name": "新兴技术识别",
+      "path": "skills/S09_emerging-technology-identification/SKILL.md",
+      "layer": "opportunity"
+    },
+    {
+      "code": "S10",
+      "id": "disruptive_technology_identification",
+      "name": "颠覆性技术识别",
+      "path": "skills/S10_disruptive-technology-identification/SKILL.md",
+      "layer": "opportunity"
+    },
+    {
+      "code": "S11",
+      "id": "technology_opportunity_evaluation",
+      "name": "技术机会评价",
+      "path": "skills/S11_technology-opportunity-evaluation/SKILL.md",
+      "layer": "opportunity"
+    },
+    {
+      "code": "S12",
+      "id": "technology_readiness_assessment",
+      "name": "技术成熟度评价",
+      "path": "skills/S12_technology-readiness-assessment/SKILL.md",
+      "layer": "development"
+    },
+    {
+      "code": "S13",
+      "id": "technology_roadmap_analysis",
+      "name": "技术路线分析",
+      "path": "skills/S13_technology-roadmap-analysis/SKILL.md",
+      "layer": "development"
+    },
+    {
+      "code": "S14",
+      "id": "technology_breakthrough_analysis",
+      "name": "技术突破分析",
+      "path": "skills/S14_technology-breakthrough-analysis/SKILL.md",
+      "layer": "development"
+    },
+    {
+      "code": "S15",
+      "id": "technology_trend_forecasting",
+      "name": "技术趋势预测",
+      "path": "skills/S15_technology-trend-forecasting/SKILL.md",
+      "layer": "development"
+    },
+    {
+      "code": "S16",
+      "id": "technology_application_scenario_analysis",
+      "name": "技术应用场景分析",
+      "path": "skills/S16_technology-application-scenario-analysis/SKILL.md",
+      "layer": "impact"
+    },
+    {
+      "code": "S17",
+      "id": "automotive_application_feasibility",
+      "name": "汽车应用可行性分析",
+      "path": "skills/S17_automotive-application-feasibility/SKILL.md",
+      "layer": "impact"
+    },
+    {
+      "code": "S18",
+      "id": "technology_disruption_impact_analysis",
+      "name": "技术颠覆影响分析",
+      "path": "skills/S18_technology-disruption-impact-analysis/SKILL.md",
+      "layer": "impact"
+    },
+    {
+      "code": "S19",
+      "id": "enterprise_technology_capability_profile",
+      "name": "企业技术能力画像",
+      "path": "skills/S19_enterprise-technology-capability-profile/SKILL.md",
+      "layer": "decision"
+    },
+    {
+      "code": "S20",
+      "id": "enterprise_technology_gap_diagnosis",
+      "name": "企业技术差距诊断",
+      "path": "skills/S20_enterprise-technology-gap-diagnosis/SKILL.md",
+      "layer": "decision"
+    },
+    {
+      "code": "S21",
+      "id": "technology_strategic_value_assessment",
+      "name": "技术战略价值评价",
+      "path": "skills/S21_technology-strategic-value-assessment/SKILL.md",
+      "layer": "decision"
+    },
+    {
+      "code": "S22",
+      "id": "technology_portfolio_planning",
+      "name": "技术布局规划",
+      "path": "skills/S22_technology-portfolio-planning/SKILL.md",
+      "layer": "decision"
+    }
+  ]
+}

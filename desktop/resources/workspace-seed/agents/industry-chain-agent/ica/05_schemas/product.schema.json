@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "product_id",
+    "name",
+    "manufacturer_entity_id"
+  ],
+  "properties": {
+    "product_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "release_date": {
+      "type": "string"
+    },
+    "specifications": {
+      "type": "object"
+    },
+    "application_scenarios": {
+      "type": "array"
+    },
+    "manufacturer_entity_id": {
+      "type": "string"
+    },
+    "evidence_ids": {
+      "type": "array"
+    }
+  }
+}

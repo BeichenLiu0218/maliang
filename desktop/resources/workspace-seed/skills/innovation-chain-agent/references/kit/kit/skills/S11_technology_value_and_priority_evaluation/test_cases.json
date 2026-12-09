@@ -1,0 +1,35 @@
+[
+  {
+    "id": "S11-T01",
+    "name": "正常输入结构校验",
+    "input": {
+      "task_id": "test-001",
+      "parameters": {
+        "technology_name": "示例技术"
+      }
+    },
+    "expected": "通过输入结构校验"
+  },
+  {
+    "id": "S11-T02",
+    "name": "工具未配置",
+    "input": {
+      "task_id": "test-002",
+      "parameters": {
+        "technology_name": "示例技术"
+      }
+    },
+    "expected": "返回 TOOL_NOT_CONFIGURED，不伪造结果"
+  },
+  {
+    "id": "S11-T03",
+    "name": "证据不足",
+    "input": {
+      "task_id": "test-003",
+      "parameters": {
+        "technology_name": "证据稀缺主题"
+      }
+    },
+    "expected": "返回部分结果并标记 INSUFFICIENT_EVIDENCE"
+  }
+]

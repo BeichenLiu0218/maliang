@@ -1,0 +1,264 @@
+{
+  "project": "ChangAn 人才链 Agent",
+  "chain": "人才链",
+  "version": "2.0.0",
+  "status": "specification_ready",
+  "skill_count": 18,
+  "skills": [
+    {
+      "skill_id": "T01",
+      "name": "人才需求规划",
+      "description": "将企业战略、产品技术路线和项目计划拆解为岗位族、能力、人数、层级和时间需求。",
+      "path": "references/kit/skills/T01_skill/SKILL.md",
+      "group": "需求与供给规划",
+      "triggers": [
+        "人才需求规划",
+        "将企业战略、产品技术路线和项目计划拆解为岗位族、"
+      ],
+      "dependencies": "可独立；创新链/产业链结果可提供未来能力需求",
+      "primary_output": "talent_demand_plan",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "T02",
+      "name": "外部人才地图构建",
+      "description": "围绕关键技术、专业领域、产业环节和竞争主题发现外部专家、技术负责人及团队。",
+      "path": "references/kit/skills/T02_skill/SKILL.md",
+      "group": "需求与供给规划",
+      "triggers": [
+        "外部人才地图构建",
+        "围绕关键技术、专业领域、产业环节和竞争主题发现外"
+      ],
+      "dependencies": "T13搜集能力或用户提供候选库",
+      "primary_output": "external_talent_map",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "T03",
+      "name": "内部人才盘点",
+      "description": "基于授权HR、组织、项目和技能数据盘点内部人才存量、能力覆盖和项目经历。",
+      "path": "references/kit/skills/T03_skill/SKILL.md",
+      "group": "需求与供给规划",
+      "triggers": [
+        "内部人才盘点",
+        "基于授权HR、组织、项目和技能数据盘点内部人才存"
+      ],
+      "dependencies": "必须有企业明确授权的内部人才数据",
+      "primary_output": "internal_talent_inventory",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "T04",
+      "name": "人才画像抽取",
+      "description": "从公开履历、组织官网、论文、专利和授权内部记录抽取可验证的专业人才画像。",
+      "path": "references/kit/skills/T04_skill/SKILL.md",
+      "group": "人才认知",
+      "triggers": [
+        "人才画像抽取",
+        "从公开履历、组织官网、论文、专利和授权内部记录抽"
+      ],
+      "dependencies": "T15身份消歧；或明确身份的候选记录",
+      "primary_output": "talent_profiles",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "T05",
+      "name": "人才能力评价",
+      "description": "依据岗位/技术任务的可解释能力模型评价人才的专业能力、成果质量和适配证据。",
+      "path": "references/kit/skills/T05_skill/SKILL.md",
+      "group": "人才认知",
+      "triggers": [
+        "人才能力评价",
+        "依据岗位/技术任务的可解释能力模型评价人才的专业"
+      ],
+      "dependencies": "T04/T15画像及业务确认的能力标准",
+      "primary_output": "competency_assessment",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "T06",
+      "name": "人岗匹配分析",
+      "description": "将候选人才与具体岗位或技术任务匹配，说明满足项、差距项和证据置信度。",
+      "path": "references/kit/skills/T06_skill/SKILL.md",
+      "group": "人才认知",
+      "triggers": [
+        "人岗匹配分析",
+        "将候选人才与具体岗位或技术任务匹配，说明满足项、"
+      ],
+      "dependencies": "T01/T04/T05；内部岗位需授权",
+      "primary_output": "person_role_matches",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "T07",
+      "name": "人才缺口诊断",
+      "description": "比较战略人才需求与内部供给、外部人才市场供给，识别数量、能力、层级和时点缺口。",
+      "path": "references/kit/skills/T07_skill/SKILL.md",
+      "group": "人才规划",
+      "triggers": [
+        "人才缺口诊断",
+        "比较战略人才需求与内部供给、外部人才市场供给，识"
+      ],
+      "dependencies": "T01/T02/T03",
+      "primary_output": "talent_gap_diagnosis",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "T08",
+      "name": "人才培养发展规划",
+      "description": "针对关键能力差距设计培养路径、实践项目、导师、课程和效果评估。",
+      "path": "references/kit/skills/T08_skill/SKILL.md",
+      "group": "人才规划",
+      "triggers": [
+        "人才培养发展规划",
+        "针对关键能力差距设计培养路径、实践项目、导师、课"
+      ],
+      "dependencies": "T05/T07",
+      "primary_output": "talent_development_roadmap",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "T09",
+      "name": "人才引进与外部合作建议",
+      "description": "比较全职引进、顾问、联合研发、产学研合作、项目合作和外部服务等获取能力方式。",
+      "path": "references/kit/skills/T09_skill/SKILL.md",
+      "group": "人才规划",
+      "triggers": [
+        "人才引进与外部合作建议",
+        "比较全职引进、顾问、联合研发、产学研合作、项目合"
+      ],
+      "dependencies": "T07/T05；需要经批准的招聘/合作约束",
+      "primary_output": "talent_acquisition_collaboration_plan",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "T10",
+      "name": "人才效能与梯队评价",
+      "description": "评价人才能力供给效率、关键能力覆盖、人才梯队深度和人才发展结果。",
+      "path": "references/kit/skills/T10_skill/SKILL.md",
+      "group": "组织效能与配置",
+      "triggers": [
+        "人才效能与梯队评价",
+        "评价人才能力供给效率、关键能力覆盖、人才梯队深度"
+      ],
+      "dependencies": "T03/T05/T08；需授权内部指标",
+      "primary_output": "talent_effectiveness_scorecard",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "T11",
+      "name": "关键岗位继任与风险分析",
+      "description": "识别关键岗位单点依赖、继任覆盖、接替准备度和组织连续性风险。",
+      "path": "references/kit/skills/T11_skill/SKILL.md",
+      "group": "组织效能与配置",
+      "triggers": [
+        "关键岗位继任与风险分析",
+        "识别关键岗位单点依赖、继任覆盖、接替准备度和组织"
+      ],
+      "dependencies": "T03/T05/T10；需严格授权的内部人事信息",
+      "primary_output": "succession_risk_assessment",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "T12",
+      "name": "人才战略与配置规划",
+      "description": "将企业战略转化为人才结构、能力组合、组织配置和阶段性供给策略。",
+      "path": "references/kit/skills/T12_skill/SKILL.md",
+      "group": "组织效能与配置",
+      "triggers": [
+        "人才战略与配置规划",
+        "将企业战略转化为人才结构、能力组合、组织配置和阶"
+      ],
+      "dependencies": "T01/T03/T07-T11",
+      "primary_output": "talent_strategy_roadmap",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "T13",
+      "name": "人才情报搜集",
+      "description": "以关键技能、技术主题、人才角色和组织为线索开展多轮外部人才发现。",
+      "path": "references/kit/skills/T13_skill/SKILL.md",
+      "group": "人才情报",
+      "triggers": [
+        "人才情报搜集",
+        "以关键技能、技术主题、人才角色和组织为线索开展多"
+      ],
+      "dependencies": "为T02/T14/T16提供线索",
+      "primary_output": "talent_source_coverage",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "T14",
+      "name": "人才事件与流动追踪",
+      "description": "识别关键人才的公开任职变化、团队组建、创业、学术迁移、项目加入和组织调整事件。",
+      "path": "references/kit/skills/T14_skill/SKILL.md",
+      "group": "人才情报",
+      "triggers": [
+        "人才事件与流动追踪",
+        "识别关键人才的公开任职变化、团队组建、创业、学术"
+      ],
+      "dependencies": "T13/T15；持续追踪需公开来源",
+      "primary_output": "talent_movement_events",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "T15",
+      "name": "人才身份消歧与证据核验",
+      "description": "解决同名同姓、姓名变体、跨语言姓名、历史任职与成果归属问题。",
+      "path": "references/kit/skills/T15_skill/SKILL.md",
+      "group": "人才情报",
+      "triggers": [
+        "人才身份消歧与证据核验",
+        "解决同名同姓、姓名变体、跨语言姓名、历史任职与成"
+      ],
+      "dependencies": "T13/T04资料",
+      "primary_output": "resolved_person_entities",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "T16",
+      "name": "人才团队与组织识别",
+      "description": "从共同成果、项目协作、组织隶属和公开团队介绍中识别专业团队及其核心能力。",
+      "path": "references/kit/skills/T16_skill/SKILL.md",
+      "group": "人才认知",
+      "triggers": [
+        "人才团队与组织识别",
+        "从共同成果、项目协作、组织隶属和公开团队介绍中识"
+      ],
+      "dependencies": "T04/T15",
+      "primary_output": "talent_team_profiles",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "T17",
+      "name": "人才集聚与区域分布分析",
+      "description": "分析关键专业人才在国家、城市、机构和产业集群中的分布、集聚与迁移趋势。",
+      "path": "references/kit/skills/T17_skill/SKILL.md",
+      "group": "人才研判",
+      "triggers": [
+        "人才集聚与区域分布分析",
+        "分析关键专业人才在国家、城市、机构和产业集群中的"
+      ],
+      "dependencies": "T02/T13/T16",
+      "primary_output": "talent_cluster_map",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "T18",
+      "name": "竞争企业人才布局分析",
+      "description": "比较竞争企业在关键技术、研发组织、团队规模变化和外部合作上的人才布局信号。",
+      "path": "references/kit/skills/T18_skill/SKILL.md",
+      "group": "人才研判",
+      "triggers": [
+        "竞争企业人才布局分析",
+        "比较竞争企业在关键技术、研发组织、团队规模变化和"
+      ],
+      "dependencies": "T13-T16；创新链技术主题可作为检索种子",
+      "primary_output": "competitor_talent_landscape",
+      "status": "specification_ready"
+    }
+  ],
+  "default_report_format": "self_contained_html",
+  "target_environment": "platform_neutral",
+  "legacy_v1_migration": "references/kit/compatibility/LEGACY_V1_MAPPING.md"
+}

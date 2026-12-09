@@ -1,0 +1,86 @@
+{
+  "project": "ChangAn Talent Chain Agent",
+  "version": "1.0.0",
+  "chain": "人才链",
+  "skills": [
+    {
+      "id": "talent_demand_planning",
+      "code": "T01",
+      "name": "人才需求规划",
+      "path": "skills/T01_talent_demand_planning/SKILL.md"
+    },
+    {
+      "id": "external_talent_mapping",
+      "code": "T02",
+      "name": "外部人才地图构建",
+      "path": "skills/T02_external_talent_mapping/SKILL.md"
+    },
+    {
+      "id": "internal_talent_inventory",
+      "code": "T03",
+      "name": "内部人才盘点",
+      "path": "skills/T03_internal_talent_inventory/SKILL.md"
+    },
+    {
+      "id": "talent_profile_extraction",
+      "code": "T04",
+      "name": "人才画像抽取",
+      "path": "skills/T04_talent_profile_extraction/SKILL.md"
+    },
+    {
+      "id": "competency_assessment",
+      "code": "T05",
+      "name": "人才能力评价",
+      "path": "skills/T05_competency_assessment/SKILL.md"
+    },
+    {
+      "id": "person_role_matching",
+      "code": "T06",
+      "name": "人岗匹配分析",
+      "path": "skills/T06_person_role_matching/SKILL.md"
+    },
+    {
+      "id": "talent_gap_diagnosis",
+      "code": "T07",
+      "name": "人才缺口诊断",
+      "path": "skills/T07_talent_gap_diagnosis/SKILL.md"
+    },
+    {
+      "id": "talent_development_planning",
+      "code": "T08",
+      "name": "人才培养发展规划",
+      "path": "skills/T08_talent_development_planning/SKILL.md"
+    },
+    {
+      "id": "talent_acquisition_collaboration",
+      "code": "T09",
+      "name": "人才引进与外部合作建议",
+      "path": "skills/T09_talent_acquisition_collaboration/SKILL.md"
+    },
+    {
+      "id": "talent_effectiveness_evaluation",
+      "code": "T10",
+      "name": "人才效能与梯队评价",
+      "path": "skills/T10_talent_effectiveness_evaluation/SKILL.md"
+    },
+    {
+      "id": "succession_risk_analysis",
+      "code": "T11",
+      "name": "关键岗位继任与风险分析",
+      "path": "skills/T11_succession_risk_analysis/SKILL.md"
+    },
+    {
+      "id": "talent_strategy_planning",
+      "code": "T12",
+      "name": "人才战略与配置规划",
+      "path": "skills/T12_talent_strategy_planning/SKILL.md"
+    }
+  ],
+  "core_files": [
+    "AGENT.md",
+    "USER.md",
+    "RULE.md",
+    "MEMORY.md"
+  ],
+  "platform_neutral": true
+}

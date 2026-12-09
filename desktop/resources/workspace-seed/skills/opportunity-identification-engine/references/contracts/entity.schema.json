@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Entity Record",
+  "type": "object",
+  "required": [
+    "entity_id",
+    "canonical_name",
+    "entity_type"
+  ],
+  "properties": {
+    "entity_id": {
+      "type": "string"
+    },
+    "canonical_name": {
+      "type": "string"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "entity_type": {
+      "enum": [
+        "company",
+        "university",
+        "research_institute",
+        "government",
+        "investor",
+        "person",
+        "team",
+        "supplier",
+        "customer",
+        "product",
+        "technology",
+        "standard_body",
+        "other"
+      ]
+    },
+    "country_or_region": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "website": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "additionalProperties": true
+}

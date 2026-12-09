@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "policy_id",
+    "title",
+    "issuing_body",
+    "evidence_ids"
+  ],
+  "properties": {
+    "policy_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "document_number": {
+      "type": "string"
+    },
+    "issuing_body": {
+      "type": "string"
+    },
+    "policy_level": {
+      "type": "string"
+    },
+    "published_at": {
+      "type": "string"
+    },
+    "effective_at": {
+      "type": "string"
+    },
+    "validity_status": {
+      "enum": [
+        "effective",
+        "expired",
+        "repealed",
+        "draft",
+        "unknown"
+      ]
+    },
+    "industry_segments": {
+      "type": "array"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

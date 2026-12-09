@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cross-chain Entity",
+  "type": "object",
+  "required": [
+    "entity_id",
+    "entity_type",
+    "display_name",
+    "aliases",
+    "source_evidence_ids",
+    "updated_at"
+  ],
+  "properties": {
+    "entity_id": {
+      "type": "string"
+    },
+    "entity_type": {
+      "type": "string"
+    },
+    "display_name": {
+      "type": "string"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "external_ids": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "parent_entity_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "valid_from": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "valid_to": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "updated_at": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

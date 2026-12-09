@@ -1,0 +1,8 @@
+desktop/resources/python/** -text binary
+desktop/resources/workspace-seed/**/*.html -text binary
+*.exe binary
+*.dll binary
+*.pyd binary
+*.pak binary
+*.7z binary
+*.zip binary

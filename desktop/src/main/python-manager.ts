@@ -42,7 +42,7 @@ export const DESKTOP_BACKEND_PORT = 9876
 // spread far apart so a single reserved block can't swallow all of them.
 // ── 多实例隔离补丁（maliang-4chain，2026-11-26）───────────────────────────
 // 原值 [19876, 29876, 39876, 49876, 55876] 与本机另一个 maliang 实例
-// （E:\maliang）的回退候选完全相同。freePort() 会对占用候选端口的进程发
+// （另一实例）的回退候选完全相同。freePort() 会对占用候选端口的进程发
 // SIGTERM/SIGKILL，两实例候选集重叠就意味着：当双方都因 9876 被占用而回退时，
 // 后启动者可能直接杀掉对方的后端。故改为一组与之完全不相交的端口，
 // 并保持"分散"原则（跨度大，单个 Windows 保留端口块不会把它们全部吞掉）。
@@ -360,6 +360,20 @@ export class PythonBackend extends EventEmitter {
       parts.unshift(rgDir)
     }
 
+    // ── 内网离线 Python（2026-12-08）─────────────────────────────────────
+    // 打包版随附一个便携 Python（<resources>/python，embeddable 发行版 +
+    // 预装 openpyxl/xlsxwriter/python-docx/python-pptx）。把它前置到 PATH，
+    // agent 的 bash 工具执行 `python xxx.py` 时就命中这份离线解释器——
+    // 内网机器装不了 Python、pip 连不上 pypi，没有这一步 agent 永远
+    // 只能用占位符 python（微软商店 stub），生成 xlsx/docx 必失败或乱码。
+    // 存在性判断保持 no-op：源码运行、非 Windows、或用户已装真 Python 时，
+    // 便携版目录不存在就完全不干预。
+    const portablePythonDir = path.join(path.dirname(this.backendPath), 'python')
+    if (process.platform === 'win32' && fs.existsSync(path.join(portablePythonDir, 'python.exe'))) {
+      parts.unshift(portablePythonDir)
+      this.emit('log', `Bundled portable Python found: ${portablePythonDir}`)
+    }
+
     // Windows GUI apps already inherit the full system PATH; nothing to fix.
     if (process.platform !== 'win32') {
       // Ask the user's login shell for its PATH. `-ilc` runs an interactive
@@ -448,6 +462,17 @@ export class PythonBackend extends EventEmitter {
   }
 
   private findPython(): string {
+    // ── 内网离线 Python（2026-12-08）─────────────────────────────────────
+    // 打包版优先使用随附的便携 Python（<resources>/python\python.exe）。
+    // 它带着预装好的表格/文档库（openpyxl 等），且不依赖目标机器装没装
+    // Python——解决了内网机器"商店占位符 python"导致的一切脚本失败。
+    const portablePython = process.platform === 'win32'
+      ? path.join(path.dirname(this.backendPath), 'python', 'python.exe')
+      : path.join(path.dirname(this.backendPath), 'python', 'bin', 'python3')
+    if (fs.existsSync(portablePython)) {
+      return portablePython
+    }
+
     const venvPaths = [
       path.join(this.backendPath, '.venv', 'bin', 'python'),
       path.join(this.backendPath, '.venv', 'Scripts', 'python.exe'),

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "人才链 Agent Task",
+  "type": "object",
+  "required": [
+    "task_id",
+    "request",
+    "scope",
+    "as_of",
+    "data_access",
+    "output_preferences"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "request": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "subject",
+        "geography",
+        "period"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "geography": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "data_access": {
+      "type": "object"
+    },
+    "constraints": {
+      "type": "object"
+    },
+    "output_preferences": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

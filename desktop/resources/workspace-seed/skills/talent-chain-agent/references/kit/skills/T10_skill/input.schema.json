@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "T10 人才效能与梯队评价 Input",
+  "type": "object",
+  "required": [
+    "task_id",
+    "business_question",
+    "scope",
+    "as_of",
+    "parameters"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "business_question": {
+      "type": "string",
+      "minLength": 5
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "subject",
+        "geography",
+        "period"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "geography": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        },
+        "organization": {
+          "type": "string"
+        },
+        "product_or_project": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "data_access": {
+      "type": "object",
+      "properties": {
+        "internal_authorized": {
+          "type": "boolean"
+        },
+        "authorized_datasets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "external_source_policy": {
+          "type": "string"
+        },
+        "data_classification": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "budget": {
+          "type": "number"
+        },
+        "deadline": {
+          "type": "string"
+        },
+        "hard_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "risk_appetite": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "output_preferences": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "default": "zh-CN"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "html",
+            "markdown",
+            "json",
+            "xlsx",
+            "docx",
+            "pptx",
+            "other"
+          ],
+          "default": "html"
+        },
+        "visual_depth": {
+          "type": "string",
+          "enum": [
+            "brief",
+            "standard",
+            "deep"
+          ],
+          "default": "deep"
+        }
+      },
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "authorized_hr_metrics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "authorized_hr_metrics列表；每项应可追溯或有定义。"
+        },
+        "organization_scope": {
+          "type": "string",
+          "description": "organization_scope；采用业务确认的口径填写。"
+        },
+        "role_criticality": {
+          "type": "string",
+          "description": "role_criticality；采用业务确认的口径填写。"
+        },
+        "periods": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "periods列表；每项应可追溯或有定义。"
+        },
+        "metric_definitions": {
+          "type": "string",
+          "description": "metric_definitions；采用业务确认的口径填写。"
+        }
+      },
+      "required": [
+        "authorized_hr_metrics",
+        "organization_scope",
+        "role_criticality",
+        "periods",
+        "metric_definitions"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

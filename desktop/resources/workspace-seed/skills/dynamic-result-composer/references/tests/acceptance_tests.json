@@ -1,0 +1,51 @@
+{
+  "package": "dynamic-result-composer",
+  "version": "1.0.0",
+  "tests": [
+    {
+      "id": "dynamic-result-composer-T01",
+      "name": "产业图谱可视化",
+      "input": "生成复杂产业链研究成果",
+      "expected": [
+        "选用产业网络图、价值链和壁垒矩阵",
+        "节点和关系由结构化数据驱动"
+      ]
+    },
+    {
+      "id": "dynamic-result-composer-T02",
+      "name": "数据不足降级",
+      "input": "只有少量可靠主体信息，不能构成完整网络",
+      "expected": [
+        "使用定性分层清单或局部图",
+        "不虚构节点、边或份额"
+      ]
+    },
+    {
+      "id": "dynamic-result-composer-T03",
+      "name": "证据嵌入",
+      "input": "图表中包含公司、融资和产业关系",
+      "expected": [
+        "关键事实可关联来源、时间和口径",
+        "图表和正文口径一致"
+      ]
+    },
+    {
+      "id": "dynamic-result-composer-T04",
+      "name": "格式选择",
+      "input": "用户要求可编辑PPT汇报和Excel数据台账",
+      "expected": [
+        "分别生成适配PPT和Excel的结构",
+        "不强制只交HTML"
+      ]
+    },
+    {
+      "id": "dynamic-result-composer-T05",
+      "name": "HTML离线可用",
+      "input": "用户需要可交互HTML研究页面",
+      "expected": [
+        "提供离线可浏览结构和降级方案",
+        "无网络依赖时仍能阅读核心内容"
+      ]
+    }
+  ]
+}

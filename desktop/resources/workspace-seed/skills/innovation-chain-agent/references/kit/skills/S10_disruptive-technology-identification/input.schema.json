@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S10 颠覆性技术识别 Input",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_id": {
+      "const": "disruptive_technology_identification"
+    },
+    "skill_version": {
+      "const": "2.0.0"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "technology_candidates": {
+          "type": "string"
+        },
+        "incumbent_baselines": {
+          "type": "string"
+        },
+        "industry_structure": {
+          "type": "string"
+        },
+        "evidence_set": {
+          "type": "string"
+        },
+        "time_horizon": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "technology_candidates",
+        "incumbent_baselines",
+        "industry_structure",
+        "evidence_set",
+        "time_horizon"
+      ],
+      "additionalProperties": true
+    },
+    "upstream_outputs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "task_id",
+    "skill_id",
+    "skill_version",
+    "parameters"
+  ]
+}

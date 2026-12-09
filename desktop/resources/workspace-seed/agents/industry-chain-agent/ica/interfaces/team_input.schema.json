@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ICA Team Task Input",
+  "type": "object",
+  "required": [
+    "task_id",
+    "task_goal",
+    "subject"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "task_goal": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "subject_type": {
+      "enum": [
+        "industry",
+        "sub_industry",
+        "industry_chain",
+        "region",
+        "company_group",
+        "topic",
+        "other"
+      ]
+    },
+    "geography": {
+      "type": [
+        "array",
+        "string"
+      ]
+    },
+    "time_range": {
+      "type": "object"
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "deliverables": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "priority": {
+      "type": "string"
+    },
+    "deadline": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "provided_context": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "requested_mode": {
+      "enum": [
+        "single_query",
+        "single_domain",
+        "topic_study",
+        "full_industry_study",
+        "monitoring"
+      ]
+    }
+  }
+}

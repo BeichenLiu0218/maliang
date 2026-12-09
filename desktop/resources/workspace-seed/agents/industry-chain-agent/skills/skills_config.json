@@ -1,0 +1,278 @@
+{
+  "capital-intelligence-v2": {
+    "name": "capital-intelligence-v2",
+    "description": "汽车资本情报：处理投资机构、融资企业、融资事件、资本流向、估值、IPO进展、股权结构和车企资本运作。用户提到融资、投资、估值、轮次、股东、IPO、上市问询、并购、定增、发债或资本流向时使用。",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "汽车资本情报",
+    "installed_at": 1795747938
+  },
+  "competitive-intelligence-v2": {
+    "name": "competitive-intelligence-v2",
+    "description": "汽车竞争情报：分析车企战略、产品、产业布局、合资合作、技术研发、销量财务和全球化。用户提到竞争对手、竞品、对标、车型配置、合作、研发、销量、市场份额、海外建厂或全球化时使用；经营财务属于本领域，融资股权不属于本领域。",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "汽车竞争情报",
+    "installed_at": 1795747938
+  },
+  "demand-intelligence-v2": {
+    "name": "demand-intelligence-v2",
+    "description": "汽车需求情报：构建一二级场景、未来场景推演、用户画像、需求卡片、痛点、需求强度、竞品满足度和需求机会长名单。用户提到用户需求、场景、画像、痛点、体验、机会、热度、PESTEL或未来出行时使用。",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "汽车需求情报",
+    "installed_at": 1795747938
+  },
+  "image-generation": {
+    "name": "image-generation",
+    "description": "Generate or edit images from text prompts. Use when the user asks to create, draw, design, or edit an image, illustration, photo, icon, poster, or any visual content.",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "installed_at": 1795747938
+  },
+  "industry-intelligence-v2": {
+    "name": "industry-intelligence-v2",
+    "description": "汽车产业情报：构建产业核心卡、产业链、发展阶段、市场趋势、头部与新兴企业、研究机构以及进入壁垒。用户提到产业结构、上下游、发展阶段、规模、参与者、产业图谱、排名或壁垒时使用。",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "汽车产业情报",
+    "installed_at": 1795747938
+  },
+  "knowledge-wiki": {
+    "name": "knowledge-wiki",
+    "description": "Manage the personal knowledge wiki. Use when the user shares articles, documents, or asks to organize knowledge; when a conversation produces insights worth preserving as structured knowledge; or when the user asks about the knowledge base.",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "installed_at": 1795747938
+  },
+  "policy-intelligence-v2": {
+    "name": "policy-intelligence-v2",
+    "description": "汽车政策情报：检索政策档案、保留政策原文摘录、提取支持/约束/量化条款，并形成产业引导方向。用户提到政策、法规、文号、发文机关、政策效力、补贴、准入、核心条款或政策对产业的影响时使用。",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "汽车政策情报",
+    "installed_at": 1795747938
+  },
+  "skill-creator": {
+    "name": "skill-creator",
+    "description": "Create, install, or update skills in the workspace. Use when (1) installing a skill from a URL or remote source, (2) creating a new skill from scratch, (3) updating or restructuring existing skills. Always use this skill for any skill installation or creation task.",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "installed_at": 1795747938
+  },
+  "tech-atlas": {
+    "name": "tech-atlas",
+    "description": "云端数据驱动的未来技术长名单 × 新兴技术图谱流水线。本地内置 462 项技术图谱数据库，云端 6622 提供最新数据。用户问一项技术时，优先查本地库→有则直接返回图谱→无则查云端6622→还没有才搜集信息生成。触发词：查技术、技术图谱、技术档案、新兴技术、未来技术、462项、长名单、技术全景、某技术怎么样、某技术是什么、技术库查询、技术搜索、技术百科、云端同步、更新长名单、生成图谱报告、导出表格。当用户需要查询某项技术的图谱档案、从云端更新数据、重建长名单页面、或导出表格/PPT时使用。",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "云端技术图谱流水线",
+    "installed_at": 1795747938
+  },
+  "tech-daily-brief": {
+    "name": "tech-daily-brief",
+    "description": "生成「技术日报」交互式仪表盘单文件 HTML：车本位前沿技术情报（4-8 板块灵活信息流+整卡原文直达）、大牛观点瀑布流+交锋区、专题中心（一键复制专题生成指令，可转 PPT/HTML 专题深研）、技术翻转卡片、AI 洞察、七日全景（6606 周情报库每天收录量+类目分布+每日精选）。触发词：「生成今天的技术日报」「给我生成今天的日报」「生成今天的日报」「生成今日科技日报」「今天的科技事件有哪些」「今天有什么科技新闻」「今天的科技快报/动态」「技术日报」「每日技术动态」「资讯仪表盘」「前沿技术简报」。⚠️ 日期铁律：触发后生成的永远是『当天』日报——发布日必须是今天（用 shell 实时获取，禁止手算或沿用旧值），信源日必须是昨天，构建/验证脚本会强制校验。用户要求对某条资讯做专题深研时，走 references/topic-workflow.md 生成专题 PPT 或 HTML。",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "技术日报仪表盘",
+    "installed_at": 1795747938
+  },
+  "ica-main": {
+    "name": "ica-main",
+    "description": "ICA 产业链智能体主入口与总控编排：接收产业研究任务后按 7 类内部工作流（单项查询/政策研究/产业研究/竞争研究/专题研究/完整产业研究/产业动态监测）编排 S01-S20 专属 Skill，管理团队接口（team_input/team_output/collaboration_request）、40 套 HTML 模板选择、证据台账与质量门禁。产业研究任务的唯一入口；仅产业链智能体（industry-chain-agent）加载。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "产业链智能体总控编排",
+    "installed_at": 1795416383
+  },
+  "ica-s01-task-intent": {
+    "name": "ica-s01-task-intent",
+    "description": "ICA专属·S01｜产业研究任务理解（研究任务识别与模式判定）：接收团队派发的产业研究需求，解析任务目标/对象/地域/时间/交付要求，判定任务模式（单项查询、单端研究、专题研究、完整产业研究、持续监测），输出 task_intent.json 与缺失信息清单；超出产业研究边界时生成协作请求而非自行处理。 仅产业链智能体（industry-chain-agent）加载；不供团队其他角色调用，不替代技术/资本/人才链智能体的深度研究。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "产业研究任务理解",
+    "installed_at": 1795416383
+  },
+  "ica-s02-scope-definition": {
+    "name": "ica-s02-scope-definition",
+    "description": "ICA专属·S02｜产业对象识别与分类（研究对象与边界定义）：识别并分类产业研究对象（产业/细分行业/产业链/区域/企业群/专题），定义研究边界、纳入排除口径与相邻领域，说明口径选择对结论的影响，防止范围蔓延。 仅产业链智能体（industry-chain-agent）加载；不供团队其他角色调用，不替代技术/资本/人才链智能体的深度研究。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "产业对象识别与分类",
+    "installed_at": 1795416383
+  },
+  "ica-s03-research-planning": {
+    "name": "ica-s03-research-planning",
+    "description": "ICA专属·S03｜产业研究边界与框架设计（研究计划与任务调度）：基于任务意图与对象边界设计研究框架与执行计划：拆解研究问题、编排本角色 Skills 与工作流阶段、分配交付物模板（T01-T40）、设定质量门槛与时间表；只调度 ICA 自己的 Skills，不调度团队其他角色。 仅产业链智能体（industry-chain-agent）加载；不供团队其他角色调用，不替代技术/资本/人才链智能体的深度研究。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "产业研究边界与框架设计",
+    "installed_at": 1795416383
+  },
+  "ica-s04-intel-planning": {
+    "name": "ica-s04-intel-planning",
+    "description": "ICA专属·S04｜产业情报搜集规划（全球情报搜集规划）：制定全球产业情报搜集计划：信源矩阵（官方统计/政策库/行业媒体/公司披露/专利论文/数据库）、检索式、时间窗、语言与地域覆盖、采集优先级；产出可执行搜集计划并登记覆盖缺口。 仅产业链智能体（industry-chain-agent）加载；不供团队其他角色调用，不替代技术/资本/人才链智能体的深度研究。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "产业情报搜集规划",
+    "installed_at": 1795416383
+  },
+  "ica-s05-entity-discovery": {
+    "name": "ica-s05-entity-discovery",
+    "description": "ICA专属·S05｜产业主体识别与消歧（产业主体发现与消歧）：发现产业主体（企业/科研机构/标准组织/园区/投资机构等）并消歧：统一法定名称/别名/母子关系/同名异体，建立实体档案（entity.schema），维护实体ID供全角色共享引用。 仅产业链智能体（industry-chain-agent）加载；不供团队其他角色调用，不替代技术/资本/人才链智能体的深度研究。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "产业主体识别与消歧",
+    "installed_at": 1795416383
+  },
+  "ica-s06-event-tracking": {
+    "name": "ica-s06-event-tracking",
+    "description": "ICA专属·S06｜产业事件与动态追踪（产业事件发现与时间线）：追踪产业事件与动态（产能/投资/并购/政策发布/产品上市/技术突破/人事变动），区分事件日期与发布日期，构建事件时间线（event.schema），标注事件类型、强度与影响面。 仅产业链智能体（industry-chain-agent）加载；不供团队其他角色调用，不替代技术/资本/人才链智能体的深度研究。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "产业事件与动态追踪",
+    "installed_at": 1795416383
+  },
+  "ica-s07-evidence-verification": {
+    "name": "ica-s07-evidence-verification",
+    "description": "ICA专属·S07｜产业证据核验与管理（证据核验与覆盖审计）：对全部研究证据执行核验与管理：来源可靠性分级、多源交叉验证、摘录与定位符保存、核验状态标注（verified/pending/conflict/unavailable），执行覆盖审计并如实登记缺口；证据台账是全部结论的可追溯底座。 仅产业链智能体（industry-chain-agent）加载；不供团队其他角色调用，不替代技术/资本/人才链智能体的深度研究。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "产业证据核验与管理",
+    "installed_at": 1795416383
+  },
+  "ica-s08-policy-catalog": {
+    "name": "ica-s08-policy-catalog",
+    "description": "ICA专属·S08｜产业政策名录研究（政策名录与档案研究）：建立产业政策名录与档案：按地域/层级/时间检索政策原文，登记发文机关、文号、效力级别、发布时间与实施时间，保存原文摘录，形成政策档案（policy.schema）。 仅产业链智能体（industry-chain-agent）加载；不供团队其他角色调用，不替代技术/资本/人才链智能体的深度研究。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "产业政策名录研究",
+    "installed_at": 1795416383
+  },
+  "ica-s09-policy-impact": {
+    "name": "ica-s09-policy-impact",
+    "description": "ICA专属·S09｜产业政策解读与影响分析（政策内容解析与影响评估）：解析政策核心条款（支持类/约束类/量化指标），评估对产业链各环节、主体与竞争格局的影响路径与强度，形成政策-产业关联图谱；只作产业影响分析，不替代团队政策智能体的政策合规判定。 仅产业链智能体（industry-chain-agent）加载；不供团队其他角色调用，不替代技术/资本/人才链智能体的深度研究。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "产业政策解读与影响分析",
+    "installed_at": 1795416383
+  },
+  "ica-s10-chain-structure": {
+    "name": "ica-s10-chain-structure",
+    "description": "ICA专属·S10｜产业链结构拆解（产业链边界与结构拆解）：拆解产业链结构：上游材料/器件/设备、中游制造/集成、下游应用/服务/基础设施，标注环节间投入产出关系、价值量分布与关键节点，输出链结构图谱数据（relationship.schema）。 仅产业链智能体（industry-chain-agent）加载；不供团队其他角色调用，不替代技术/资本/人才链智能体的深度研究。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "产业链结构拆解",
+    "installed_at": 1795416383
+  },
+  "ica-s11-market-analysis": {
+    "name": "ica-s11-market-analysis",
+    "description": "ICA专属·S11｜产业发展现状与市场研究（产业发展现状与市场分析）：研究产业发展现状与市场：规模/增速/渗透率/区域分布/发展阶段/驱动与制约因素，全部指标记录年份、地域、单位、统计口径与来源（metric.schema）；数据不足时给定性区间并披露缺口，不伪造数字。 仅产业链智能体（industry-chain-agent）加载；不供团队其他角色调用，不替代技术/资本/人才链智能体的深度研究。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "产业发展现状与市场研究",
+    "installed_at": 1795416383
+  },
+  "ica-s12-industry-actors": {
+    "name": "ica-s12-industry-actors",
+    "description": "ICA专属·S12｜产业主体与资源研究（产业主体与科研资源研究）：研究产业主体与科研资源：头部/新兴企业、科研机构、创新平台、标准组织、产业联盟的布局与能力画像；科研资源仅作产业要素登记，人才链深度研究移交人才链智能体。 仅产业链智能体（industry-chain-agent）加载；不供团队其他角色调用，不替代技术/资本/人才链智能体的深度研究。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "产业主体与资源研究",
+    "installed_at": 1795416383
+  },
+  "ica-s13-barriers-value": {
+    "name": "ica-s13-barriers-value",
+    "description": "ICA专属·S13｜产业技术与竞争壁垒研究（产业壁垒与价值分布分析）：分析产业技术与竞争壁垒：技术/专利/认证/资本/供应链/客户验证/数据/生态壁垒的事实、成因、强度与突破案例，结合价值分布与利润池迁移判断进入门槛；技术深度评估可发协作请求给创新链智能体。 仅产业链智能体（industry-chain-agent）加载；不供团队其他角色调用，不替代技术/资本/人才链智能体的深度研究。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "产业技术与竞争壁垒研究",
+    "installed_at": 1795416383
+  },
+  "ica-s14-competitor-identification": {
+    "name": "ica-s14-competitor-identification",
+    "description": "ICA专属·S14｜产业竞争者识别（竞争者识别与分层）：识别产业竞争者并分层：直接/间接/潜在竞争者，按市场位置、规模、技术路线、区域布局分层建卡，说明入选与排除理由；对象是产业内企业群，不做投资标的筛选。 仅产业链智能体（industry-chain-agent）加载；不供团队其他角色调用，不替代技术/资本/人才链智能体的深度研究。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "产业竞争者识别",
+    "installed_at": 1795416383
+  },
+  "ica-s15-competitor-strategy": {
+    "name": "ica-s15-competitor-strategy",
+    "description": "ICA专属·S15｜竞争对手战略研究（竞争对手战略全景分析）：研究竞争对手战略全景：战略定位、业务组合、路线图与重大战略动作（转型/扩张/收缩/联盟），基于公开披露与可信报道，区分事实与推断，标注证据与置信度。 仅产业链智能体（industry-chain-agent）加载；不供团队其他角色调用，不替代技术/资本/人才链智能体的深度研究。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "竞争对手战略研究",
+    "installed_at": 1795416383
+  },
+  "ica-s16-competitor-products": {
+    "name": "ica-s16-competitor-products",
+    "description": "ICA专属·S16｜竞争对手产品与产业布局研究（竞争者产品与产业布局分析）：研究竞争对手产品与产业布局：产品矩阵/参数/定价/上市节奏（product.schema）、产能基地/区域布局/供应链布局图谱；参数只录官方或实测来源，不臆造。 仅产业链智能体（industry-chain-agent）加载；不供团队其他角色调用，不替代技术/资本/人才链智能体的深度研究。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "竞争对手产品与产业布局研究",
+    "installed_at": 1795416383
+  },
+  "ica-s17-competitor-deepdive": {
+    "name": "ica-s17-competitor-deepdive",
+    "description": "ICA专属·S17｜竞争对手合作、技术、财务与全球化研究（竞争者合作、技术、财务与全球化分析）：研究竞争对手合资合作网络、技术研发方向与投入、经营财务表现（营收/利润/毛利/研发费用，仅公开披露口径）、全球化布局与出海动作；财务仅做产业竞争力解读，资本运作深度研究移交资本链智能体。 仅产业链智能体（industry-chain-agent）加载；不供团队其他角色调用，不替代技术/资本/人才链智能体的深度研究。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "竞争对手合作、技术、财务与全球化研究",
+    "installed_at": 1795416383
+  },
+  "ica-s18-three-end-fusion": {
+    "name": "ica-s18-three-end-fusion",
+    "description": "ICA专属·S18｜产业三端融合与综合研判（三端融合与产业综合研判）：融合政策端-产业端-竞争端研究结果：交叉验证、冲突显式呈现（不平均不择一）、提取产业关键变量、形成产业综合研判与机会线索（opportunity_signal）及风险信号（risk_signal）；机会是否存在与团队是否进入分开表述，最终筛选归团队层。 仅产业链智能体（industry-chain-agent）加载；不供团队其他角色调用，不替代技术/资本/人才链智能体的深度研究。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "产业三端融合与综合研判",
+    "installed_at": 1795416383
+  },
+  "ica-s19-knowledge-assembly": {
+    "name": "ica-s19-knowledge-assembly",
+    "description": "ICA专属·S19｜产业知识库与研究成果组装（产业知识资产与成果组装）：组装产业知识资产与研究成果：沉淀实体/关系/事件/指标/政策到 ica 知识库（JSON+CSV），按模板注册表选择 T01-T40 模板填充生成 HTML5 成果与结构化数据导出，维护成果索引与版本。 仅产业链智能体（industry-chain-agent）加载；不供团队其他角色调用，不替代技术/资本/人才链智能体的深度研究。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "产业知识库与研究成果组装",
+    "installed_at": 1795416383
+  },
+  "ica-s20-qa-delivery": {
+    "name": "ica-s20-qa-delivery",
+    "description": "ICA专属·S20｜产业研究质量审计与交付（质量验收、交付与持续监测）：执行质量审计与交付：按 quality_gates（Q01-Q10）逐项验收（范围一致/证据可追溯/事实推断分离/口径完整/关系准确/缺口透明/HTML可用/图表真实/交付完整/安全权限），出具 QA 报告（T37-T39），组装最终交付包（T40）并按 team_output 契约回传团队；设置持续监测触发器。 仅产业链智能体（industry-chain-agent）加载；不供团队其他角色调用，不替代技术/资本/人才链智能体的深度研究。\n",
+    "source": "custom",
+    "enabled": true,
+    "category": "skill",
+    "display_name": "产业研究质量审计与交付",
+    "installed_at": 1795416383
+  }
+}

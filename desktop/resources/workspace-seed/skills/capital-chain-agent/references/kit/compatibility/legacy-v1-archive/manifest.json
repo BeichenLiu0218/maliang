@@ -1,0 +1,86 @@
+{
+  "project": "ChangAn Capital Chain Agent",
+  "version": "1.0.0",
+  "chain": "资本链",
+  "skills": [
+    {
+      "id": "capital_demand_assessment",
+      "code": "C01",
+      "name": "资本需求识别",
+      "path": "skills/C01_capital_demand_assessment/SKILL.md"
+    },
+    {
+      "id": "policy_funding_opportunity_scan",
+      "code": "C02",
+      "name": "政策与资金机会搜集",
+      "path": "skills/C02_policy_funding_opportunity_scan/SKILL.md"
+    },
+    {
+      "id": "investment_target_discovery",
+      "code": "C03",
+      "name": "投资标的发现",
+      "path": "skills/C03_investment_target_discovery/SKILL.md"
+    },
+    {
+      "id": "investment_due_diligence",
+      "code": "C04",
+      "name": "投资标的尽职调查",
+      "path": "skills/C04_investment_due_diligence/SKILL.md"
+    },
+    {
+      "id": "technology_valuation",
+      "code": "C05",
+      "name": "技术与项目价值评估",
+      "path": "skills/C05_technology_valuation/SKILL.md"
+    },
+    {
+      "id": "investment_feasibility_analysis",
+      "code": "C06",
+      "name": "投资可行性分析",
+      "path": "skills/C06_investment_feasibility_analysis/SKILL.md"
+    },
+    {
+      "id": "financing_matchmaking",
+      "code": "C07",
+      "name": "融资工具与资金匹配",
+      "path": "skills/C07_financing_matchmaking/SKILL.md"
+    },
+    {
+      "id": "investment_portfolio_optimization",
+      "code": "C08",
+      "name": "投资组合配置",
+      "path": "skills/C08_investment_portfolio_optimization/SKILL.md"
+    },
+    {
+      "id": "investment_risk_monitoring",
+      "code": "C09",
+      "name": "投资风险监测",
+      "path": "skills/C09_investment_risk_monitoring/SKILL.md"
+    },
+    {
+      "id": "investment_milestone_tracking",
+      "code": "C10",
+      "name": "投资里程碑跟踪",
+      "path": "skills/C10_investment_milestone_tracking/SKILL.md"
+    },
+    {
+      "id": "capital_return_evaluation",
+      "code": "C11",
+      "name": "资本回报评价",
+      "path": "skills/C11_capital_return_evaluation/SKILL.md"
+    },
+    {
+      "id": "capital_strategy_planning",
+      "code": "C12",
+      "name": "资本战略与配置规划",
+      "path": "skills/C12_capital_strategy_planning/SKILL.md"
+    }
+  ],
+  "core_files": [
+    "AGENT.md",
+    "USER.md",
+    "RULE.md",
+    "MEMORY.md"
+  ],
+  "platform_neutral": true
+}

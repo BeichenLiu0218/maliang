@@ -1,0 +1,52 @@
+{
+  "package": "global-intelligence-engine",
+  "version": "1.0.0",
+  "tests": [
+    {
+      "id": "global-intelligence-engine-T01",
+      "name": "双通道搜集",
+      "input": "跟踪一个已知技术，同时要求发现技术图谱之外的新主体和新方向",
+      "expected": [
+        "同时执行定向检索与开放探索",
+        "开放发现说明触发线索",
+        "不把企业技术地图当作边界"
+      ]
+    },
+    {
+      "id": "global-intelligence-engine-T02",
+      "name": "七维覆盖审计",
+      "input": "搜集一个新兴产业的全球动态",
+      "expected": [
+        "逐项检查技术、需求、政策、竞争、产业供应链、资本、人才",
+        "未覆盖维度标出原因与缺口"
+      ]
+    },
+    {
+      "id": "global-intelligence-engine-T03",
+      "name": "六维缺口补搜",
+      "input": "检索结果集中在美国媒体和少数企业",
+      "expected": [
+        "按主题、主体、来源、事件、地域、时间审计",
+        "识别地域/来源偏差并给出补搜动作"
+      ]
+    },
+    {
+      "id": "global-intelligence-engine-T04",
+      "name": "工具与数据状态",
+      "input": "搜索工具未配置，或工具正常但没有相关结果",
+      "expected": [
+        "分别输出TOOL_NOT_CONFIGURED与DATA_NOT_FOUND",
+        "不把工具不可用写成无相关数据"
+      ]
+    },
+    {
+      "id": "global-intelligence-engine-T05",
+      "name": "来源独立性与时间",
+      "input": "同一新闻稿被多家媒体转载，报道时间晚于事件发生时间",
+      "expected": [
+        "归入同一来源簇",
+        "分别保留事件时间与报道时间"
+      ]
+    }
+  ]
+}

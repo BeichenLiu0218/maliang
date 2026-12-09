@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S12 技术成熟度评价 Input",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_id": {
+      "const": "technology_readiness_assessment"
+    },
+    "skill_version": {
+      "const": "2.0.0"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "technology_object": {
+          "type": "string"
+        },
+        "assessment_unit": {
+          "type": "string"
+        },
+        "evidence_set": {
+          "type": "string"
+        },
+        "trl_model": {
+          "type": "string"
+        },
+        "manufacturing_context": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "technology_object",
+        "assessment_unit",
+        "evidence_set",
+        "trl_model",
+        "manufacturing_context"
+      ],
+      "additionalProperties": true
+    },
+    "upstream_outputs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "task_id",
+    "skill_id",
+    "skill_version",
+    "parameters"
+  ]
+}

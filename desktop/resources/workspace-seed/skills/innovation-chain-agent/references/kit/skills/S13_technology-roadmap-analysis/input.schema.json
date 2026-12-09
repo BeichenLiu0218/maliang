@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S13 技术路线分析 Input",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_id": {
+      "const": "technology_roadmap_analysis"
+    },
+    "skill_version": {
+      "const": "2.0.0"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "technology_scope": {
+          "type": "string"
+        },
+        "route_evidence": {
+          "type": "string"
+        },
+        "performance_metrics": {
+          "type": "string"
+        },
+        "time_horizon": {
+          "type": "string"
+        },
+        "comparison_context": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "technology_scope",
+        "route_evidence",
+        "performance_metrics",
+        "time_horizon",
+        "comparison_context"
+      ],
+      "additionalProperties": true
+    },
+    "upstream_outputs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "task_id",
+    "skill_id",
+    "skill_version",
+    "parameters"
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P20 产业生态协同与布局规划 Input",
+  "type": "object",
+  "required": [
+    "task_id",
+    "business_question",
+    "scope",
+    "as_of",
+    "parameters"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "business_question": {
+      "type": "string",
+      "minLength": 5
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "subject",
+        "geography",
+        "period"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "geography": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        },
+        "organization": {
+          "type": "string"
+        },
+        "product_or_project": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "data_access": {
+      "type": "object",
+      "properties": {
+        "internal_authorized": {
+          "type": "boolean"
+        },
+        "authorized_datasets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "external_source_policy": {
+          "type": "string"
+        },
+        "data_classification": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "budget": {
+          "type": "number"
+        },
+        "deadline": {
+          "type": "string"
+        },
+        "hard_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "risk_appetite": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "output_preferences": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "default": "zh-CN"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "html",
+            "markdown",
+            "json",
+            "xlsx",
+            "docx",
+            "pptx",
+            "other"
+          ],
+          "default": "html"
+        },
+        "visual_depth": {
+          "type": "string",
+          "enum": [
+            "brief",
+            "standard",
+            "deep"
+          ],
+          "default": "deep"
+        }
+      },
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "opportunity_assessment": {
+          "type": "string",
+          "description": "opportunity_assessment；采用业务确认的口径填写。"
+        },
+        "partner_candidates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "partner_candidates列表；每项应可追溯或有定义。"
+        },
+        "make_buy_partner_options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "make_buy_partner_options列表；每项应可追溯或有定义。"
+        },
+        "resource_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "resource_constraints列表；每项应可追溯或有定义。"
+        },
+        "milestones": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "milestones列表；每项应可追溯或有定义。"
+        }
+      },
+      "required": [
+        "opportunity_assessment",
+        "partner_candidates",
+        "make_buy_partner_options",
+        "resource_constraints",
+        "milestones"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

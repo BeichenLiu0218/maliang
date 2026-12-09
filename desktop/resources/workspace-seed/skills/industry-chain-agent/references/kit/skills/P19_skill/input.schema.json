@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P19 产业布局机会评价 Input",
+  "type": "object",
+  "required": [
+    "task_id",
+    "business_question",
+    "scope",
+    "as_of",
+    "parameters"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "business_question": {
+      "type": "string",
+      "minLength": 5
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "subject",
+        "geography",
+        "period"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "geography": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        },
+        "organization": {
+          "type": "string"
+        },
+        "product_or_project": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "data_access": {
+      "type": "object",
+      "properties": {
+        "internal_authorized": {
+          "type": "boolean"
+        },
+        "authorized_datasets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "external_source_policy": {
+          "type": "string"
+        },
+        "data_classification": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "budget": {
+          "type": "number"
+        },
+        "deadline": {
+          "type": "string"
+        },
+        "hard_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "risk_appetite": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "output_preferences": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "default": "zh-CN"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "html",
+            "markdown",
+            "json",
+            "xlsx",
+            "docx",
+            "pptx",
+            "other"
+          ],
+          "default": "html"
+        },
+        "visual_depth": {
+          "type": "string",
+          "enum": [
+            "brief",
+            "standard",
+            "deep"
+          ],
+          "default": "deep"
+        }
+      },
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "candidate_segments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "candidate_segments列表；每项应可追溯或有定义。"
+        },
+        "strategic_objectives": {
+          "type": "number",
+          "description": "strategic_objectives；必须提供单位或定义口径。"
+        },
+        "capability_baseline": {
+          "type": "string",
+          "description": "capability_baseline；采用业务确认的口径填写。"
+        },
+        "investment_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "investment_constraints列表；每项应可追溯或有定义。"
+        },
+        "criteria_weights": {
+          "type": "object",
+          "description": "criteria_weights对象；需遵循对应业务字段字典。",
+          "additionalProperties": true
+        }
+      },
+      "required": [
+        "candidate_segments",
+        "strategic_objectives",
+        "capability_baseline",
+        "investment_constraints",
+        "criteria_weights"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

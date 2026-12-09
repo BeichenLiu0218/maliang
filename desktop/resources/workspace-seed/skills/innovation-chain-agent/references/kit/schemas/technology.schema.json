@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "Technology",
+  "required": [
+    "technology_id",
+    "canonical_name",
+    "taxonomy_version"
+  ],
+  "properties": {
+    "technology_id": {
+      "type": "string"
+    },
+    "canonical_name": {
+      "type": "string"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "definition": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "l4_node_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "taxonomy_path": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "related_technologies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "version": {
+      "type": "string"
+    },
+    "taxonomy_version": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "active",
+        "pending",
+        "deprecated"
+      ]
+    }
+  }
+}

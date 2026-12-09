@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S20 企业技术差距诊断 Input",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_id": {
+      "const": "enterprise_technology_gap_diagnosis"
+    },
+    "skill_version": {
+      "const": "2.0.0"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "capability_profile": {
+          "type": "string"
+        },
+        "benchmark_entities": {
+          "type": "string"
+        },
+        "target_capability": {
+          "type": "string"
+        },
+        "comparison_dimensions": {
+          "type": "string"
+        },
+        "evidence_set": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "capability_profile",
+        "benchmark_entities",
+        "target_capability",
+        "comparison_dimensions",
+        "evidence_set"
+      ],
+      "additionalProperties": true
+    },
+    "upstream_outputs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "task_id",
+    "skill_id",
+    "skill_version",
+    "parameters"
+  ]
+}

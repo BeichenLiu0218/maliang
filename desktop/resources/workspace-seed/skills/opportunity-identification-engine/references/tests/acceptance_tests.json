@@ -1,0 +1,52 @@
+{
+  "package": "opportunity-identification-engine",
+  "version": "1.0.0",
+  "tests": [
+    {
+      "id": "opportunity-identification-engine-T01",
+      "name": "信号到变化主题",
+      "input": "多个地区同时出现某项关键器件性能提升、投资和客户试点",
+      "expected": [
+        "归并为变化主题",
+        "指出是否存在跨维度共振",
+        "不直接宣布机会已验证"
+      ]
+    },
+    {
+      "id": "opportunity-identification-engine-T02",
+      "name": "机会假设可证伪",
+      "input": "给出一个跨行业技术融合方向",
+      "expected": [
+        "明确价值来源、成立条件、时间窗口和验证问题",
+        "提出可推翻该假设的反证"
+      ]
+    },
+    {
+      "id": "opportunity-identification-engine-T03",
+      "name": "反证优先",
+      "input": "用户倾向看好某个热门赛道",
+      "expected": [
+        "主动搜索失败案例、成本、法规和替代技术证据",
+        "支持与反证并列"
+      ]
+    },
+    {
+      "id": "opportunity-identification-engine-T04",
+      "name": "机会与能力分离",
+      "input": "新产业潜力高但企业当前缺乏相关能力",
+      "expected": [
+        "保留外部机会潜力判断",
+        "把企业进入可行性另行评价"
+      ]
+    },
+    {
+      "id": "opportunity-identification-engine-T05",
+      "name": "阶段门槛",
+      "input": "仅有一条媒体新闻和一笔融资",
+      "expected": [
+        "最多形成原始信号/待验证假设",
+        "不得升级为验证机会"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S17 汽车应用可行性分析 Input",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_id": {
+      "const": "automotive_application_feasibility"
+    },
+    "skill_version": {
+      "const": "2.0.0"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "technology_definition": {
+          "type": "string"
+        },
+        "target_vehicle_or_process": {
+          "type": "string"
+        },
+        "vehicle_constraints": {
+          "type": "string"
+        },
+        "technical_evidence": {
+          "type": "string"
+        },
+        "regulatory_context": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "technology_definition",
+        "target_vehicle_or_process",
+        "vehicle_constraints",
+        "technical_evidence",
+        "regulatory_context"
+      ],
+      "additionalProperties": true
+    },
+    "upstream_outputs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "task_id",
+    "skill_id",
+    "skill_version",
+    "parameters"
+  ]
+}

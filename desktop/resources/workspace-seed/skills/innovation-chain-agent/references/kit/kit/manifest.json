@@ -1,0 +1,85 @@
+{
+  "project": "ChangAn Innovation Chain Agent",
+  "version": "1.0.0",
+  "skills": [
+    {
+      "id": "technical_information_collection",
+      "code": "S01",
+      "name": "技术信息搜集",
+      "path": "skills/S01_technical_information_collection/SKILL.md"
+    },
+    {
+      "id": "technical_document_parsing",
+      "code": "S02",
+      "name": "技术文档解析",
+      "path": "skills/S02_technical_document_parsing/SKILL.md"
+    },
+    {
+      "id": "technical_information_extraction_classification",
+      "code": "S03",
+      "name": "技术信息抽取与分类",
+      "path": "skills/S03_technical_information_extraction_classification/SKILL.md"
+    },
+    {
+      "id": "technical_evidence_verification",
+      "code": "S04",
+      "name": "技术证据核验",
+      "path": "skills/S04_technical_evidence_verification/SKILL.md"
+    },
+    {
+      "id": "technology_opportunity_identification",
+      "code": "S05",
+      "name": "技术机会识别",
+      "path": "skills/S05_technology_opportunity_identification/SKILL.md"
+    },
+    {
+      "id": "technology_competitive_analysis",
+      "code": "S06",
+      "name": "技术竞争分析",
+      "path": "skills/S06_technology_competitive_analysis/SKILL.md"
+    },
+    {
+      "id": "technology_trend_analysis",
+      "code": "S07",
+      "name": "技术趋势研判",
+      "path": "skills/S07_technology_trend_analysis/SKILL.md"
+    },
+    {
+      "id": "technology_readiness_assessment",
+      "code": "S08",
+      "name": "技术成熟度评价",
+      "path": "skills/S08_technology_readiness_assessment/SKILL.md"
+    },
+    {
+      "id": "enterprise_technology_capability_diagnosis",
+      "code": "S09",
+      "name": "企业技术能力诊断",
+      "path": "skills/S09_enterprise_technology_capability_diagnosis/SKILL.md"
+    },
+    {
+      "id": "technology_gap_analysis",
+      "code": "S10",
+      "name": "技术短板分析",
+      "path": "skills/S10_technology_gap_analysis/SKILL.md"
+    },
+    {
+      "id": "technology_value_and_priority_evaluation",
+      "code": "S11",
+      "name": "技术价值与优先级评价",
+      "path": "skills/S11_technology_value_and_priority_evaluation/SKILL.md"
+    },
+    {
+      "id": "technology_layout_planning",
+      "code": "S12",
+      "name": "技术布局规划",
+      "path": "skills/S12_technology_layout_planning/SKILL.md"
+    }
+  ],
+  "core_files": [
+    "AGENT.md",
+    "USER.md",
+    "RULE.md",
+    "MEMORY.md"
+  ],
+  "note": "Platform-neutral specification kit. Verify platform-specific loading and tool contracts before deployment."
+}

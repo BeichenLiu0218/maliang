@@ -1,0 +1,25 @@
+{
+  "workflow_id": "industry_monitoring",
+  "scope": "ICA_internal_only",
+  "description": "产业动态监测与变化分析",
+  "skills": [
+    "S01",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S11",
+    "S14",
+    "S18",
+    "S19",
+    "S20"
+  ],
+  "team_collaboration": "If specialist work outside ICA scope is required, emit a collaboration request; do not launch another role.",
+  "completion_status": [
+    "completed",
+    "partial",
+    "blocked"
+  ]
+}

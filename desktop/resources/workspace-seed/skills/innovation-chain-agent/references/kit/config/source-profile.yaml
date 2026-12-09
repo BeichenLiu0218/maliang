@@ -1,0 +1,29 @@
+version: "1.0.0"
+status_default: "unknown" # connected | degraded | not_configured | permission_denied | unknown
+source_groups:
+  - id: corporate_primary
+    label: 企业官方技术来源
+    expected_evidence: [技术发布, 产品参数, 工程进展, 量产信息]
+  - id: academic_primary
+    label: 学术与科研来源
+    expected_evidence: [论文原文, 会议论文, 实验结果, 科研项目]
+  - id: patent_official
+    label: 官方专利来源
+    expected_evidence: [申请信息, 专利文本, 专利族, 法律状态]
+  - id: government_public
+    label: 政府与公共项目来源
+    expected_evidence: [政策, 科研资助, 项目公示, 示范工程]
+  - id: standards_body
+    label: 标准与产业组织来源
+    expected_evidence: [标准草案, 正式标准, 技术规范]
+  - id: industrialization
+    label: 产业化与供应链来源
+    expected_evidence: [中试, 产线, 订单, 交付, 商业部署]
+  - id: professional_media
+    label: 专业媒体与会议来源
+    expected_evidence: [线索发现, 事件线索, 主体发现]
+required_source_fields: [source_id, name, source_group, region, technology_coverage, primary_or_secondary, access_method, access_status, last_verified_at, limitations]
+notes:
+  - 本配置只定义来源类别，不表示任何具体数据库或网站已经接通。
+  - 每个具体来源应单独登记、探测和更新状态。
+  - 付费墙、登录限制、robots限制和内部权限必须记录。

@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Strategy Plan",
+  "type": "object",
+  "required": [
+    "plan_id",
+    "opportunity_id",
+    "enterprise_fit",
+    "entry_mode_options",
+    "roadmap",
+    "risks"
+  ],
+  "properties": {
+    "plan_id": {
+      "type": "string"
+    },
+    "opportunity_id": {
+      "type": "string"
+    },
+    "enterprise_fit": {
+      "type": "object"
+    },
+    "entry_mode_options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "mode",
+          "rationale"
+        ],
+        "properties": {
+          "mode": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "preconditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "risks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "resource_needs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "roadmap": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "phase",
+          "milestones"
+        ],
+        "properties": {
+          "phase": {
+            "type": "string"
+          },
+          "time_window": {
+            "type": "string"
+          },
+          "milestones": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "gate_criteria": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "monitoring_indicators": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Event Record",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_type",
+    "event_date",
+    "summary",
+    "evidence_ids"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "enum": [
+        "technology_breakthrough",
+        "product_release",
+        "funding",
+        "merger_acquisition",
+        "partnership",
+        "policy",
+        "standard",
+        "clinical_trial",
+        "talent_movement",
+        "capacity_expansion",
+        "customer_order",
+        "market_entry",
+        "shutdown",
+        "other"
+      ]
+    },
+    "event_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reported_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "technology",
+          "demand",
+          "policy",
+          "competition",
+          "industry_supply_chain",
+          "capital",
+          "talent"
+        ]
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,18 @@
+flowchart TD
+  U[用户研究需求] --> A[ICA 主控 Agent]
+  A --> P[任务理解 / 边界 / 计划 S01-S03]
+  P --> G[GIE 情报与证据 S04-S07]
+  G --> POL[政策研究 S08-S09]
+  G --> IND[产业研究 S10-S13]
+  G --> COM[竞争研究 S14-S17]
+  POL --> SYN[三端融合研判 S18]
+  IND --> SYN
+  COM --> SYN
+  SYN --> KB[知识资产与成果组装 S19]
+  KB --> DRC[DRC：40套HTML模板生成]
+  DRC --> QA[质量验收 S20]
+  QA -->|通过| OUT[最终交付]
+  QA -->|不通过| FIX[定向返工]
+  FIX --> DRC
+  OUT --> MON[持续监测与版本更新]
+  MON --> G

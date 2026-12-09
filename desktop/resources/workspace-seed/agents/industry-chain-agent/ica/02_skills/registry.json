@@ -1,0 +1,127 @@
+{
+  "registry_version": "1.0",
+  "skills": [
+    {
+      "id": "S01",
+      "name": "研究任务识别与模式判定",
+      "path": "02_skills/S01_/SKILL.md",
+      "callable": true
+    },
+    {
+      "id": "S02",
+      "name": "研究对象与边界定义",
+      "path": "02_skills/S02_/SKILL.md",
+      "callable": true
+    },
+    {
+      "id": "S03",
+      "name": "研究计划与任务调度",
+      "path": "02_skills/S03_/SKILL.md",
+      "callable": true
+    },
+    {
+      "id": "S04",
+      "name": "全球情报搜集规划",
+      "path": "02_skills/S04_/SKILL.md",
+      "callable": true
+    },
+    {
+      "id": "S05",
+      "name": "产业主体发现与消歧",
+      "path": "02_skills/S05_/SKILL.md",
+      "callable": true
+    },
+    {
+      "id": "S06",
+      "name": "产业事件发现与时间线",
+      "path": "02_skills/S06_/SKILL.md",
+      "callable": true
+    },
+    {
+      "id": "S07",
+      "name": "证据核验与覆盖审计",
+      "path": "02_skills/S07_/SKILL.md",
+      "callable": true
+    },
+    {
+      "id": "S08",
+      "name": "政策名录与档案研究",
+      "path": "02_skills/S08_/SKILL.md",
+      "callable": true
+    },
+    {
+      "id": "S09",
+      "name": "政策内容解析与影响评估",
+      "path": "02_skills/S09_/SKILL.md",
+      "callable": true
+    },
+    {
+      "id": "S10",
+      "name": "产业链边界与结构拆解",
+      "path": "02_skills/S10_/SKILL.md",
+      "callable": true
+    },
+    {
+      "id": "S11",
+      "name": "产业发展现状与市场分析",
+      "path": "02_skills/S11_/SKILL.md",
+      "callable": true
+    },
+    {
+      "id": "S12",
+      "name": "产业主体与科研资源研究",
+      "path": "02_skills/S12_/SKILL.md",
+      "callable": true
+    },
+    {
+      "id": "S13",
+      "name": "产业壁垒与价值分布分析",
+      "path": "02_skills/S13_/SKILL.md",
+      "callable": true
+    },
+    {
+      "id": "S14",
+      "name": "竞争者识别与分层",
+      "path": "02_skills/S14_/SKILL.md",
+      "callable": true
+    },
+    {
+      "id": "S15",
+      "name": "竞争对手战略全景分析",
+      "path": "02_skills/S15_/SKILL.md",
+      "callable": true
+    },
+    {
+      "id": "S16",
+      "name": "竞争者产品与产业布局分析",
+      "path": "02_skills/S16_/SKILL.md",
+      "callable": true
+    },
+    {
+      "id": "S17",
+      "name": "竞争者合作、技术、财务与全球化分析",
+      "path": "02_skills/S17_/SKILL.md",
+      "callable": true
+    },
+    {
+      "id": "S18",
+      "name": "三端融合与产业综合研判",
+      "path": "02_skills/S18_/SKILL.md",
+      "callable": true
+    },
+    {
+      "id": "S19",
+      "name": "产业知识资产与成果组装",
+      "path": "02_skills/S19_/SKILL.md",
+      "callable": true
+    },
+    {
+      "id": "S20",
+      "name": "质量验收、交付与持续监测",
+      "path": "02_skills/S20_/SKILL.md",
+      "callable": true
+    }
+  ],
+  "scope": "ICA specialist role only; not a team-wide skill library",
+  "skills_count": 20
+}

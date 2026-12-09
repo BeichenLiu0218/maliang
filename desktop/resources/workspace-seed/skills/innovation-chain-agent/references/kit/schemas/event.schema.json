@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "TechnologyEvent",
+  "required": [
+    "event_id",
+    "event_type",
+    "event_date_status",
+    "stage_status",
+    "evidence_ids"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "event_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "announced_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "published_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "collected_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "event_date_status": {
+      "enum": [
+        "confirmed",
+        "estimated",
+        "unknown"
+      ]
+    },
+    "stage_status": {
+      "enum": [
+        "concept",
+        "lab_prototype",
+        "prototype_demo",
+        "relevant_environment_test",
+        "engineering_validation",
+        "pilot_production",
+        "mass_production",
+        "commercial_deployment",
+        "unknown"
+      ]
+    },
+    "entity_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "technology_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

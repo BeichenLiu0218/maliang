@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Opportunity Object",
+  "type": "object",
+  "required": [
+    "opportunity_id",
+    "name",
+    "definition",
+    "stage",
+    "supporting_evidence",
+    "contrary_evidence",
+    "uncertainties"
+  ],
+  "properties": {
+    "opportunity_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "definition": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "stage": {
+      "enum": [
+        "raw_signal",
+        "change_theme",
+        "hypothesis",
+        "validated_opportunity",
+        "strategic_option"
+      ]
+    },
+    "status": {
+      "enum": [
+        "monitoring",
+        "validating",
+        "confirmed",
+        "deferred",
+        "rejected"
+      ]
+    },
+    "supporting_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contrary_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validation_questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "transformation_potential": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "opportunity_certainty": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "strategic_value": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "enterprise_entry_feasibility": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "timing_urgency": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "last_reviewed_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

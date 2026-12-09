@@ -1,0 +1,14 @@
+[
+  {
+    "evidence_id":"EV-DEMO-0001",
+    "source_title":"示例来源标题（非真实来源）",
+    "source_type":"other",
+    "url_or_location":"https://example.invalid/source",
+    "published_at":null,
+    "event_date":null,
+    "retrieved_at":"填入实际采集时间",
+    "excerpt_or_locator":"此记录仅展示字段结构，不得作为真实证据使用。",
+    "verification_status":"pending",
+    "reliability_note":"演示数据"
+  }
+]

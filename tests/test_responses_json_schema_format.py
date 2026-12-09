@@ -38,7 +38,9 @@ def test_native_bot_request_forwards_json_schema(monkeypatch):
     response = Mock(status_code=200)
     response.json.return_value = {"status": "completed", "output": []}
     request = Mock(return_value=response)
-    monkeypatch.setattr("models.openai.openai_http_client.requests.post", request)
+    monkeypatch.setattr(
+        "models.openai.openai_http_client._shared_session", lambda: Mock(post=request)
+    )
     descriptor = {"name": "answer", "strict": True, "schema": {"type": "object", "properties": {}}}
     Bot().call_with_tools([{ "role": "user", "content": "Return an answer"}],
                           response_format={"type": "json_schema", "json_schema": descriptor})

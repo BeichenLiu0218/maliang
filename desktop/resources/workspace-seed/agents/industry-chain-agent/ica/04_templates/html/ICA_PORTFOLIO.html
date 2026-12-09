@@ -1,0 +1,1753 @@
+<!doctype html>
+<!--
+================================================================================
+[AI LIVING GENERATIVE TEMPLATE DIRECTIVE — 活模板仿写指令]
+模板层级：L1 全域多级产业机会发现总模板 (ICA_PORTFOLIO)
+使用范式：本文件是给 AI（Codex / Hermes / Claude）参考的【活模板视觉与架构样板】，
+          绝非死板的 JSON 填空表单！
+AI 生成行为铁律：
+1. 借鉴风格与排版：复用本文件的出版级蓝白配色、左侧目录长画布、原生内联 SVG 语法与打印保护；
+2. 完全领域无关、自由伸缩：根据本次任务实际扫描的 L0 宏观域、L1 一级赛道与 L2 细分产业链，
+   自由增删章节、动态调整图表组合与表格列，不得残留下方示范数据中的旧行业名称；
+3. 严禁强制塞入固定格子：若某跨领域耦合极为深刻，可单开整章画多张矢量网络图；若剪枝赛道众多，
+   必须完整保留“剪枝理由与自动唤醒阈值表”以自证无盲区；
+4. 配套阅读蓝图：`04_templates/specs/ICA_PORTFOLIO.md` 与 `04_templates/DESIGN_SYSTEM_LIVING_GUIDE.md`。
+================================================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ICA_PORTFOLIO｜全域多级产业链机会发现与组合总模板（L1 活模板样板）</title>
+  <style>
+:root {
+  --navy: #0A192F; --primary: #1A356C; --accent: #1677FF; --accent-soft: #EFF6FF; --accent-border: #BFDBFE;
+  --teal: #0D9488; --teal-soft: #F0FDFA; --teal-border: #99F6E4;
+  --amber: #D97706; --amber-soft: #FFFBEB; --amber-border: #FDE68A;
+  --red: #DC2626; --red-soft: #FEF2F2; --red-border: #FECACA;
+  --ink: #0F172A; --ink-2: #334155; --muted: #64748B; --subtle: #94A3B8;
+  --bg: #ECF1F7; --paper: #FFFFFF; --surface: #F8FAFC;
+  --border: #E2E8F0; --border-strong: #CBD5E1;
+  --font-sans: 'Inter', 'Microsoft YaHei', 'PingFang SC', -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  position: fixed; top: 0; left: 0; width: 282px; height: 100vh;
+  background: var(--navy); color: #CBD5E1; display: flex; flex-direction: column;
+  border-right: 1px solid #1E293B; z-index: 40;
+}
+.sb-brand { padding: 18px 18px 14px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.sb-kicker { font-family: var(--font-mono); font-size: 10px; font-weight: 800; color: #38BDF8; letter-spacing: 0.8px; text-transform: uppercase; }
+.sb-title { font-size: 15px; font-weight: 800; color: #FFFFFF; margin-top: 4px; line-height: 1.35; }
+.sb-links { margin-top: 9px; display: flex; gap: 8px; flex-wrap: wrap; }
+.sb-jump { font-size: 11px; color: #93C5FD; text-decoration: none; border: 1px solid rgba(147,197,253,0.3); padding: 2px 7px; border-radius: 3px; }
+.sb-jump:hover { background: var(--accent); color: #FFF; border-color: var(--accent); }
+.sb-nav { flex: 1; overflow-y: auto; padding: 12px 10px; display: flex; flex-direction: column; gap: 3px; }
+.toc-ch { display: block; padding: 7px 10px; border-radius: 5px; font-size: 12.5px; font-weight: 700; color: #E2E8F0; text-decoration: none; }
+.toc-ch:hover, .toc-ch.active { background: rgba(22, 119, 255, 0.30); color: #FFF; }
+.sb-actions { padding: 12px 14px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 7px; }
+.sb-btn-row { display: flex; gap: 7px; }
+.sb-btn { flex: 1; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22); color: #FFF; font-size: 11.5px; font-weight: 700; padding: 7px 8px; border-radius: 4px; cursor: pointer; }
+.sb-btn:hover { background: var(--accent); border-color: var(--accent); }
+.sb-btn.primary { background: var(--teal); border-color: var(--teal); }
+.sb-btn.primary:hover { background: #0F766E; }
+
+.main-pane { margin-left: 282px; flex: 1; padding: 24px 32px 64px; min-width: 0; }
+.dossier { max-width: 1140px; margin: 0 auto; background: var(--paper); border: 1px solid var(--border-strong); box-shadow: 0 20px 50px rgba(10, 25, 47, 0.08); }
+.top-accent { height: 6px; background: linear-gradient(90deg, var(--navy) 0%, var(--primary) 35%, var(--accent) 70%, var(--teal) 100%); }
+
+/* Living Template Subtle Banner */
+.living-banner {
+  background: #F0F9FF; border-bottom: 1px solid #BAE6FD; padding: 9px 38px;
+  font-size: 12px; color: var(--primary); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.living-banner strong { color: var(--navy); }
+.living-tag { font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; background: var(--accent); color: #FFF; padding: 1px 7px; border-radius: 3px; margin-right: 6px; }
+
+.masthead { padding: 28px 38px 24px; border-bottom: 1px solid var(--border-strong); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%); }
+.eyebrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.doc-badge { font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: #FFF; background: var(--navy); padding: 2px 9px; }
+.role-badge { font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 1px 9px; }
+.bridge-badge { font-size: 11.5px; font-weight: 700; color: var(--teal); background: var(--teal-soft); border: 1px solid var(--teal-border); padding: 1px 9px; }
+.h1-title { font-size: 29px; font-weight: 800; color: var(--navy); letter-spacing: -0.5px; line-height: 1.24; }
+.en-sub { font-family: var(--font-mono); font-size: 11.8px; color: var(--muted); margin-top: 4px; }
+.lead-desc { margin-top: 10px; font-size: 14px; color: var(--ink-2); max-width: 820px; }
+
+.mosaic-box { display: flex; align-items: center; gap: 14px; padding: 14px 18px; background: #FFF; border: 1px solid var(--border-strong); border-left: 4px solid var(--teal); min-width: 240px; }
+.mosaic-k { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+.mosaic-v { font-size: 15.5px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+.mosaic-s { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+.tele-strip { display: grid; grid-template-columns: repeat(6, 1fr); border-bottom: 1px solid var(--border-strong); background: var(--surface); }
+.tele-cell { padding: 13px 16px; border-right: 1px solid var(--border); }
+.tele-cell:last-child { border-right: none; }
+.tele-k { font-size: 10.8px; font-weight: 700; color: var(--muted); }
+.tele-v { font-size: 19px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; margin-top: 3px; line-height: 1.2; }
+.tele-d { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--teal); margin-top: 2px; }
+.tele-s { font-size: 11.2px; color: var(--muted); margin-top: 2px; line-height: 1.38; }
+
+.chapter { padding: 30px 38px; border-bottom: 1px solid var(--border-strong); }
+.chapter:last-of-type { border-bottom: none; }
+.ch-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 12px; margin-bottom: 20px; border-bottom: 2px solid var(--navy); flex-wrap: wrap; }
+.ch-head.teal { border-bottom-color: var(--teal); }
+.ch-num { font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.7px; }
+.ch-head.teal .ch-num { color: var(--teal); }
+.ch-title { font-size: 20.5px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+.ch-kicker { font-family: var(--font-mono); font-size: 10.5px; color: var(--subtle); text-transform: uppercase; }
+.ch-lead { font-size: 13.8px; color: var(--ink-2); margin-top: -10px; margin-bottom: 20px; }
+
+.sub-h { font-size: 15.5px; font-weight: 800; color: var(--primary); margin: 22px 0 10px; padding-left: 11px; border-left: 4px solid var(--accent); line-height: 1.35; }
+.sub-h:first-child { margin-top: 0; }
+.prose-p { margin-bottom: 11px; color: var(--ink-2); text-align: justify; }
+
+.callout { background: var(--accent-soft); border: 1px solid var(--accent-border); border-left: 5px solid var(--primary); padding: 13px 17px; margin-bottom: 16px; font-size: 13.6px; color: var(--navy); }
+.callout.teal { background: var(--teal-soft); border-color: var(--teal-border); border-left-color: var(--teal); }
+.callout-k { font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; color: var(--accent); text-transform: uppercase; margin-bottom: 3px; }
+.callout.teal .callout-k { color: var(--teal); }
+
+.chart-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 16px 0 20px; }
+.figure-box { margin: 16px 0 20px; border: 1px solid var(--border-strong); background: var(--surface); break-inside: avoid; page-break-inside: avoid; }
+.chart-grid-2 .figure-box { margin: 0; }
+.fig-head { padding: 9px 14px; background: #FFF; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.fig-title { font-size: 13px; font-weight: 800; color: var(--navy); }
+.fig-tag { font-family: var(--font-mono); font-size: 10px; color: var(--muted); background: var(--surface); border: 1px solid var(--border); padding: 1px 6px; }
+.fig-canvas { padding: 12px 14px 8px; }
+.fig-canvas svg { width: 100%; height: auto; display: block; }
+.fig-cap { padding: 7px 14px 9px; font-size: 11.6px; color: var(--muted); border-top: 1px dashed var(--border); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.fig-cap strong { color: var(--primary); }
+
+/* 4-Pool Portfolio Cards */
+.pools-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; margin: 14px 0 20px; }
+.pool-card { border: 1px solid var(--border-strong); border-top: 4px solid var(--primary); background: var(--surface); padding: 14px 15px; break-inside: avoid; }
+.pool-card.h1 { border-top-color: var(--teal); background: #FAFFFE; }
+.pool-card.h2 { border-top-color: var(--accent); background: #F7FAFF; }
+.pool-card.h3 { border-top-color: var(--navy); }
+.pool-card.sent { border-top-color: var(--amber); background: #FFFDF7; }
+.pool-k { font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; color: var(--muted); }
+.pool-t { font-size: 14.5px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+.pool-r { font-size: 12px; font-weight: 700; color: var(--accent); margin: 5px 0 7px; }
+.pool-card.h1 .pool-r { color: var(--teal); }
+.pool-card.sent .pool-r { color: var(--amber); }
+.pool-ul { list-style: none; font-size: 12.2px; color: var(--ink-2); display: flex; flex-direction: column; gap: 4px; }
+.pool-ul li::before { content: "• "; font-weight: 800; color: var(--primary); }
+
+/* Interactive Cascade Explorer */
+.filter-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 11px; }
+.search-input { border: 1px solid var(--border-strong); padding: 6px 10px; font-size: 12.5px; min-width: 230px; outline: none; font-family: var(--font-sans); }
+.search-input:focus { border-color: var(--accent); }
+.f-btn { background: var(--surface); border: 1px solid var(--border-strong); padding: 5px 10px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); cursor: pointer; border-radius: 3px; }
+.f-btn.active { background: var(--navy); color: #FFF; border-color: var(--navy); }
+.btn-csv { background: var(--teal); color: #FFF; border: none; padding: 5px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; border-radius: 3px; }
+
+.table-scroll { width: 100%; overflow-x: auto; border: 1px solid var(--border-strong); margin-bottom: 16px; }
+table.data-table { width: 100%; border-collapse: collapse; font-size: 12.4px; background: #FFF; }
+.data-table th { text-align: left; padding: 9px 10px; background: var(--navy); color: #FFF; font-weight: 700; font-size: 11.6px; white-space: nowrap; }
+.data-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--ink-2); }
+.data-table tbody tr:nth-child(even) { background: #FAFCFF; }
+.data-table tbody tr.hl-row { background: var(--accent-soft); }
+.mono { font-family: var(--font-mono); font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 1.5px 7px; border-radius: 3px; white-space: nowrap; }
+.pill-blue { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+.pill-navy { background: #E2E8F0; color: var(--navy); border: 1px solid #94A3B8; }
+.pill-teal { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal-border); }
+.pill-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+.pill-red { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
+.drill-link { color: var(--accent); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.drill-link:hover { text-decoration: underline; }
+
+/* Global Opportunity Clues */
+.clue-card { border: 1px solid var(--border-strong); border-left: 5px solid var(--accent); background: #FFF; padding: 16px 18px; margin-bottom: 14px; break-inside: avoid; }
+.clue-card.teal { border-left-color: var(--teal); }
+.clue-card.amber { border-left-color: var(--amber); }
+.clue-card.red { border-left-color: var(--red); background: #FFFDFD; }
+.clue-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 8px; }
+.clue-title { font-size: 16px; font-weight: 800; color: var(--navy); margin-top: 5px; }
+.clue-score { text-align: center; background: var(--surface); border: 1px solid var(--border); padding: 5px 12px; min-width: 82px; }
+.clue-score-v { font-family: var(--font-mono); font-size: 19px; font-weight: 800; color: var(--primary); }
+.clue-score-l { font-size: 10px; color: var(--muted); }
+.handoff-box { margin-top: 10px; background: #F0F9FF; border: 1px solid #BAE6FD; padding: 10px 12px; }
+.clue-card.red .handoff-box { background: var(--red-soft); border-color: var(--red-border); }
+.hb-title { font-family: var(--font-mono); font-size: 10.8px; font-weight: 800; color: var(--primary); margin-bottom: 7px; }
+.clue-card.red .hb-title { color: var(--red); }
+.hb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.hb-item { background: #FFF; border: 1px solid var(--border); padding: 7px 9px; font-size: 12px; color: var(--ink-2); }
+.hb-tag { display: inline-block; font-size: 10.5px; font-weight: 800; margin-bottom: 2px; color: var(--accent); }
+.hb-tag.cap { color: var(--amber); }
+.hb-tag.tal { color: var(--teal); }
+
+.payload-pre { background: #0F172A; color: #E2E8F0; padding: 14px 16px; font-family: var(--font-mono); font-size: 11.8px; line-height: 1.55; overflow-x: auto; max-height: 320px; }
+.colophon { padding: 15px 38px; background: var(--navy); color: #94A3B8; font-size: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.colophon strong { color: #FFF; }
+
+@media (max-width: 1100px) {
+  .sidebar { display: none; }
+  .main-pane { margin-left: 0; padding: 14px; }
+  .tele-strip, .pools-grid, .chart-grid-2, .masthead, .hb-grid { grid-template-columns: 1fr; }
+  .masthead, .chapter { padding: 20px; }
+}
+@media print {
+  .sidebar, .filter-bar, .living-banner { display: none !important; }
+  .main-pane { margin-left: 0; padding: 0; }
+  .dossier { box-shadow: none; border: none; }
+  .top-accent, .data-table th, .colophon { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-kicker">L1 LIVING MASTER</div>
+        <div class="sb-title">全域多级产业机会总纲 (L1)</div>
+        <div class="sb-links">
+          <a href="ICA_FINAL.html" class="sb-jump">L2 单链样板 →</a>
+          <a href="T40.html" class="sb-jump">L3 40套门户 →</a>
+        </div>
+      </div>
+      <nav class="sb-nav" id="toc-nav">
+        <a href="#sec-funnel" class="toc-ch active">01 · 四级产业树与三阶剪枝防漏</a>
+        <a href="#sec-cascade" class="toc-ch">02 · L0→L1→L2 交互式三级下钻台</a>
+        <a href="#sec-compare" class="toc-ch">03 · 跨行业无量纲对标与四池组合</a>
+        <a href="#sec-coupling" class="toc-ch">04 · 跨领域产业链耦合乘数网络</a>
+        <a href="#sec-clues" class="toc-ch">05 · 全局 Top 机会线索与三链交接</a>
+        <a href="#sec-payload" class="toc-ch">06 · 四链融合全局组合载荷 (JSON)</a>
+      </nav>
+      <div class="sb-actions">
+        <button class="sb-btn primary" type="button" id="btn-export-payload">导出全局融合载荷 JSON</button>
+        <div class="sb-btn-row">
+          <button class="sb-btn" type="button" onclick="window.print()">导出 PDF</button>
+          <button class="sb-btn" type="button" id="btn-export-full">参考数据 JSON</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-pane">
+      <article class="dossier">
+        <div class="top-accent"></div>
+        <div class="living-banner">
+          <div><span class="living-tag">AI 活模板样板</span><strong>本页展示 L1 全域多级组合风格参考</strong>：AI 生成实际报告时应借鉴本视觉与分析范式，按真实扫描的行业自由增减模块与图表。</div>
+          <span style="font-family:var(--font-mono);font-size:11px;">规范蓝图：specs/ICA_PORTFOLIO.md</span>
+        </div>
+
+        <header class="masthead">
+          <div>
+            <div class="eyebrow">
+              <span class="doc-badge">L1 · ICA_PORTFOLIO</span>
+              <span class="role-badge">封闭全集底盘 × 四级动态下钻</span>
+              <span class="bridge-badge">直供四链融合总控大脑</span>
+            </div>
+            <h1 class="h1-title">全域多级产业链机会发现与战略组合全景总报告</h1>
+            <div class="en-sub">MULTI-DOMAIN PANORAMIC INDUSTRY PORTFOLIO & CROSS-CHAIN COUPLING MASTER (LIVING EXEMPLAR)</div>
+            <p class="lead-desc">打破单一行业视野局限，基于“封闭全经济分类底盘（GB/T 4754 + GICS）× L0→L1→L2→L3 四级树状剪枝 × 5 维无量纲跨行业投影 × 跨领域耦合网络”，在半导体、人工智能、广义能源、通信空天、先进材料、高端装备、现代交通与生命安全等全谱系赛道中科学筛选高胜率机会，无缝统筹下钻 L2 单链深潜并向四链融合智能体交接全局组合载荷。</p>
+          </div>
+          <div class="mosaic-box">
+            <div id="gauge-slot"></div>
+            <div>
+              <div class="mosaic-k">PORTFOLIO COVERAGE</div>
+              <div class="mosaic-v">全域零盲区覆盖</div>
+              <div class="mosaic-s">14 L0域 · 112 L2链 · 5大跨界耦合</div>
+            </div>
+          </div>
+        </header>
+
+        <section class="tele-strip">
+          <div class="tele-cell"><div class="tele-k">L0 宏观防漏底盘</div><div class="tele-v">14 大域</div><div class="tele-d">8重点展开 + 6监测</div><div class="tele-s">锚定 GB/T 4754 + GICS 全集</div></div>
+          <div class="tele-cell"><div class="tele-k">L1 宽扫一级赛道</div><div class="tele-v">100+ 个</div><div class="tele-d">留32 · 剪枝留痕68</div><div class="tele-s">全部附带自动唤醒阈值</div></div>
+          <div class="tele-cell"><div class="tele-k">L2 细分产业链评估</div><div class="tele-v">112 条</div><div class="tele-d">5维无量纲同台打分</div><div class="tele-s">打破不同行业物理单位壁垒</div></div>
+          <div class="tele-cell"><div class="tele-k">H2 优先深潜主战场</div><div class="tele-v">10 条链</div><div class="tele-d">并发触发 L2 ICA_FINAL</div><div class="tele-s">集中算力深挖BOM与有效产能</div></div>
+          <div class="tele-cell"><div class="tele-k">跨领域耦合机会</div><div class="tele-v">5 大共振</div><div class="tele-d">单链报告不可见</div><div class="tele-s">AI×芯片 / 能源×低空 / 量子×安全</div></div>
+          <div class="tele-cell"><div class="tele-k">四链融合标准输出</div><div class="tele-v">树状载荷</div><div class="tele-d">防上下文爆炸</div><div class="tele-s">一键交接创新/资本/人才三链</div></div>
+        </section>
+
+        <!-- [AI-ADAPTIVE-SECTION: 01 四级漏斗与剪枝留痕] -->
+        <section class="chapter" id="sec-funnel">
+          <div class="ch-head">
+            <div><div class="ch-num">CHAPTER 01</div><h2 class="ch-title">第一章：四级产业分类树与三阶渐进剪枝防漏审计</h2></div>
+            <span class="ch-kicker">L0→L1→L2→L3 PROGRESSIVE PRUNING FUNNEL</span>
+          </div>
+          <p class="ch-lead">科学的全行业规划绝不能“先拍脑袋选几个热门技术词”。本章公开透明地展示从全经济 14 个 L0 宏观域出发，经三阶定量剪枝锁定 10 条 H2 主战场与 5 条黑马哨兵的完整漏斗，并对暂缓展开的赛道登记唤醒阈值，从方法论上杜绝机会遗漏。</p>
+          <div class="callout">
+            <div class="callout-k">防错杀三通道原则（AI 动态执行）</div>
+            <div>L0→L1 剪枝时严禁仅按“当下市场规模大”排序，必须并行开放三条晋级通道：① <strong>高利润与高增速 Top 赛道</strong>；② <strong>生存底线刚性赛道</strong>（如信息安全、欧盟碳合规、主业降本基本盘）；③ <strong>弱信号斜率 Top 5 反共识黑马</strong>（哪怕当前产值极小，只要顶刊/专利/地缘异动陡升即保送进入哨兵池）。</div>
+          </div>
+          <figure class="figure-box">
+            <div class="fig-head"><span class="fig-title">全经济四级产业树渐进剪枝漏斗图（L0 → L1 → L2 → L3）</span><span class="fig-tag">PROGRESSIVE PRUNING FUNNEL</span></div>
+            <div class="fig-canvas" id="svg-funnel"></div>
+            <div class="fig-cap"><span>通过树状分池解决“既要全行业不漏、又要集中算力深挖”的根本矛盾</span><strong>未入选赛道全部进入唤醒监控表</strong></div>
+          </figure>
+
+          <h3 class="sub-h">1.1 暂缓深潜赛道剪枝理由与自动唤醒阈值台账（示范）</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th>暂缓深潜赛道</th><th>所属 L0 宏观域</th><th>当前阶段剪枝排除理由</th><th>自动唤醒重评阈值（黑天鹅开关）</th></tr></thead>
+              <tbody id="pruned-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- [AI-ADAPTIVE-SECTION: 02 L0->L1->L2 交互式三级下钻台] -->
+        <section class="chapter" id="sec-cascade">
+          <div class="ch-head">
+            <div><div class="ch-num">CHAPTER 02</div><h2 class="ch-title">第二章：L0 宏观域 → L1 一级赛道 → L2 细分产业链交互下钻台</h2></div>
+            <span class="ch-kicker">INTERACTIVE 3-TIER CASCADE EXPLORER</span>
+          </div>
+          <p class="ch-lead">点击下方任意 L0 宏观域或战略分池标签，即时筛选下属 L1 一级赛道与 L2 可执行细分产业链；每条链保留其行业专属物理指标（如 nm、元/Wh、入轨成本），同时展示统一 5 维无量纲分（利润/增速/卡脖子/拐点/复用），点击最右侧链接可直接下钻至 L2 单链全景深研模板。</p>
+          <div class="filter-bar" id="l0-filter-row"></div>
+          <div class="filter-bar" id="pool-filter-row"></div>
+          <div class="table-scroll">
+            <table class="data-table" id="cascade-table">
+              <thead>
+                <tr><th>L0 域</th><th>L1 一级赛道</th><th>L2 可执行细分产业链 & 专属硬指标</th><th>战略分池</th><th>5维分 (利/增/卡/拐/复)</th><th>综合分</th><th>下钻 L2 深研</th></tr>
+              </thead>
+              <tbody id="cascade-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- [AI-ADAPTIVE-SECTION: 03 跨行业无量纲比选与四池组合] -->
+        <section class="chapter" id="sec-compare">
+          <div class="ch-head">
+            <div><div class="ch-num">CHAPTER 03</div><h2 class="ch-title">第三章：跨行业 5 维无量纲同台比选与四层战略组合池</h2></div>
+            <span class="ch-kicker">DIMENSIONLESS CROSS-INDUSTRY BENCHMARK & 4-POOL PORTFOLIO</span>
+          </div>
+          <p class="ch-lead">半导体看制程与 TOPS、电池看 Wh/kg 与元/Wh、通信看带宽与星座覆盖。通过将不同行业的底层物理指标投影至 5 个统一无量纲商业维度，首次实现 8 大宏观域核心细分产业链在同一张四象限画布上客观排位，并清晰分配至四层战略组合池。</p>
+          <div class="chart-grid-2">
+            <figure class="figure-box">
+              <div class="fig-head"><span class="fig-title">跨 8 大领域核心 L2 产业链同台定位四象限</span><span class="fig-tag">CROSS-DOMAIN BUBBLES</span></div>
+              <div class="fig-canvas" id="svg-quadrant"></div>
+              <div class="fig-cap"><span>气泡大小反映战略规模与跨界乘数</span><strong>右上象限即 H2 深潜主战场</strong></div>
+            </figure>
+            <figure class="figure-box">
+              <div class="fig-head"><span class="fig-title">8 大 L0 宏观产业域 × 5 维无量纲评分热力图</span><span class="fig-tag">DOMAIN 5D HEATMAP</span></div>
+              <div class="fig-canvas" id="svg-heatmap"></div>
+              <div class="fig-cap"><span>高分域为半导体、AI计算与高端装备</span><strong>能源与交通处于强拐点区</strong></div>
+            </figure>
+          </div>
+
+          <h3 class="sub-h">3.1 四层动态组合配置池（守底盘 · 打主战 · 买期权 · 盯黑马）</h3>
+          <div class="pools-grid">
+            <div class="pool-card h1">
+              <div class="pool-k">POOL 01 · SURVIVAL BASE</div>
+              <div class="pool-t">H1 生存与现金牛底盘</div>
+              <div class="pool-r">常规降本/合规资源占 60%–70%</div>
+              <ul class="pool-ul">
+                <li>8英寸 SiC 功率模块全面降本</li>
+                <li>半固态/6C液态超充与高效混动</li>
+                <li>欧盟电池数字护照与再生闭环</li>
+                <li>车联网内生安全与再生绿铝压铸</li>
+                <li>UBI 安全车险与残值金融闭环</li>
+              </ul>
+            </div>
+            <div class="pool-card h2">
+              <div class="pool-k">POOL 02 · BATTLEGROUND</div>
+              <div class="pool-t">H2 优先深潜主战场</div>
+              <div class="pool-r">增量战略预算占 75%+ · 全触发 L2 深研</div>
+              <ul class="pool-ul">
+                <li>车规大算力 AI SoC 与高带宽存储</li>
+                <li>端到端 VLA 智驾与世界模型仿真</li>
+                <li>全固态电池（硫化锂与干法装备）</li>
+                <li>全线控冗余底盘 (EMB/SBW)</li>
+                <li>1.6T光模块/CPO 与 CAE物理仿真</li>
+              </ul>
+            </div>
+            <div class="pool-card h3">
+              <div class="pool-k">POOL 03 · REAL OPTIONS</div>
+              <div class="pool-t">H3 远期战略期权池</div>
+              <div class="pool-r">严格锁死预算 10%–15% · 生态置换为主</div>
+              <ul class="pool-ul">
+                <li>人形机器人灵巧手与高密执行器</li>
+                <li>载人 eVTOL 电驱与低空空域反制</li>
+                <li>低轨商业航天与车载卫星直连</li>
+                <li>可控核聚变磁体与 V2G 虚拟电厂</li>
+                <li>座舱生命监测与非侵入式脑机接口</li>
+              </ul>
+            </div>
+            <div class="pool-card sent">
+              <div class="pool-k">POOL 04 · SENTINEL RADAR</div>
+              <div class="pool-t">黑马与反共识哨兵池</div>
+              <div class="pool-r">按月自动监测弱信号 · 达阈值即晋升</div>
+              <ul class="pool-ul">
+                <li>无稀土/少稀土高性能永磁材料</li>
+                <li>第二代高温超导带材 (REBCO)</li>
+                <li>国产车规 EDA 与量检测装备</li>
+                <li>光子芯片与量子精密测量</li>
+                <li>高密度电池热失控特种消防</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- [AI-ADAPTIVE-SECTION: 04 跨领域耦合网络] -->
+        <section class="chapter" id="sec-coupling">
+          <div class="ch-head teal">
+            <div><div class="ch-num">CHAPTER 04</div><h2 class="ch-title">第四章：跨领域产业链耦合依赖与交叉乘数网络（单链报告盲区）</h2></div>
+            <span class="ch-kicker">CROSS-DOMAIN COUPLING & SYNERGY MULTIPLIER</span>
+          </div>
+          <p class="ch-lead">多领域并行分析的核心增量价值，在于发现藏在不同产业链交界处的“跨链共振与联合卡点”。下图揭示 5 组跨 L0 宏观域的强耦合机会，帮公司实现“一份投入、多赛道复利收割”。</p>
+          <figure class="figure-box">
+            <div class="fig-head"><span class="fig-title">跨 L0 宏观域「触发源 → 跨界耦合机制 → 公司级乘数机会」三层拓扑网</span><span class="fig-tag">CROSS-DOMAIN COUPLING NETWORK</span></div>
+            <div class="fig-canvas" id="svg-coupling"></div>
+            <div class="fig-cap"><span>任何单一产业链报告都无法独立发现此类跨界商业闭环</span><strong>AI 应根据真实跨界发现动态增减连线</strong></div>
+          </figure>
+        </section>
+
+        <!-- [AI-ADAPTIVE-SECTION: 05 全局机会线索与三链交接] -->
+        <section class="chapter" id="sec-clues">
+          <div class="ch-head teal">
+            <div><div class="ch-num">CHAPTER 05</div><h2 class="ch-title">第五章：跨领域全局 Top 产业机会线索与四链融合协作交接</h2></div>
+            <span class="ch-kicker">GLOBAL CROSS-DOMAIN CLUES & 3-CHAIN HANDOFF</span>
+          </div>
+          <p class="ch-lead">打破行业墙，将所有 L0 领域中最具结构性赔率的产业线索与高危泡沫陷阱统一排位，并向创新链、资本链、人才链派发精准的跨链核验清单。</p>
+          <div id="global-clues-slot"></div>
+        </section>
+
+        <!-- [AI-ADAPTIVE-SECTION: 06 全局融合载荷接口] -->
+        <section class="chapter" id="sec-payload">
+          <div class="ch-head teal">
+            <div><div class="ch-num">CHAPTER 06</div><h2 class="ch-title">第六章：四链融合总控全局组合载荷接口（Portfolio Fusion Payload）</h2></div>
+            <span class="ch-kicker">HIERARCHICAL HANDOFF FOR FOUR-CHAIN MASTER AGENT</span>
+          </div>
+          <p class="ch-lead">面向四链融合总控大脑的树状精炼交接接口（防上下文溢出）：只传递各池分级结果、5 维投影分、跨界耦合机制与 L2 单链报告索引，供四链总控统筹全公司级战略碰撞。</p>
+          <pre class="payload-pre" id="payload-pre"></pre>
+        </section>
+
+        <footer class="colophon">
+          <div><strong>产业链智能体 · L1 全域多级组合活模板 (ICA_PORTFOLIO)</strong></div>
+          <div>活模板参考规范：04_templates/specs/ICA_PORTFOLIO.md ｜ 配套设计体系：DESIGN_SYSTEM_LIVING_GUIDE.md</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <!-- 示范样板数据：AI 在仿写生成时应直接生成面向真实任务的原生 HTML/SVG，而不必拘泥于本示范数据字段 -->
+  <script id="portfolio-exemplar-data" type="application/json">
+{
+  "meta": {
+    "template_id": "ICA_PORTFOLIO",
+    "paradigm": "LIVING_GENERATIVE_REFERENCE",
+    "title": "全域多级产业链机会发现与组合全景总报告（L1 总纲活模板样板）",
+    "short_title": "全域多级产业机会总纲 (L1)",
+    "scope": "封闭经济底盘 (14个L0宏观域) × 8大重点展开域 × 32个L1一级赛道 × 112条L2细分产业链",
+    "horizon": "2026–2030E",
+    "updated_at": "2026-11-24"
+  },
+  "funnel": [
+    {
+      "stage": "L0 宏观产业域（全经济防漏底盘）",
+      "count": "14 个 L0 域",
+      "kept": "全集锚定 GB/T 4754 + GICS（8大重点展开 + 6大扩展监测）",
+      "width": 100,
+      "color": "#0A192F"
+    },
+    {
+      "stage": "L1 一级产业赛道（广度宽扫初筛）",
+      "count": "100+ L1 赛道",
+      "kept": "保留 32 个高景气/刚需/弱信号赛道（68+ 写入剪枝唤醒台账）",
+      "width": 78,
+      "color": "#1A356C"
+    },
+    {
+      "stage": "L2 二级细分产业链（5维无量纲排位）",
+      "count": "112 条 L2 链",
+      "kept": "全量分入 H1底盘(28) / H2主战场(12) / H3期权(24) / 哨兵(16)",
+      "width": 58,
+      "color": "#1677FF"
+    },
+    {
+      "stage": "L3 重点单链深潜 → 四链融合碰撞",
+      "count": "10–12 条 H2 链",
+      "kept": "并发触发 L2 ICA_FINAL 单链深研 + 提取 6 大跨领域耦合机会",
+      "width": 38,
+      "color": "#0D9488"
+    }
+  ],
+  "domain_heatmap": {
+    "rows": [
+      "L0-01 集成电路与半导体",
+      "L0-02 人工智能与下一代计算",
+      "L0-03 广义能源与绿色低碳",
+      "L0-04 新一代通信、空天与深海",
+      "L0-05 先进材料与战略矿产",
+      "L0-06 高端装备、工业软件与智造",
+      "L0-07 现代交通、立体出行与物流",
+      "L0-08 生命科学、安全与智慧城市"
+    ],
+    "cols": [
+      "利润池厚度",
+      "增速弹性",
+      "卡脖子紧迫",
+      "商业拐点近",
+      "跨界复用率"
+    ],
+    "matrix": [
+      [
+        92,
+        88,
+        95,
+        84,
+        94
+      ],
+      [
+        90,
+        96,
+        86,
+        82,
+        96
+      ],
+      [
+        78,
+        86,
+        82,
+        80,
+        84
+      ],
+      [
+        82,
+        84,
+        88,
+        72,
+        86
+      ],
+      [
+        84,
+        76,
+        92,
+        74,
+        90
+      ],
+      [
+        86,
+        80,
+        88,
+        85,
+        88
+      ],
+      [
+        74,
+        82,
+        76,
+        90,
+        85
+      ],
+      [
+        80,
+        85,
+        84,
+        76,
+        78
+      ]
+    ]
+  },
+  "quadrant_chains": [
+    {
+      "name": "车规大算力AI SoC",
+      "x": 82,
+      "y": 94,
+      "r": 17,
+      "color": "#1677FF",
+      "l0": "L0-01"
+    },
+    {
+      "name": "VLA与世界模型仿真",
+      "x": 85,
+      "y": 92,
+      "r": 17,
+      "color": "#1677FF",
+      "l0": "L0-02"
+    },
+    {
+      "name": "电池级硫化锂/全固态",
+      "x": 68,
+      "y": 90,
+      "r": 16,
+      "color": "#0D9488",
+      "l0": "L0-03"
+    },
+    {
+      "name": "8英寸SiC功率模块",
+      "x": 91,
+      "y": 74,
+      "r": 14,
+      "color": "#0D9488",
+      "l0": "L0-01"
+    },
+    {
+      "name": "全线控冗余底盘EMB",
+      "x": 80,
+      "y": 84,
+      "r": 15,
+      "color": "#1677FF",
+      "l0": "L0-07"
+    },
+    {
+      "name": "干法/等静压装备",
+      "x": 84,
+      "y": 82,
+      "r": 14,
+      "color": "#0D9488",
+      "l0": "L0-06"
+    },
+    {
+      "name": "1.6T光模块与CPO",
+      "x": 88,
+      "y": 86,
+      "r": 15,
+      "color": "#1677FF",
+      "l0": "L0-04"
+    },
+    {
+      "name": "智算液冷散热系统",
+      "x": 87,
+      "y": 78,
+      "r": 13,
+      "color": "#0D9488",
+      "l0": "L0-02"
+    },
+    {
+      "name": "车载卫星直连模组",
+      "x": 62,
+      "y": 76,
+      "r": 12,
+      "color": "#D97706",
+      "l0": "L0-04"
+    },
+    {
+      "name": "人形机器人灵巧手",
+      "x": 54,
+      "y": 86,
+      "r": 14,
+      "color": "#D97706",
+      "l0": "L0-02"
+    },
+    {
+      "name": "载人eVTOL航空电驱",
+      "x": 46,
+      "y": 82,
+      "r": 13,
+      "color": "#D97706",
+      "l0": "L0-04"
+    },
+    {
+      "name": "高温超导/可控核聚变",
+      "x": 28,
+      "y": 92,
+      "r": 13,
+      "color": "#64748B",
+      "l0": "L0-05"
+    },
+    {
+      "name": "后量子密码(PQC)安全",
+      "x": 42,
+      "y": 78,
+      "r": 11,
+      "color": "#D97706",
+      "l0": "L0-08"
+    },
+    {
+      "name": "传统湿法隔膜/常规件",
+      "x": 22,
+      "y": 24,
+      "r": 12,
+      "color": "#DC2626",
+      "l0": "L0-03"
+    }
+  ],
+  "couplings_network": {
+    "layers": [
+      {
+        "title": "上游基础域触发源",
+        "color": "#1A356C",
+        "nodes": [
+          {
+            "id": "s1",
+            "label": "L0-02 物理AI与VLA大模型",
+            "sub": "端侧算力与内存带宽暴涨",
+            "to": [
+              "m1",
+              "m4"
+            ]
+          },
+          {
+            "id": "s2",
+            "label": "L0-03 全固态与高比能电池",
+            "sub": ">400Wh/kg + 本质不起火",
+            "to": [
+              "m2"
+            ]
+          },
+          {
+            "id": "s3",
+            "label": "L0-04 低轨星座与5G-A/V2X",
+            "sub": "星地直连全域无盲区覆盖",
+            "to": [
+              "m3"
+            ]
+          },
+          {
+            "id": "s4",
+            "label": "L0-05 高温超导与特种复材",
+            "sub": "零电阻强磁场与极致减重",
+            "to": [
+              "m5"
+            ]
+          },
+          {
+            "id": "s5",
+            "label": "L0-02 量子计算演进冲击",
+            "sub": "威胁既有车联网非对称加密",
+            "to": [
+              "m6"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "跨领域耦合机制（单链盲区）",
+        "color": "#1677FF",
+        "nodes": [
+          {
+            "id": "m1",
+            "label": "AI × 半导体：软硬一体编译",
+            "sub": "NPU架构+车规LPDDR5X联合定义",
+            "to": [
+              "o1"
+            ]
+          },
+          {
+            "id": "m2",
+            "label": "能源 × 低空/具身：溢价孵化",
+            "sub": "用eVTOL高毛利养活早期全固态产线",
+            "to": [
+              "o2"
+            ]
+          },
+          {
+            "id": "m3",
+            "label": "空天 × 交通：应急绝对安全",
+            "sub": "无网区卫星直连呼救+超视距避险",
+            "to": [
+              "o3"
+            ]
+          },
+          {
+            "id": "m4",
+            "label": "工业软件 × AI：虚拟碰撞仿真",
+            "sub": "3D物理引擎+AI将研发周期砍半",
+            "to": [
+              "o1"
+            ]
+          },
+          {
+            "id": "m5",
+            "label": "材料 × 能源：核聚变与轻量化",
+            "sub": "超导带材与热塑复材跨界放量",
+            "to": [
+              "o2"
+            ]
+          },
+          {
+            "id": "m6",
+            "label": "量子 × 信息安全：PQC前置替代",
+            "sub": "车规芯片内置后量子加密引擎",
+            "to": [
+              "o3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "公司级跨界乘数机会",
+        "color": "#0D9488",
+        "nodes": [
+          {
+            "id": "o1",
+            "label": "物理AI全栈算力与仿真底座",
+            "sub": "一鱼多吃：赋能整车+机器人+工厂"
+          },
+          {
+            "id": "o2",
+            "label": "立体出行高比能能源与制造闭环",
+            "sub": "跨场景摊薄全固态与碳纤维高CAPEX"
+          },
+          {
+            "id": "o3",
+            "label": "空天地一体化本质安全新标准",
+            "sub": "筑牢全球最高等级功能+信息安全壁垒"
+          }
+        ]
+      }
+    ]
+  },
+  "cascade_chains": [
+    {
+      "l0_id": "L0-01",
+      "l0_name": "集成电路与半导体",
+      "l1": "芯片设计 (Fabless)",
+      "l2_id": "CHN-SEMI-01",
+      "l2_name": "车规大算力 AI SoC 芯片",
+      "pool": "H2 深潜主战场",
+      "pool_tone": "pill-blue",
+      "kpi": "单车价值 4,500–8,000元 · 国产率~30%",
+      "scores": [
+        94,
+        92,
+        95,
+        82,
+        96
+      ],
+      "avg": 91.8,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-01",
+      "l0_name": "集成电路与半导体",
+      "l1": "功率与化合物半导体",
+      "l2_id": "CHN-SEMI-02",
+      "l2_name": "8英寸碳化硅(SiC)衬底与模块",
+      "pool": "H1 生存底盘",
+      "pool_tone": "pill-teal",
+      "kpi": "8英寸放量触发价格悬崖 · 国产率60%",
+      "scores": [
+        78,
+        84,
+        65,
+        92,
+        85
+      ],
+      "avg": 80.8,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-01",
+      "l0_name": "集成电路与半导体",
+      "l1": "存储芯片与新型存储",
+      "l2_id": "CHN-SEMI-03",
+      "l2_name": "HBM 与车规高带宽存储(LPDDR5X)",
+      "pool": "H2 深潜主战场",
+      "pool_tone": "pill-blue",
+      "kpi": "AI端侧带宽刚需 · 国产替代缺口>80%",
+      "scores": [
+        92,
+        94,
+        96,
+        80,
+        90
+      ],
+      "avg": 90.4,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-01",
+      "l0_name": "集成电路与半导体",
+      "l1": "装备/材料/EDA",
+      "l2_id": "CHN-SEMI-04",
+      "l2_name": "国产车规级 EDA 工具与量检测设备",
+      "pool": "黑马哨兵池",
+      "pool_tone": "pill-amber",
+      "kpi": "毛利>65% · 地缘强倒逼自主可控",
+      "scores": [
+        90,
+        76,
+        98,
+        64,
+        82
+      ],
+      "avg": 82.0,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-02",
+      "l0_name": "人工智能与下一代计算",
+      "l1": "大模型与物理AI算法",
+      "l2_id": "CHN-AI-01",
+      "l2_name": "端到端 VLA 智驾与世界模型仿真",
+      "pool": "H2 深潜主战场",
+      "pool_tone": "pill-blue",
+      "kpi": "软件溢价毛利48%+ · 2027 L3法规拐点",
+      "scores": [
+        92,
+        95,
+        78,
+        86,
+        96
+      ],
+      "avg": 89.4,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-02",
+      "l0_name": "人工智能与下一代计算",
+      "l1": "智算中心基础设施",
+      "l2_id": "CHN-AI-02",
+      "l2_name": "智算中心液冷散热与 HVDC 供配电",
+      "pool": "H1 生存底盘",
+      "pool_tone": "pill-teal",
+      "kpi": "单机柜功耗>120kW刚需 · PUE<1.15",
+      "scores": [
+        80,
+        90,
+        62,
+        88,
+        76
+      ],
+      "avg": 79.2,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-02",
+      "l0_name": "人工智能与下一代计算",
+      "l1": "具身智能与智能终端",
+      "l2_id": "CHN-AI-03",
+      "l2_name": "人形机器人灵巧手与高密执行器",
+      "pool": "H3 远期期权",
+      "pool_tone": "pill-navy",
+      "kpi": "与车端三电/智驾复用率65% · 降本80%",
+      "scores": [
+        84,
+        92,
+        80,
+        56,
+        92
+      ],
+      "avg": 80.8,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-02",
+      "l0_name": "人工智能与下一代计算",
+      "l1": "后摩尔前沿计算",
+      "l2_id": "CHN-AI-04",
+      "l2_name": "光子芯片与量子精密测量",
+      "pool": "黑马哨兵池",
+      "pool_tone": "pill-amber",
+      "kpi": "顶刊弱信号斜率+140% · 2030+颠覆项",
+      "scores": [
+        88,
+        70,
+        90,
+        38,
+        84
+      ],
+      "avg": 74.0,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-03",
+      "l0_name": "广义能源与绿色低碳",
+      "l1": "先进动力与储能电池",
+      "l2_id": "CHN-ENE-01",
+      "l2_name": "车规级全固态电池 (含硫化锂/干法)",
+      "pool": "H2 深潜主战场",
+      "pool_tone": "pill-blue",
+      "kpi": "2030E 449.7GWh · 硫化锂毛利40%/国产25%",
+      "scores": [
+        88,
+        90,
+        94,
+        70,
+        88
+      ],
+      "avg": 86.0,
+      "l2_link": "ICA_FINAL.html",
+      "_hl": true
+    },
+    {
+      "l0_id": "L0-03",
+      "l0_name": "广义能源与绿色低碳",
+      "l1": "先进动力与储能电池",
+      "l2_id": "CHN-ENE-02",
+      "l2_name": "360Wh/kg 半固态与 6C 液态超充",
+      "pool": "H1 生存底盘",
+      "pool_tone": "pill-teal",
+      "kpi": "均价0.82元/Wh · 2026-2028走量压舱石",
+      "scores": [
+        68,
+        82,
+        48,
+        94,
+        78
+      ],
+      "avg": 74.0,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-03",
+      "l0_name": "广义能源与绿色低碳",
+      "l1": "能源网络与碳循环闭环",
+      "l2_id": "CHN-ENE-03",
+      "l2_name": "欧盟数字电池护照与直接再生回收",
+      "pool": "H1 生存底盘",
+      "pool_tone": "pill-teal",
+      "kpi": "2027-02强制生效 · 保护3%-6%出海毛利",
+      "scores": [
+        72,
+        84,
+        78,
+        90,
+        82
+      ],
+      "avg": 81.2,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-03",
+      "l0_name": "广义能源与绿色低碳",
+      "l1": "清洁发电与前沿核能",
+      "l2_id": "CHN-ENE-04",
+      "l2_name": "可控核聚变 (高温超导磁体) 与 V2G",
+      "pool": "H3 远期期权",
+      "pool_tone": "pill-navy",
+      "kpi": "核聚变私营融资翻倍 · V2G开启电力变现",
+      "scores": [
+        82,
+        76,
+        86,
+        44,
+        80
+      ],
+      "avg": 73.6,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-04",
+      "l0_name": "新一代通信、空天与深海",
+      "l1": "地面与高速光通信",
+      "l2_id": "CHN-COM-01",
+      "l2_name": "1.6T 高速光模块与 CPO 共封装光学",
+      "pool": "H2 深潜主战场",
+      "pool_tone": "pill-blue",
+      "kpi": "智算集群核心互联 · 硅光国产加速",
+      "scores": [
+        86,
+        92,
+        78,
+        88,
+        82
+      ],
+      "avg": 85.2,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-04",
+      "l0_name": "新一代通信、空天与深海",
+      "l1": "商业航天与卫星互联",
+      "l2_id": "CHN-COM-02",
+      "l2_name": "低轨星座与车载卫星直连通信模组",
+      "pool": "H3 远期期权",
+      "pool_tone": "pill-navy",
+      "kpi": "入轨成本压降60% · 偏远区安全永不失联",
+      "scores": [
+        84,
+        86,
+        84,
+        66,
+        88
+      ],
+      "avg": 81.6,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-04",
+      "l0_name": "新一代通信、空天与深海",
+      "l1": "低空经济与空域安全",
+      "l2_id": "CHN-COM-03",
+      "l2_name": "载人 eVTOL 电驱与低空无人机反制",
+      "pool": "H3 远期期权",
+      "pool_tone": "pill-navy",
+      "kpi": "适航周期3-5年 · 反制空管先行放量",
+      "scores": [
+        80,
+        88,
+        76,
+        58,
+        86
+      ],
+      "avg": 77.6,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-05",
+      "l0_name": "先进材料与战略矿产",
+      "l1": "战略矿产与资源安全",
+      "l2_id": "CHN-MAT-01",
+      "l2_name": "无稀土/少稀土高性能永磁替代材料",
+      "pool": "黑马哨兵池",
+      "pool_tone": "pill-amber",
+      "kpi": "对冲重稀土出口管制与价格剧烈波动",
+      "scores": [
+        78,
+        72,
+        92,
+        62,
+        88
+      ],
+      "avg": 78.4,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-05",
+      "l0_name": "先进材料与战略矿产",
+      "l1": "轻量化与绿色结构材料",
+      "l2_id": "CHN-MAT-02",
+      "l2_name": "一体化压铸再生绿铝与低成本复材",
+      "pool": "H1 生存底盘",
+      "pool_tone": "pill-teal",
+      "kpi": "单车减重15%+ · 制造碳排直降35%",
+      "scores": [
+        70,
+        78,
+        56,
+        88,
+        84
+      ],
+      "avg": 75.2,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-05",
+      "l0_name": "先进材料与战略矿产",
+      "l1": "极境与生物基前沿材料",
+      "l2_id": "CHN-MAT-03",
+      "l2_name": "第二代高温超导带材 (REBCO)",
+      "pool": "黑马哨兵池",
+      "pool_tone": "pill-amber",
+      "kpi": "核聚变+超导电机共性咽喉 · 产能稀缺",
+      "scores": [
+        90,
+        82,
+        90,
+        48,
+        84
+      ],
+      "avg": 78.8,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-06",
+      "l0_name": "高端装备、工业软件与智造",
+      "l1": "高端工业母机与专机",
+      "l2_id": "CHN-EQP-01",
+      "l2_name": "固态干法电极成膜与温等静压专机",
+      "pool": "H2 深潜主战场",
+      "pool_tone": "pill-blue",
+      "kpi": "毛利34%-42% · 路线无关卖水人红利",
+      "scores": [
+        88,
+        86,
+        82,
+        86,
+        80
+      ],
+      "avg": 84.4,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-06",
+      "l0_name": "高端装备、工业软件与智造",
+      "l1": "核心执行器与精密传感",
+      "l2_id": "CHN-EQP-02",
+      "l2_name": "行星滚柱丝杠、谐波减速器与4D雷达",
+      "pool": "H2 深潜主战场",
+      "pool_tone": "pill-blue",
+      "kpi": "机器人核心BOM占比>35% · 国产加速",
+      "scores": [
+        84,
+        90,
+        84,
+        78,
+        86
+      ],
+      "avg": 84.4,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-06",
+      "l0_name": "高端装备、工业软件与智造",
+      "l1": "工业软件与物理引擎",
+      "l2_id": "CHN-EQP-03",
+      "l2_name": "CAE物理仿真与AI for Science底座",
+      "pool": "H2 深潜主战场",
+      "pool_tone": "pill-blue",
+      "kpi": "虚拟碰撞替代实车测试 · 研发周期缩半",
+      "scores": [
+        90,
+        82,
+        92,
+        76,
+        94
+      ],
+      "avg": 86.8,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-07",
+      "l0_name": "现代交通、立体出行与物流",
+      "l1": "整车架构与主动安全",
+      "l2_id": "CHN-MOB-01",
+      "l2_name": "全线控冗余底盘 (EMB / 线控转向)",
+      "pool": "H2 深潜主战场",
+      "pool_tone": "pill-blue",
+      "kpi": "单车5,500-9,000元 · 外资垄断65%松动",
+      "scores": [
+        84,
+        86,
+        88,
+        82,
+        88
+      ],
+      "avg": 85.6,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-07",
+      "l0_name": "现代交通、立体出行与物流",
+      "l1": "无人出行与智慧物流",
+      "l2_id": "CHN-MOB-02",
+      "l2_name": "Robotaxi 商业运营与干线/港口无人重卡",
+      "pool": "H2 深潜主战场",
+      "pool_tone": "pill-blue",
+      "kpi": "封闭港口/矿区ROI已转正 · MaaS复利",
+      "scores": [
+        82,
+        90,
+        68,
+        80,
+        86
+      ],
+      "avg": 81.2,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-07",
+      "l0_name": "现代交通、立体出行与物流",
+      "l1": "出行服务与残值金融",
+      "l2_id": "CHN-MOB-03",
+      "l2_name": "UBI安全数据车险与SOH残值认证",
+      "pool": "H1 生存底盘",
+      "pool_tone": "pill-teal",
+      "kpi": "把主动安全转化为高毛利金融与复购",
+      "scores": [
+        80,
+        84,
+        58,
+        86,
+        84
+      ],
+      "avg": 78.4,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-08",
+      "l0_name": "生命科学、安全与智慧城市",
+      "l1": "信息安全与可信数据",
+      "l2_id": "CHN-SEC-01",
+      "l2_name": "车联网内生安全、AI防对抗与后量子密码",
+      "pool": "H1 生存底盘",
+      "pool_tone": "pill-teal",
+      "kpi": "全球出海一票否决项 · 法规强驱动刚需",
+      "scores": [
+        86,
+        84,
+        88,
+        82,
+        92
+      ],
+      "avg": 86.4,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-08",
+      "l0_name": "生命科学、安全与智慧城市",
+      "l1": "生命科学与生物制造",
+      "l2_id": "CHN-SEC-02",
+      "l2_name": "座舱毫米波生命健康监测与脑机接口(BCI)",
+      "pool": "H3 远期期权",
+      "pool_tone": "pill-navy",
+      "kpi": "主动安全向生命健康延伸 · 银发刚需",
+      "scores": [
+        82,
+        86,
+        78,
+        64,
+        76
+      ],
+      "avg": 77.2,
+      "l2_link": "ICA_FINAL.html"
+    },
+    {
+      "l0_id": "L0-08",
+      "l0_name": "生命科学、安全与智慧城市",
+      "l1": "智慧城市与公共应急",
+      "l2_id": "CHN-SEC-03",
+      "l2_name": "储能/动力电池热失控特种消防与AVP",
+      "pool": "黑马哨兵池",
+      "pool_tone": "pill-amber",
+      "kpi": "高密度电动化伴生刚需 · 政策强制配套",
+      "scores": [
+        76,
+        84,
+        72,
+        82,
+        74
+      ],
+      "avg": 77.6,
+      "l2_link": "ICA_FINAL.html"
+    }
+  ],
+  "pruned_audit": [
+    {
+      "track": "常规消费电子组装与传统液晶面板",
+      "l0": "L0-08 扩展域",
+      "reason": "成熟存量红海，毛利 <12%，无代际重构机会",
+      "wakeup": "若 Micro-LED 巨量转移良率突破 99.9% 且成本降 70% 则唤醒"
+    },
+    {
+      "track": "传统液态磷酸铁锂/湿法隔膜扩产",
+      "l0": "L0-03 广义能源",
+      "reason": "有效产能严重过剩，面临全固态物理级替代",
+      "wakeup": "仅保留向超薄固态骨架膜转型的头部标的监测"
+    },
+    {
+      "track": "通用云端大语言模型基座重复训练",
+      "l0": "L0-02 人工智能",
+      "reason": "百亿算力门槛被云巨头垄断，边际差异化极低",
+      "wakeup": "聚焦垂类物理 AI / VLA 端侧模型，云基座采取 API 组合"
+    },
+    {
+      "track": "传统燃油动力总成与机械液压底盘",
+      "l0": "L0-07 现代交通",
+      "reason": "需求长期萎缩（保留 46%+ 超高效混动增程于 H1 底盘）",
+      "wakeup": "若合成电子燃料 (e-Fuel) 在欧美平价普及则重估"
+    },
+    {
+      "track": "常规建筑施工与传统大宗建材",
+      "l0": "L0-11 绿色建筑",
+      "reason": "周期下行且与科技出行协同度弱",
+      "wakeup": "仅在 BIPV 零碳工厂与建筑机器人细分点位保持哨兵监测"
+    }
+  ],
+  "global_clues": [
+    {
+      "id": "GLB-OPP-01",
+      "domains": "L0-01 半导体 × L0-02 AI",
+      "archetype": "跨链软硬协同卡位",
+      "tone": "",
+      "score": "95.2",
+      "win": "2026Q4–2027Q4",
+      "title": "国产车规大算力 AI SoC + 端到端 VLA 软硬协同底座卡位",
+      "logic": "VLA 与世界模型端侧推理引爆高算力芯片与 LPDDR5X 内存带宽刚需；单车芯片价值跃升至 4,500–8,000 元，国产化率仅 ~30%，同时叠加独立智驾软件商出清期的团队收编窗口。",
+      "handoff": {
+        "inn": "核验端侧 4-bit 量化推理延迟(<50ms)与国产 NPU 编译器工具链成熟度。",
+        "cap": "筛查国产车规大算力芯片成长期估值安全边际，以及现金跑道 <1.5 年的腰部智驾团队收编报价。",
+        "tal": "锁定兼具芯片微架构与端到端感知决策背景的稀缺软硬协同系统总师。"
+      }
+    },
+    {
+      "id": "GLB-OPP-02",
+      "domains": "L0-03 能源 × L0-05 材料 × L0-06 装备",
+      "archetype": "卡脖子国产替代 + 卖水人",
+      "tone": "teal",
+      "score": "93.4",
+      "win": "2026Q4–2028H1",
+      "title": "电池级硫化锂前驱体与干法/温等静压专用装备双卡位（已下钻 L2 ICA_FINAL）",
+      "logic": "全固态电芯 2.60→1.15 元/Wh 的降本空间 77% 来自上游硫化锂与干法/露点制造；上游毛利高达 35%–45% 且有效产能极缺，远优于中游重资产建厂赔率。",
+      "handoff": {
+        "inn": "核验液相法硫化锂纯度极限、卤化物 FTO 专利绕开及干法连续成膜速度。",
+        "cap": "锁定国内 B/C 轮液相法硫化锂新锐与干法装备二供，以 0.5–2 亿战略小股权锁量。",
+        "tal": "核查大型精细化工连续化放大总师与高精度多辊机械专家班底。"
+      }
+    },
+    {
+      "id": "GLB-OPP-03",
+      "domains": "L0-07 交通 × L0-06 装备",
+      "archetype": "估值洼地订单换股权",
+      "tone": "",
+      "score": "91.0",
+      "win": "2026Q4–2027Q3",
+      "title": "全线控冗余底盘（EMB / 线控转向）国产二供战略替代与参股",
+      "logic": "L3/L4 法规级安全强制要求机械解耦双冗余执行器，单车价值 5,500–9,000 元、外资垄断 65% 正处松动前夜；国产过冬标二线龙头因账期承压处于估值洼地。",
+      "handoff": {
+        "inn": "严格审查 ASIL-D 失效可运行(Fail-Operational)冗余架构与轮端高温可靠性专利。",
+        "cap": "评估以 2027–2028 主力车型定点订单为筹码，折价战略参股 1–2 家国产领军标的。",
+        "tal": "摸排从博世/采埃孚中国区外溢的核心机电控制与功能安全架构班底。"
+      }
+    },
+    {
+      "id": "GLB-OPP-04",
+      "domains": "L0-04 通信 × L0-08 安全 × L0-03 低碳",
+      "archetype": "合规刚需与全域安全壁垒",
+      "tone": "amber",
+      "score": "88.6",
+      "win": "2026Q4–2027Q2",
+      "title": "欧盟 2027 电池数字护照闭环 + 车联网内生安全/后量子密码(PQC)基建",
+      "logic": "2027 年欧盟碳足迹红线直接左右出海单车 3%–6% 净毛利（单车直接碳差 2,415 元）；同时全球智能网联数据跨境与抗量子加密成为出海一票否决生死线。",
+      "handoff": {
+        "inn": "评估退役电池直接再生(>95%回收率)与轻量化车规 PQC 加密芯片算力开销。",
+        "cap": "测算利用绿色低息转型债建设再生闭环基地与数字化碳底座的财务回报。",
+        "tal": "属地化直聘熟悉欧盟电池法与 UNECE R155/R156 网络安全法规的国际合规操盘手。"
+      }
+    },
+    {
+      "id": "GLB-TRAP-01",
+      "domains": "L0-03 能源 × L0-02 具身 × L0-04 低空",
+      "archetype": "跨领域高危泡沫排雷",
+      "tone": "red",
+      "score": "高危警示",
+      "win": "坚决规避",
+      "title": "排雷：严禁过早重资产自建 GWh 全固态厂 & 纯现金追高 eVTOL/人形整机泡沫",
+      "logic": "两类赛道共性陷阱为“高资本热度(BUBBLE) × 低工程良率(<60%) × 长商业/适航周期(3–5年)”。正确打法是切换为“上游小股权卡位 + 车端三电/制造产线赋能置换整机生态股权”。",
+      "handoff": {
+        "inn": "设定硬性解禁阈值：60Ah 全固态良率 ≥85%、eVTOL 核心机型获 TC 适航证。",
+        "cap": "严守现金流红线，新形态探索预算锁死在战略总包 8% 以内，禁止高估值财务领投。",
+        "tal": "避免早期重金自建非核心航空适航团队，采取联合预研与场景开放借力。"
+      }
+    }
+  ],
+  "portfolio_fusion_payload": {
+    "schema_version": "four_chain_portfolio_payload_v2.0",
+    "template_paradigm": "LIVING_GENERATIVE_REFERENCE",
+    "producer": "ICA_2.0_Industry_Chain_Agent (L1 Portfolio Orchestrator)",
+    "consumer": "FourChain_Fusion_Master_Agent",
+    "taxonomy_coverage": {
+      "l0_total_scanned": 14,
+      "l0_deep_unfolded": 8,
+      "l1_evaluated": 100,
+      "l1_retained": 32,
+      "l2_ranked": 112,
+      "h2_deep_dive_selected": 10
+    },
+    "portfolio_pools": {
+      "H1_survival_base": [
+        "CHN-SEMI-02 (8英寸SiC)",
+        "CHN-ENE-02 (半固态/6C超充)",
+        "CHN-ENE-03 (欧盟电池护照/回收)",
+        "CHN-MAT-02 (再生绿铝压铸)",
+        "CHN-MOB-03 (UBI车险)",
+        "CHN-SEC-01 (车联网安全)"
+      ],
+      "H2_battleground_deep_dive": [
+        {
+          "chain_id": "CHN-SEMI-01",
+          "name": "车规大算力AI SoC",
+          "score_5d_avg": 91.8,
+          "l2_dossier": "ICA_FINAL_车规AI芯片.html"
+        },
+        {
+          "chain_id": "CHN-SEMI-03",
+          "name": "HBM与车规高带宽存储",
+          "score_5d_avg": 90.4,
+          "l2_dossier": "ICA_FINAL_车规存储.html"
+        },
+        {
+          "chain_id": "CHN-AI-01",
+          "name": "VLA端到端与世界模型",
+          "score_5d_avg": 89.4,
+          "l2_dossier": "ICA_FINAL_VLA世界模型.html"
+        },
+        {
+          "chain_id": "CHN-EQP-03",
+          "name": "CAE物理仿真与AI4S",
+          "score_5d_avg": 86.8,
+          "l2_dossier": "ICA_FINAL_工业仿真.html"
+        },
+        {
+          "chain_id": "CHN-ENE-01",
+          "name": "车规级全固态电池",
+          "score_5d_avg": 86.0,
+          "l2_dossier": "ICA_FINAL.html"
+        },
+        {
+          "chain_id": "CHN-MOB-01",
+          "name": "全线控冗余底盘EMB",
+          "score_5d_avg": 85.6,
+          "l2_dossier": "ICA_FINAL_线控底盘.html"
+        },
+        {
+          "chain_id": "CHN-COM-01",
+          "name": "1.6T光模块与CPO",
+          "score_5d_avg": 85.2,
+          "l2_dossier": "ICA_FINAL_高速光通信.html"
+        },
+        {
+          "chain_id": "CHN-EQP-01",
+          "name": "固态干法与等静压专机",
+          "score_5d_avg": 84.4,
+          "l2_dossier": "ICA_FINAL.html"
+        }
+      ],
+      "H3_strategic_options": [
+        "CHN-AI-03 (人形机器人灵巧手)",
+        "CHN-COM-02 (车载卫星直连)",
+        "CHN-COM-03 (eVTOL/反制)",
+        "CHN-ENE-04 (核聚变/V2G)",
+        "CHN-SEC-02 (生命监测/BCI)"
+      ],
+      "BlackSwan_sentinels": [
+        "CHN-SEMI-04 (国产EDA)",
+        "CHN-AI-04 (光子/量子测控)",
+        "CHN-MAT-01 (无稀土永磁)",
+        "CHN-MAT-03 (高温超导带材)",
+        "CHN-SEC-03 (电池特种消防)"
+      ]
+    },
+    "cross_domain_couplings": [
+      {
+        "id": "CPL-01",
+        "pair": [
+          "L0-02 AI大模型",
+          "L0-01 半导体"
+        ],
+        "opportunity": "VLA端侧推理 × 车规大算力SoC/LPDDR5X 软硬协同定义"
+      },
+      {
+        "id": "CPL-02",
+        "pair": [
+          "L0-03 固态能源",
+          "L0-04 低空/L0-02 具身"
+        ],
+        "opportunity": "用eVTOL与特种机器人高毛利场景养活早期全固态中试线"
+      },
+      {
+        "id": "CPL-03",
+        "pair": [
+          "L0-04 商业航天",
+          "L0-07 安全出行"
+        ],
+        "opportunity": "低轨卫星直连模组构建偏远无网区主动应急安全新标准"
+      },
+      {
+        "id": "CPL-04",
+        "pair": [
+          "L0-06 工业物理引擎",
+          "L0-02 世界模型"
+        ],
+        "opportunity": "AI for Science + 3D物理仿真替代实车碰撞，研发周期压缩50%"
+      },
+      {
+        "id": "CPL-05",
+        "pair": [
+          "L0-02 量子计算",
+          "L0-08 信息安全"
+        ],
+        "opportunity": "前置布局车规级后量子密码(PQC)防未来算力破解"
+      }
+    ]
+  }
+}
+  </script>
+  <script>
+(function () {
+  const data = JSON.parse(document.getElementById('portfolio-exemplar-data').textContent || '{}');
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+  // 1. Gauge SVG
+  (function () {
+    const v = 94, R = 31, C = 2 * Math.PI * R, off = C * (1 - v / 100);
+    document.getElementById('gauge-slot').innerHTML = `<svg width="76" height="76" viewBox="0 0 78 78">
+      <circle cx="39" cy="39" r="${R}" fill="none" stroke="#E2E8F0" stroke-width="6.5"/>
+      <circle cx="39" cy="39" r="${R}" fill="none" stroke="#0D9488" stroke-width="6.5" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 39 39)"/>
+      <text x="39" y="43" text-anchor="middle" font-size="19" font-weight="800" fill="#0A192F" font-family="ui-monospace,monospace">${v}</text>
+      <text x="39" y="55" text-anchor="middle" font-size="8.5" fill="#64748B">/ 100</text></svg>`;
+  })();
+
+  // 2. Four-Stage Progressive Pruning Funnel SVG
+  (function () {
+    const stages = data.funnel || [];
+    const W = 880, rowH = 58, H = stages.length * rowH + 20, cx = 250, maxW = 420;
+    let svg = '';
+    stages.forEach((st, i) => {
+      const y = 10 + i * rowH;
+      const wTop = maxW * (st.width / 100);
+      const wBot = maxW * (((stages[i + 1]?.width ?? (st.width - 14)) + st.width) / 200);
+      const pts = `${(cx - wTop / 2).toFixed(1)},${y} ${(cx + wTop / 2).toFixed(1)},${y} ${(cx + wBot / 2).toFixed(1)},${y + rowH - 8} ${(cx - wBot / 2).toFixed(1)},${y + rowH - 8}`;
+      svg += `<polygon points="${pts}" fill="${st.color}" fill-opacity="0.92" rx="3"/>
+        <text x="${cx}" y="${y + 22}" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">${esc(st.count)}</text>
+        <text x="${cx}" y="${y + 39}" text-anchor="middle" font-size="10.5" fill="#DBEAFE">${esc(st.stage)}</text>
+        <line x1="${(cx + wTop / 2 + 6).toFixed(1)}" y1="${y + 25}" x2="488" y2="${y + 25}" stroke="#CBD5E1" stroke-dasharray="3 2"/>
+        <rect x="492" y="${y + 6}" width="376" height="38" rx="4" fill="#FFFFFF" stroke="#CBD5E1"/>
+        <text x="504" y="${y + 29}" font-size="11.5" font-weight="600" fill="#1E293B">${esc(st.kept)}</text>`;
+    });
+    document.getElementById('svg-funnel').innerHTML = `<svg viewBox="0 0 ${W} ${H}">${svg}</svg>`;
+  })();
+
+  // 3. Cross-Domain 5D Dimensionless Bubble Quadrant SVG
+  (function () {
+    const W = 720, H = 330, pL = 52, pR = 24, pT = 24, pB = 38;
+    const midX = (pL + W - pR) / 2, midY = (pT + H - pB) / 2;
+    const pts = (data.quadrant_chains || []).map(pt => {
+      const px = pL + (Math.min(94, Math.max(6, pt.x)) / 100) * (W - pL - pR);
+      const py = (H - pB) - (Math.min(94, Math.max(6, pt.y)) / 100) * (H - pT - pB);
+      return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${pt.r}" fill="${pt.color}" fill-opacity="0.20" stroke="${pt.color}" stroke-width="1.8"/>
+        <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.2" fill="${pt.color}"/>
+        <text x="${px.toFixed(1)}" y="${(py - pt.r - 4).toFixed(1)}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0A192F">${esc(pt.name)}</text>`;
+    }).join('');
+    document.getElementById('svg-quadrant').innerHTML = `<svg viewBox="0 0 ${W} ${H}">
+      <rect x="${pL}" y="${pT}" width="${W - pL - pR}" height="${H - pT - pB}" fill="#FFF" stroke="#CBD5E1"/>
+      <rect x="${midX}" y="${pT}" width="${W - pR - midX}" height="${midY - pT}" fill="#EFF6FF" fill-opacity="0.72"/>
+      <line x1="${midX}" y1="${pT}" x2="${midX}" y2="${H - pB}" stroke="#94A3B8" stroke-dasharray="4 3"/>
+      <line x1="${pL}" y1="${midY}" x2="${W - pR}" y2="${midY}" stroke="#94A3B8" stroke-dasharray="4 3"/>
+      <text x="${pL + 10}" y="${pT + 16}" font-size="10.5" font-weight="700" fill="#64748B">H3 远期期权 / 黑马哨兵区</text>
+      <text x="${W - pR - 10}" y="${pT + 16}" text-anchor="end" font-size="10.5" font-weight="800" fill="#1677FF">H2 优先深潜主战场 (双高靶心)</text>
+      <text x="${pL + 10}" y="${H - pB - 9}" font-size="10.5" font-weight="700" fill="#DC2626">过剩红海 / 排雷剥离区</text>
+      <text x="${W - pR - 10}" y="${H - pB - 9}" text-anchor="end" font-size="10.5" font-weight="700" fill="#0D9488">H1 生存底盘与降本基本盘</text>
+      <text x="${midX}" y="${H - 10}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">商业化拐点紧迫度与落地就绪度 (无量纲 0–100) →</text>
+      <text x="16" y="${midY}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" transform="rotate(-90 16 ${midY})">利润池厚度 × 卡脖子战略权重 →</text>
+      ${pts}</svg>`;
+  })();
+
+  // 4. 8 L0 Domains x 5D Heatmap SVG
+  (function () {
+    const hm = data.domain_heatmap;
+    const lw = 210, cw = 96, ch = 35, th = 32, W = lw + hm.cols.length * cw + 12, H = th + hm.rows.length * ch + 8;
+    const cf = v => v >= 90 ? ['#0F2958', '#FFF'] : v >= 80 ? ['#1677FF', '#FFF'] : v >= 70 ? ['#93C5FD', '#0A192F'] : ['#E2E8F0', '#475569'];
+    const hdr = hm.cols.map((c, j) => `<text x="${lw + j * cw + cw / 2}" y="20" text-anchor="middle" font-size="11" font-weight="800" fill="#334155">${esc(c)}</text>`).join('');
+    const body = hm.rows.map((r, i) => {
+      const y = th + i * ch;
+      return `<text x="${lw - 10}" y="${y + 21}" text-anchor="end" font-size="11.2" font-weight="700" fill="#0A192F">${esc(r)}</text>` +
+        hm.cols.map((_, j) => {
+          const v = hm.matrix[i][j], [bg, fg] = cf(v);
+          return `<rect x="${lw + j * cw + 3}" y="${y + 3}" width="${cw - 6}" height="${ch - 6}" rx="3" fill="${bg}"/>
+            <text x="${lw + j * cw + cw / 2}" y="${y + 21}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${fg}" font-family="ui-monospace,monospace">${v}</text>`;
+        }).join('');
+    }).join('');
+    document.getElementById('svg-heatmap').innerHTML = `<svg viewBox="0 0 ${W} ${H}">${hdr}${body}</svg>`;
+  })();
+
+  // 5. Cross-Domain Coupling Network SVG
+  (function () {
+    const layers = data.couplings_network.layers || [];
+    const W = 940, colW = 270, gap = (W - 3 * colW) / 2, H = 376;
+    let coords = {}, nSvg = '', lSvg = '';
+    layers.forEach((lay, ci) => {
+      const x = ci * (colW + gap), col = lay.color;
+      nSvg += `<text x="${(x + colW / 2).toFixed(1)}" y="19" text-anchor="middle" font-size="12" font-weight="800" fill="${col}">${esc(lay.title)}</text>`;
+      const ns = lay.nodes, step = (H - 42) / ns.length;
+      ns.forEach((n, ni) => {
+        const y = 32 + ni * step + (step - 46) / 2;
+        coords[n.id] = { lx: x, rx: x + colW, cy: y + 23 };
+        nSvg += `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})">
+          <rect width="${colW}" height="46" rx="4" fill="#FFF" stroke="${col}" stroke-width="1.3"/>
+          <rect width="4" height="46" rx="1" fill="${col}"/>
+          <text x="11" y="19" font-size="11.4" font-weight="700" fill="#0A192F">${esc(n.label)}</text>
+          <text x="11" y="35" font-size="9.8" fill="#64748B">${esc(n.sub)}</text></g>`;
+      });
+    });
+    layers.forEach(lay => lay.nodes.forEach(n => (n.to || []).forEach(tid => {
+      const a = coords[n.id], b = coords[tid];
+      if (a && b) { const mx = (a.rx + b.lx) / 2; lSvg += `<path d="M ${a.rx} ${a.cy} C ${mx} ${a.cy}, ${mx} ${b.cy}, ${b.lx} ${b.cy}" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-opacity="0.78"/>`; }
+    })));
+    document.getElementById('svg-coupling').innerHTML = `<svg viewBox="0 0 ${W} ${H}">${lSvg}${nSvg}</svg>`;
+  })();
+
+  // 6. Interactive L0 -> L1 -> L2 Cascade Explorer
+  let curL0 = '全部', curPool = '全部';
+  const chains = data.cascade_chains || [];
+  const l0Set = ['全部', ...Array.from(new Set(chains.map(c => c.l0_id + ' ' + c.l0_name)))];
+  const poolSet = ['全部', 'H2 深潜主战场', 'H1 生存底盘', 'H3 远期期权', '黑马哨兵池'];
+
+  document.getElementById('l0-filter-row').innerHTML = l0Set.map((x, i) =>
+    `<button type="button" class="f-btn ${i === 0 ? 'active' : ''}" data-l0="${esc(x)}">${esc(x)}</button>`).join('');
+  document.getElementById('pool-filter-row').innerHTML =
+    `<input class="search-input" id="cascade-search" type="text" placeholder="搜索任意 L0/L1/L2 赛道名或指标（如 SoC、硫化锂、液冷）..."/>` +
+    poolSet.map((x, i) => `<button type="button" class="f-btn ${i === 0 ? 'active' : ''}" data-pool="${esc(x)}">${esc(x)}</button>`).join('') +
+    `<button type="button" class="btn-csv" id="btn-cascade-csv">导出筛选表 CSV</button>`;
+
+  const tbody = document.getElementById('cascade-tbody');
+  function renderCascade() {
+    const q = (document.getElementById('cascade-search').value || '').trim().toLowerCase();
+    const list = chains.filter(c => {
+      const okL0 = curL0 === '全部' || (c.l0_id + ' ' + c.l0_name) === curL0;
+      const okP = curPool === '全部' || c.pool === curPool;
+      const okQ = !q || JSON.stringify(c).toLowerCase().includes(q);
+      return okL0 && okP && okQ;
+    });
+    tbody.innerHTML = list.map(c => `<tr class="${c._hl ? 'hl-row' : ''}">
+      <td class="mono">${esc(c.l0_id)}</td>
+      <td><strong>${esc(c.l1)}</strong></td>
+      <td><strong>${esc(c.l2_name)}</strong><div style="font-size:11.2px;color:#64748B;">${esc(c.kpi)}</div></td>
+      <td><span class="pill ${esc(c.pool_tone)}">${esc(c.pool)}</span></td>
+      <td class="mono">${c.scores.join(' / ')}</td>
+      <td class="mono" style="color:#1677FF;font-size:13.5px;">${c.avg.toFixed(1)}</td>
+      <td><a class="drill-link" href="${esc(c.l2_link)}">下钻 L2 深研 →</a></td>
+    </tr>`).join('');
+  }
+  document.querySelectorAll('#l0-filter-row .f-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#l0-filter-row .f-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); curL0 = b.dataset.l0; renderCascade();
+  }));
+  document.querySelectorAll('#pool-filter-row .f-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#pool-filter-row .f-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); curPool = b.dataset.pool; renderCascade();
+  }));
+  document.getElementById('cascade-search').addEventListener('input', renderCascade);
+  renderCascade();
+
+  // 7. Pruned Audit Table
+  document.getElementById('pruned-tbody').innerHTML = (data.pruned_audit || []).map(p => `<tr>
+    <td><strong>${esc(p.track)}</strong></td><td><span class="pill pill-navy">${esc(p.l0)}</span></td>
+    <td>${esc(p.reason)}</td><td style="color:#0D9488;font-weight:600;">${esc(p.wakeup)}</td></tr>`).join('');
+
+  // 8. Global Clues Cards
+  document.getElementById('global-clues-slot').innerHTML = (data.global_clues || []).map(c => {
+    const pt = c.tone === 'red' ? 'pill-red' : c.tone === 'teal' ? 'pill-teal' : c.tone === 'amber' ? 'pill-amber' : 'pill-blue';
+    return `<div class="clue-card ${esc(c.tone)}">
+      <div class="clue-top">
+        <div>
+          <span class="pill ${pt}">${esc(c.archetype)}</span>
+          <span class="mono" style="margin-left:6px;">${esc(c.id)}</span>
+          <span class="pill pill-navy" style="margin-left:6px;">${esc(c.domains)}</span>
+          <span class="pill pill-blue" style="margin-left:6px;">窗口 ${esc(c.win)}</span>
+          <h4 class="clue-title">${esc(c.title)}</h4>
+        </div>
+        <div class="clue-score"><div class="clue-score-v">${esc(c.score)}</div><div class="clue-score-l">${c.tone === 'red' ? '风险警戒' : '全局分'}</div></div>
+      </div>
+      <p style="font-size:13.2px;color:#334155;"><strong>跨领域产业逻辑：</strong>${esc(c.logic)}</p>
+      <div class="handoff-box">
+        <div class="hb-title">→ 四链融合协作交接清单（派发至创新链 / 资本链 / 人才链定向深挖）</div>
+        <div class="hb-grid">
+          <div class="hb-item"><span class="hb-tag">交创新链核验</span><div>${esc(c.handoff.inn)}</div></div>
+          <div class="hb-item"><span class="hb-tag cap">交资本链核验</span><div>${esc(c.handoff.cap)}</div></div>
+          <div class="hb-item"><span class="hb-tag tal">交人才链核验</span><div>${esc(c.handoff.tal)}</div></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  // 9. Fusion Payload Preview & Export Buttons
+  const payload = data.portfolio_fusion_payload || {};
+  document.getElementById('payload-pre').textContent = JSON.stringify(payload, null, 2);
+
+  document.getElementById('btn-export-payload').addEventListener('click', () => {
+    const bl = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+    const u = URL.createObjectURL(bl); const a = document.createElement('a'); a.href = u; a.download = 'portfolio_fusion_payload.json'; a.click(); URL.revokeObjectURL(u);
+  });
+  document.getElementById('btn-export-full').addEventListener('click', () => {
+    const bl = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+    const u = URL.createObjectURL(bl); const a = document.createElement('a'); a.href = u; a.download = 'ICA_PORTFOLIO_Reference_Data.json'; a.click(); URL.revokeObjectURL(u);
+  });
+  document.getElementById('btn-cascade-csv').addEventListener('click', () => {
+    const tbl = document.getElementById('cascade-table');
+    const lines = [Array.from(tbl.querySelectorAll('thead th')).map(x => `"${x.innerText}"`).join(',')];
+    tbl.querySelectorAll('tbody tr').forEach(tr => lines.push(Array.from(tr.querySelectorAll('td')).map(td => `"${td.innerText.replace(/\s+/g, ' ').trim().replace(/"/g, '""')}"`).join(',')));
+    const bl = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const u = URL.createObjectURL(bl); const a = document.createElement('a'); a.href = u; a.download = 'ICA_L0_L1_L2_Cascade.csv'; a.click(); URL.revokeObjectURL(u);
+  });
+
+  // Scroll spy
+  const links = Array.from(document.querySelectorAll('#toc-nav a'));
+  const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  window.addEventListener('scroll', () => {
+    let idx = 0; const y = window.scrollY + 110;
+    targets.forEach((el, i) => { if (el.offsetTop <= y) idx = i; });
+    links.forEach((l, i) => l.classList.toggle('active', i === idx));
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "投资组合配置输入",
+  "type": "object",
+  "required": [
+    "task_id",
+    "scope",
+    "as_of"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string"
+        },
+        "organization": {
+          "type": "string"
+        },
+        "geography": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "objective": {
+      "type": "string"
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "internal_data_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "external_sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "criteria": {
+      "type": "object"
+    },
+    "context": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

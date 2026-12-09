@@ -73,6 +73,7 @@ def _bridge(tmp_path, disabled=()):
     bridge._agent_instances = {}
     bridge._default_agents = {}
     bridge._agents_lock = threading.RLock()
+    bridge._agent_inflight = {}
     bridge.agents = {}
     bridge.default_agent = None
     bridge.initializer = _FakeInitializer(registry)

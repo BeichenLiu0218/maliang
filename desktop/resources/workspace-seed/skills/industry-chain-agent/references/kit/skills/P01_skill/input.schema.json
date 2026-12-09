@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "P01 产业情报搜集 Input",
+  "type": "object",
+  "required": [
+    "task_id",
+    "business_question",
+    "scope",
+    "as_of",
+    "parameters"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "business_question": {
+      "type": "string",
+      "minLength": 5
+    },
+    "scope": {
+      "type": "object",
+      "required": [
+        "subject",
+        "geography",
+        "period"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string"
+        },
+        "geography": {
+          "type": "string"
+        },
+        "period": {
+          "type": "string"
+        },
+        "organization": {
+          "type": "string"
+        },
+        "product_or_project": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date"
+    },
+    "data_access": {
+      "type": "object",
+      "properties": {
+        "internal_authorized": {
+          "type": "boolean"
+        },
+        "authorized_datasets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "external_source_policy": {
+          "type": "string"
+        },
+        "data_classification": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "budget": {
+          "type": "number"
+        },
+        "deadline": {
+          "type": "string"
+        },
+        "hard_constraints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "risk_appetite": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "output_preferences": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "default": "zh-CN"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "html",
+            "markdown",
+            "json",
+            "xlsx",
+            "docx",
+            "pptx",
+            "other"
+          ],
+          "default": "html"
+        },
+        "visual_depth": {
+          "type": "string",
+          "enum": [
+            "brief",
+            "standard",
+            "deep"
+          ],
+          "default": "deep"
+        }
+      },
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "industry_theme": {
+          "type": "string",
+          "description": "industry_theme；采用业务确认的口径填写。"
+        },
+        "keyword_expansions": {
+          "type": "string",
+          "description": "keyword_expansions；采用业务确认的口径填写。"
+        },
+        "geographies": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "geographies列表；每项应可追溯或有定义。"
+        },
+        "time_window": {
+          "type": "string",
+          "description": "time_window；采用业务确认的口径填写。"
+        },
+        "source_classes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "source_classes列表；每项应可追溯或有定义。"
+        },
+        "coverage_budget": {
+          "type": "number",
+          "description": "coverage_budget；必须提供单位或定义口径。"
+        }
+      },
+      "required": [
+        "industry_theme",
+        "keyword_expansions",
+        "geographies",
+        "time_window",
+        "source_classes",
+        "coverage_budget"
+      ],
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

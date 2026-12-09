@@ -1,0 +1,370 @@
+<!doctype html>
+<!--
+================================================================================
+[AI LIVING GENERATIVE TEMPLATE DIRECTIVE — L3 原子活模板仿写指令]
+模板编号：T01｜产业研究对象识别卡（所属模块：立项）
+使用范式：本 HTML 文件是给 AI 借鉴的【出版级视觉风格与布局示范样板】，绝非死板 JSON 填空模板！
+AI 生成指引：
+1. 学习本页的蓝白配色基因、报头/KPI遥测带、原生矢量 SVG 图表与高密度表格工艺；
+2. 根据真实研究对象与实际抓取数据，自由重写 HTML 结构、增删板块、更换最契合的 SVG 图表与表格列；
+3. 严禁为迁就示例结构而截断分析深度，严禁残留示例行业词汇；
+4. 配套蓝图：`04_templates/specs/T01.md` 与 `04_templates/DESIGN_SYSTEM_LIVING_GUIDE.md`。
+================================================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T01｜产业研究对象识别卡</title>
+  <style>
+    :root {
+      --ink: #0A192F; --ink-2: #1E293B; --muted: #64748B; --subtle: #94A3B8;
+      --blue: #1677FF; --blue-deep: #1A356C; --blue-tint: #EFF6FF;
+      --teal: #0D9488; --teal-tint: #F0FDFA; --amber: #D97706; --amber-tint: #FFFBEB;
+      --paper: #FFFFFF; --canvas: #F1F5F9; --surface: #F8FAFC;
+      --rule: #CBD5E1; --rule-light: #E2E8F0;
+      --font-sans: 'Inter', 'Microsoft YaHei', 'PingFang SC', -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--canvas); color: var(--ink-2); font-size: 13.5px; line-height: 1.55; -webkit-font-smoothing: antialiased; padding: 24px 16px 40px; }
+    .dossier { max-width: 1200px; margin: 0 auto; background: var(--paper); border: 1px solid var(--rule); box-shadow: 0 20px 50px rgba(10, 25, 47, 0.08); }
+    .top-accent-bar { height: 5px; background: linear-gradient(90deg, var(--ink) 0%, var(--blue-deep) 45%, var(--blue) 80%, #38BDF8 100%); }
+    .masthead { padding: 24px 32px 22px; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; }
+    .eyebrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .doc-id { font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.8px; color: #FFFFFF; background: var(--ink); padding: 2px 8px; }
+    .tax-crumb { font-size: 11.5px; font-weight: 600; color: var(--blue-deep); background: var(--blue-tint); border: 1px solid #BFDBFE; padding: 1px 8px; }
+    .title-block { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+    .entity-title { font-size: 34px; font-weight: 800; color: var(--ink); letter-spacing: -0.6px; line-height: 1.15; }
+    .entity-en { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+    .entity-one-liner { margin-top: 8px; font-size: 14px; color: var(--ink-2); max-width: 780px; }
+    .alias-strip { margin-top: 10px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+    .alias-tag { font-size: 11.5px; color: var(--ink-2); background: var(--surface); border: 1px solid var(--rule-light); padding: 1px 8px; }
+    .mosaic-widget { display: flex; align-items: center; gap: 16px; padding: 12px 18px; background: var(--surface); border: 1px solid var(--rule-light); border-left: 3px solid var(--blue); }
+    .gauge-box { width: 76px; height: 76px; flex-shrink: 0; }
+    .mosaic-meta { display: flex; flex-direction: column; gap: 2px; }
+    .mosaic-k { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+    .mosaic-grade { font-size: 16px; font-weight: 800; color: var(--ink); }
+    .mosaic-sub { font-size: 11.5px; color: var(--muted); }
+    .mast-actions { margin-top: 6px; display: flex; gap: 6px; }
+    .btn-mini { background: #FFFFFF; border: 1px solid var(--rule); color: var(--ink-2); font-size: 11px; font-weight: 600; padding: 3px 9px; cursor: pointer; }
+    .btn-mini:hover { border-color: var(--blue); color: var(--blue); }
+    .telemetry-strip { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--rule); background: var(--surface); }
+    .tele-cell { padding: 14px 20px; border-right: 1px solid var(--rule-light); }
+    .tele-cell:last-child { border-right: none; }
+    .tele-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .tele-val { font-size: 22px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; margin-top: 3px; line-height: 1.2; display: flex; align-items: baseline; gap: 6px; }
+    .tele-delta { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--teal); }
+    .tele-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .grid-band { display: grid; border-bottom: 1px solid var(--rule); }
+    .band-65-35 { grid-template-columns: 1.35fr 1fr; }
+    .band-50-50 { grid-template-columns: 1fr 1fr; }
+    .band-40-60 { grid-template-columns: 0.85fr 1.15fr; }
+    .band-100 { grid-template-columns: 1fr; }
+    .cell { padding: 22px 28px; border-right: 1px solid var(--rule-light); break-inside: avoid; page-break-inside: avoid; }
+    .cell:last-child { border-right: none; }
+    .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+    .sec-title { font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
+    .sec-num { font-family: var(--font-mono); font-size: 11px; color: var(--blue); font-weight: 700; }
+    .sec-kicker { font-family: var(--font-mono); font-size: 10.5px; color: var(--subtle); letter-spacing: 0.5px; }
+    .chart-box { width: 100%; background: var(--surface); border: 1px solid var(--rule-light); padding: 12px 14px 8px; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+    .chart-caption { margin-top: 8px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .chain-flow { display: grid; grid-template-columns: 1fr 24px 1.25fr 24px 1fr; align-items: stretch; gap: 4px; }
+    .chain-stage { border: 1px solid var(--rule-light); background: var(--surface); padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .chain-stage.focus { background: #FFFFFF; border: 2px solid var(--blue); }
+    .stage-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 8px; border-bottom: 1px solid var(--rule-light); }
+    .stage-name { font-size: 12.5px; font-weight: 800; color: var(--ink); }
+    .chain-stage.focus .stage-name { color: var(--blue); }
+    .stage-share { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--blue-deep); background: var(--blue-tint); padding: 1px 6px; }
+    .chain-node { background: #FFFFFF; border: 1px solid var(--rule-light); padding: 8px 10px; }
+    .chain-stage.focus .chain-node { background: var(--surface); border-color: #BFDBFE; }
+    .cn-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .cn-name { font-weight: 700; font-size: 12.5px; color: var(--ink); }
+    .cn-flag { font-size: 10px; font-weight: 700; padding: 1px 5px; background: var(--amber-tint); color: var(--amber); border: 1px solid #FDE68A; }
+    .cn-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .chain-arrow { display: flex; align-items: center; justify-content: center; color: var(--subtle); }
+    .matrix-wrap { width: 100%; overflow-x: auto; }
+    table.mck-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .mck-table th { text-align: left; padding: 9px 10px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); font-size: 11.5px; font-weight: 700; color: var(--ink); background: var(--surface); white-space: nowrap; }
+    .mck-table th.center, .mck-table td.center { text-align: center; }
+    .mck-table td { padding: 11px 10px; border-bottom: 1px solid var(--rule-light); vertical-align: middle; }
+    .mck-table tr.highlight-row { background: var(--blue-tint); }
+    .route-name { font-weight: 800; color: var(--ink); font-size: 13px; }
+    .route-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .metric-mono { font-family: var(--font-mono); font-weight: 700; color: var(--blue-deep); }
+    .pill-stage { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border: 1px solid var(--rule); background: #FFFFFF; color: var(--ink); white-space: nowrap; }
+    .pill-stage.hot { border-color: #93C5FD; background: var(--blue-tint); color: var(--blue); }
+    .legend-bar { margin-top: 10px; display: flex; align-items: center; gap: 14px; font-size: 11px; color: var(--muted); flex-wrap: wrap; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .tech-stack-list { display: flex; flex-direction: column; gap: 10px; }
+    .tech-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 11px 14px; border: 1px solid var(--rule-light); border-left: 3px solid var(--teal); background: var(--surface); }
+    .tr-name { font-weight: 700; font-size: 13px; color: var(--ink); }
+    .tr-desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .tr-bottleneck { display: inline-block; margin-top: 6px; font-size: 11px; font-weight: 600; color: var(--amber); background: var(--amber-tint); padding: 1px 7px; border: 1px solid #FDE68A; }
+    .trl-pill { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--teal); background: var(--teal-tint); border: 1px solid #99F6E4; padding: 3px 8px; height: fit-content; white-space: nowrap; }
+    .geo-list { display: flex; flex-direction: column; gap: 11px; }
+    .geo-row { display: flex; flex-direction: column; gap: 4px; }
+    .geo-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; }
+    .geo-name { font-weight: 700; color: var(--ink); }
+    .geo-role { font-size: 11px; font-weight: 600; color: var(--blue); }
+    .geo-bar-wrap { display: flex; align-items: center; gap: 10px; }
+    .geo-track { flex: 1; height: 7px; background: var(--rule-light); overflow: hidden; }
+    .geo-fill { height: 100%; background: var(--blue-deep); }
+    .geo-pct { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--ink); width: 34px; text-align: right; }
+    .geo-desc { font-size: 11.5px; color: var(--muted); }
+    .motive-grid { display: flex; flex-direction: column; gap: 10px; }
+    .motive-row { display: flex; gap: 12px; padding: 10px 12px; background: var(--surface); border: 1px solid var(--rule-light); }
+    .motive-no { font-family: var(--font-mono); font-size: 12px; font-weight: 800; color: var(--blue); padding-top: 1px; }
+    .motive-t { font-weight: 700; font-size: 13px; color: var(--ink); }
+    .motive-d { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .scope-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .scope-box { padding: 12px 14px; border: 1px solid var(--rule-light); }
+    .scope-box.in { border-top: 3px solid var(--teal); background: #FAFFFE; }
+    .scope-box.out { border-top: 3px solid var(--subtle); background: var(--surface); }
+    .scope-h { font-size: 12px; font-weight: 800; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.4px; }
+    .scope-box.in .scope-h { color: var(--teal); }
+    .scope-box.out .scope-h { color: var(--muted); }
+    .scope-ul { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; color: var(--ink-2); }
+    .scope-ul li { position: relative; padding-left: 14px; }
+    .scope-box.in .scope-ul li::before { content: "+"; position: absolute; left: 0; color: var(--teal); font-weight: 800; }
+    .scope-box.out .scope-ul li::before { content: "−"; position: absolute; left: 0; color: var(--subtle); font-weight: 800; }
+    .colophon { padding: 12px 28px; background: var(--ink); color: #94A3B8; font-size: 11.5px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .colophon strong { color: #FFFFFF; font-weight: 600; }
+    @media (max-width: 960px) {
+      .masthead, .band-65-35, .band-50-50, .band-40-60, .chain-flow, .scope-cols { grid-template-columns: 1fr; }
+      .telemetry-strip { grid-template-columns: repeat(2, 1fr); }
+      .cell { border-right: none; border-bottom: 1px solid var(--rule-light); }
+      .chain-arrow { transform: rotate(90deg); height: 20px; }
+    }
+    @media print { .ai-living-nav { display: none !important; } 
+      body { background: #FFFFFF; padding: 0; }
+      .dossier { box-shadow: none; border: 1px solid var(--rule); }
+      .top-accent-bar, .doc-id, .colophon, .geo-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .mast-actions { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ai-living-nav" style="max-width:1160px;margin:0 auto 12px;background:#0A192F;color:#CBD5E1;padding:8px 18px;border-radius:4px;font-family:'Inter','Microsoft YaHei',sans-serif;font-size:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+    <div><span style="background:#1677FF;color:#FFF;font-family:ui-monospace,monospace;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:3px;margin-right:8px;">AI 活模板样板 · T01</span><strong style="color:#FFF;">产业研究对象识别卡</strong> <span style="color:#94A3B8;margin-left:6px;">(AI 仿写参考蓝图：specs/T01.md)</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="ICA_PORTFOLIO.html" style="color:#38BDF8;text-decoration:none;font-weight:700;">L1 全域总纲</a>
+      <span style="color:#475569;">|</span>
+      <a href="ICA_FINAL.html" style="color:#38BDF8;text-decoration:none;font-weight:700;">L2 单链总纲</a>
+      <span style="color:#475569;">|</span>
+      <a href="T40.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">← L3 40套门户</a>
+    </div>
+  </div>
+  <article class="dossier">
+    <div class="top-accent-bar"></div>
+    <header class="masthead">
+      <div>
+        <div class="eyebrow" id="eyebrow"></div>
+        <div class="title-block"><h1 class="entity-title" id="entity-title">-</h1><span class="entity-en" id="entity-en"></span></div>
+        <p class="entity-one-liner" id="entity-desc"></p>
+        <div class="alias-strip" id="alias-strip"></div>
+      </div>
+      <div class="mosaic-widget">
+        <div class="gauge-box" id="mosaic-gauge"></div>
+        <div class="mosaic-meta">
+          <span class="mosaic-k">ICA MOMENTUM INDEX</span>
+          <span class="mosaic-grade" id="mosaic-grade">-</span>
+          <span class="mosaic-sub" id="mosaic-sub">-</span>
+          <div class="mast-actions">
+            <button class="btn-mini" type="button" onclick="window.print()">导出 PDF</button>
+            <button class="btn-mini" type="button" id="btn-json">导出 JSON</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section class="telemetry-strip" id="telemetry-strip"></section>
+    <section class="grid-band band-65-35">
+      <div class="cell">
+        <div class="sec-head"><h2 class="sec-title"><span class="sec-num">01</span>技术生命周期与产业化定位曲线</h2><span class="sec-kicker">GARTNER-STYLE MATURITY S-CURVE</span></div>
+        <div class="chart-box" id="scurve-chart"></div>
+        <div class="chart-caption" id="scurve-caption"></div>
+      </div>
+      <div class="cell">
+        <div class="sec-head"><h2 class="sec-title"><span class="sec-num">02</span>全球装车规模与增长动能</h2><span class="sec-kicker">MARKET MOMENTUM (GWh)</span></div>
+        <div class="chart-box" id="momentum-chart"></div>
+        <div class="chart-caption" id="momentum-caption"></div>
+      </div>
+    </section>
+    <section class="grid-band band-100">
+      <div class="cell">
+        <div class="sec-head"><h2 class="sec-title"><span class="sec-num">03</span>产业链生态坐标与核心瓶颈穿透</h2><span class="sec-kicker">VALUE CHAIN ARCHITECTURE & BOTTLENECKS</span></div>
+        <div class="chain-flow" id="chain-flow"></div>
+      </div>
+    </section>
+    <section class="grid-band band-100">
+      <div class="cell">
+        <div class="sec-head"><h2 class="sec-title"><span class="sec-num">04</span>核心产品形态与主流技术路线对标矩阵</h2><span class="sec-kicker">MCKINSEY-STYLE HARVEY BALL BENCHMARK</span></div>
+        <div class="matrix-wrap"><table class="mck-table"><thead><tr>
+          <th style="width:220px;">产品形态 / 技术路线</th><th style="width:110px;">代表能量密度</th>
+          <th class="center" style="width:92px;">本质安全性</th><th class="center" style="width:92px;">量产可行性</th>
+          <th class="center" style="width:92px;">成本竞争力</th><th class="center" style="width:92px;">产线兼容度</th>
+          <th style="width:115px;">当前阶段</th><th>核心代表玩家</th>
+        </tr></thead><tbody id="matrix-tbody"></tbody></table></div>
+        <div class="legend-bar" id="harvey-legend"></div>
+      </div>
+    </section>
+    <section class="grid-band band-50-50">
+      <div class="cell">
+        <div class="sec-head"><h2 class="sec-title"><span class="sec-num">05</span>关键技术栈与工程化卡点</h2><span class="sec-kicker">CRITICAL TECH STACK</span></div>
+        <div class="tech-stack-list" id="tech-stack-list"></div>
+      </div>
+      <div class="cell">
+        <div class="sec-head"><h2 class="sec-title"><span class="sec-num">06</span>全球地域格局与产业集群重心</h2><span class="sec-kicker">REGIONAL CLUSTERS & SHARE</span></div>
+        <div class="geo-list" id="geo-list"></div>
+      </div>
+    </section>
+    <section class="grid-band band-40-60" style="border-bottom:none;">
+      <div class="cell">
+        <div class="sec-head"><h2 class="sec-title"><span class="sec-num">07</span>立项研究动机</h2><span class="sec-kicker">RESEARCH MOTIVATION</span></div>
+        <div class="motive-grid" id="motive-grid"></div>
+      </div>
+      <div class="cell">
+        <div class="sec-head"><h2 class="sec-title"><span class="sec-num">08</span>初步研究边界界定</h2><span class="sec-kicker">IN-SCOPE vs OUT-OF-SCOPE</span></div>
+        <div class="scope-cols">
+          <div class="scope-box in"><div class="scope-h">纳入范围 (In-Scope)</div><ul class="scope-ul" id="scope-in"></ul></div>
+          <div class="scope-box out"><div class="scope-h">排除范围 (Out-of-Scope)</div><ul class="scope-ul" id="scope-out"></ul></div>
+        </div>
+      </div>
+    </section>
+    <footer class="colophon">
+      <div><strong>产业链智能体</strong> · T01 产业研究对象识别卡</div>
+      <div>更新日期：<span id="footer-date">-</span></div>
+    </footer>
+  </article>
+  <script id="report-data" type="application/json">
+  {
+    "meta": { "code": "T01", "module": "立项模块", "updated_at": "2026-11-23" },
+    "entity": {
+      "name": "车规级固态电池", "en_name": "Automotive Solid-State Battery (ASSB)",
+      "one_liner": "以固态电解质替代传统液态电解液与隔膜，面向 400Wh/kg+ 高比能与本质安全目标的下一代动力电池核心体系。",
+      "classifications": ["GB/T 4754 · C3841 锂离子电池制造", "战新产业 · 新能源汽车储能", "中游核心电芯"],
+      "aliases": ["全固态动力电池", "半固态 / 凝固态电池", "硫化物 / 氧化物电池"],
+      "momentum_score": 87, "grade": "S 级 · 战略必争", "grade_sub": "TRL 6–7 ｜ 工程攻坚期"
+    },
+    "telemetry": [
+      { "label": "2030E 全球需求", "value": "614 GWh", "delta": "渗透率 ~10%", "sub": "乘用车与 eVTOL 双轮驱动" },
+      { "label": "2025–2030E CAGR", "value": "68.5%", "delta": "高陡峭度", "sub": "2027 年后进入放量拐点" },
+      { "label": "主流目标比能量", "value": "420 Wh/kg", "delta": "+61% vs 液态", "sub": "单体电芯级工程目标" },
+      { "label": "预计规模上车节点", "value": "2027–2028", "delta": "距今 1–2 年", "sub": "高端纯电车型率先搭载" },
+      { "label": "增量价值核心环节", "value": "38%", "delta": "电解质+干法", "sub": "占全固态 BOM 核心增量" }
+    ],
+    "scurve": {
+      "phases": ["技术萌芽期", "工程中试攻坚", "小批量上车验证", "规模化替代"],
+      "current": { "x": 0.42, "label": "2026 当前：百MWh中试验证", "sub": "半固态已装车，全固态攻关良率" },
+      "target": { "x": 0.72, "label": "2028E 跃迁：全固态规模上车", "sub": "成本下探至 1.2元/Wh 临界点" },
+      "note_left": "当前定位：处于中试向小批量装车跨越的关键爬坡前夜", "note_right": "核心催化剂：硫化锂降本 + 干法电极量产良率突破"
+    },
+    "momentum": {
+      "series": [
+        { "year": "2024", "val": 12 }, { "year": "2025", "val": 35 }, { "year": "2026E", "val": 78 },
+        { "year": "2027E", "val": 165 }, { "year": "2028E", "val": 310 }, { "year": "2030E", "val": 614 }
+      ],
+      "note_left": "口径：全球半固态+全固态动力电池出货预测", "note_right": "2027 起全固态占比显著抬升"
+    },
+    "value_chain": {
+      "upstream": { "title": "上游 · 关键材料与增量设备", "share": "成本占比 ~55%", "nodes": [
+        { "name": "固态电解质前驱体", "sub": "硫化锂(Li2S) / 氧化锆 / 卤化物", "flag": "强瓶颈" },
+        { "name": "高比能正负极体系", "sub": "富锂锰基 / 高镍三元 / 硅碳 & 锂金属", "flag": "" },
+        { "name": "干法电极与等静压设备", "sub": "替代湿法涂布，提升固-固界面接触", "flag": "高增量" }
+      ]},
+      "midstream": { "title": "中游 · 本次立项研究对象", "share": "核心主环节", "nodes": [
+        { "name": "全固态动力电芯", "sub": "0% 液态电解液，硫化物/卤化物为主攻方向", "flag": "战略核心" },
+        { "name": "半固态 / 凝固态电芯", "sub": "5%–10% 液态含量，兼容现有产线快速落地", "flag": "" },
+        { "name": "固态电池系统集成", "sub": "高堆叠夹具封装 / 简化热管理结构", "flag": "" }
+      ]},
+      "downstream": { "title": "下游 · 高价值应用场景", "share": "需求牵引端", "nodes": [
+        { "name": "中高端纯电乘用车", "sub": "1000km+ 长续航与超快充旗舰车型", "flag": "主力场景" },
+        { "name": "低空飞行器 (eVTOL)", "sub": "对 >350Wh/kg 高比能与高安全刚需最强", "flag": "" },
+        { "name": "人形机器人与特种装备", "sub": "追求极高体积能量密度与宽温域表现", "flag": "" }
+      ]}
+    },
+    "route_matrix": [
+      { "name": "硫化物全固态路线", "sub": "LPSCl 电解质 + 高镍/硅碳或锂金属", "energy": "400–500 Wh/kg", "safety": 4, "manufacturability": 2, "cost": 2, "compatibility": 1, "stage": "中试 / A样", "hot": true, "players": "宁德时代、比亚迪、丰田、三星SDI" },
+      { "name": "氧化物半固态 / 准固态", "sub": "LLZO/LATP 涂覆 + 原位固化", "energy": "320–360 Wh/kg", "safety": 3, "manufacturability": 4, "cost": 3, "compatibility": 4, "stage": "小批量装车", "hot": false, "players": "卫蓝新能源、清陶能源、赣锋锂电" },
+      { "name": "聚合物全固态路线", "sub": "PEO 基聚合物体系（需高温工作）", "energy": "280–320 Wh/kg", "safety": 4, "manufacturability": 3, "cost": 3, "compatibility": 3, "stage": "特定场景商用", "hot": false, "players": "Bolloré、LGES、Factorial" },
+      { "name": "传统液态三元（参照基准）", "sub": "高镍 NCM811 + 液态电解液 + 隔膜", "energy": "250–280 Wh/kg", "safety": 2, "manufacturability": 4, "cost": 4, "compatibility": 4, "stage": "大规模量产", "hot": false, "players": "全球主流动力电池厂" }
+    ],
+    "tech_stack": [
+      { "name": "硫化物电解质合成与超低露点工艺", "desc": "离子电导率媲美液态电解液，但遇水易释放 H2S，需攻克空气稳定性掺杂与连续化合成。", "trl": "TRL 6", "bottleneck": "卡点：硫化锂前驱体单价高、环境控湿成本大" },
+      { "name": "干法电极纤维化辊压成膜", "desc": "省去极性溶剂烘干环节，避免破坏硫化物电解质并实现高面密度厚极片制造。", "trl": "TRL 7", "bottleneck": "卡点：大宽幅极片均匀性与连续高速量产良率" },
+      { "name": "固-固界面接触保持与等静压封装", "desc": "通过缓冲层修饰与外部恒定堆叠压力，抑制循环中硅碳/锂金属膨胀导致的界面脱层。", "trl": "TRL 6", "bottleneck": "卡点：高外部夹紧力导致模组结构件增重" }
+    ],
+    "regions": [
+      { "name": "中国（长三角 / 珠三角 / 成渝）", "role": "全链条产业化领跑", "share": 46, "desc": "半固态率先装车，氧化物与硫化物双线并行，设备与材料配套最齐全。" },
+      { "name": "日本", "role": "硫化物基础专利策源地", "share": 26, "desc": "丰田与出光兴产构筑硫化物核心专利壁垒，材料合成积淀深厚。" },
+      { "name": "韩国", "role": "高比能全固态中试追赶", "share": 16, "desc": "三星SDI 推进 900Wh/L 无负极全固态中试，瞄准 2027 商业化。" },
+      { "name": "北美 / 欧洲", "role": "初创技术与车企资本高地", "share": 12, "desc": "QuantumScape、Solid Power 依托大众/宝马资本深耕锂金属与粉体。" }
+    ],
+    "motives": [
+      { "title": "技术代际替代窗口研判", "desc": "精准评估全固态对液态体系的替代节奏与成本拐点，防范产线资产搁浅风险。" },
+      { "title": "供应链卡脖子环节摸排", "desc": "锁定硫化锂、高纯锆源及干法/等静压设备等核心瓶颈的国产化供应格局。" },
+      { "title": "全球头部车企路线对标", "desc": "对齐主机厂与电池龙头装车节点，支撑内部下一代动力电池平台立项。" }
+    ],
+    "boundary": {
+      "in_scope": ["乘用车、商用车及 eVTOL 用半固态、准固态与全固态动力电池", "直接配套的固态电解质、高比能正负极材料及干法/等静压专用设备", "全球头部车企、电池厂与材料商 2024–2030 年工程化量产布局"],
+      "out_of_scope": ["消费电子微型固态电池（穿戴设备、医疗传感器用微安时薄膜电池）", "传统液态三元/磷酸铁锂电池的常规扩产与周期性价格波动", "尚处纯基础学术机理探索、无明确工程化路线的实验室体系"]
+    }
+  }
+  </script>
+  <script>
+    (function () {
+      const d = JSON.parse(document.getElementById('report-data').textContent || '{}');
+      const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+      function harveyBall(score, size = 18) {
+        const s = Math.max(0, Math.min(4, Number(score) || 0));
+        let p = '';
+        if (s === 1) p = '<path d="M10,10 L10,2 A8,8 0 0,1 18,10 Z" fill="#1A356C"/>';
+        else if (s === 2) p = '<path d="M10,10 L10,2 A8,8 0 0,1 10,18 Z" fill="#1A356C"/>';
+        else if (s === 3) p = '<path d="M10,10 L10,2 A8,8 0 1,1 2,10 Z" fill="#1A356C"/>';
+        else if (s === 4) p = '<circle cx="10" cy="10" r="8" fill="#1A356C"/>';
+        return `<svg width="${size}" height="${size}" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#FFF" stroke="#1A356C" stroke-width="1.5"/>${p}</svg>`;
+      }
+      const meta = d.meta || {}, ent = d.entity || {};
+      document.getElementById('eyebrow').innerHTML = `<span class="doc-id">${esc(meta.code)} · ${esc(meta.module)}</span>` + (ent.classifications||[]).map(c=>`<span class="tax-crumb">${esc(c)}</span>`).join('');
+      document.getElementById('entity-title').textContent = ent.name || '-';
+      document.getElementById('entity-en').textContent = ent.en_name || '';
+      document.getElementById('entity-desc').textContent = ent.one_liner || '';
+      document.getElementById('alias-strip').innerHTML = (ent.aliases||[]).length ? `<span>别名：</span>` + ent.aliases.map(a=>`<span class="alias-tag">${esc(a)}</span>`).join('') : '';
+      const score = Math.max(0, Math.min(100, Number(ent.momentum_score)||0)), R = 32, C = 2*Math.PI*R;
+      document.getElementById('mosaic-gauge').innerHTML = `<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="${R}" fill="none" stroke="#E2E8F0" stroke-width="7"/><circle cx="40" cy="40" r="${R}" fill="none" stroke="#1677FF" stroke-width="7" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-score/100)).toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="44" text-anchor="middle" font-size="20" font-weight="800" fill="#0A192F" font-family="ui-monospace,monospace">${score}</text><text x="40" y="56" text-anchor="middle" font-size="8.5" fill="#64748B">/ 100</text></svg>`;
+      document.getElementById('mosaic-grade').textContent = ent.grade || '-';
+      document.getElementById('mosaic-sub').textContent = ent.grade_sub || '';
+      document.getElementById('telemetry-strip').innerHTML = (d.telemetry||[]).map(t=>`<div class="tele-cell"><div class="tele-label">${esc(t.label)}</div><div class="tele-val">${esc(t.value)}<span class="tele-delta">${esc(t.delta||'')}</span></div><div class="tele-sub">${esc(t.sub||'')}</div></div>`).join('');
+      const sc = d.scurve || {}, phases = sc.phases || [], W = 560, H = 200, padL = 24, padR = 24, topY = 26, botY = 166;
+      const curveY = t => botY - (1/(1+Math.exp(-8*(t-0.52))))*(botY-topY);
+      let pathD = ''; for (let i=0;i<=50;i++){ const t=i/50, x=padL+t*(W-padL-padR), y=curveY(t); pathD += (i?` L `:`M `)+`${x.toFixed(1)} ${y.toFixed(1)}`; }
+      let dividers = ''; phases.forEach((ph, idx)=>{ const sw=(W-padL-padR)/phases.length, x0=padL+idx*sw; if(idx>0) dividers+=`<line x1="${x0.toFixed(1)}" y1="${topY-8}" x2="${x0.toFixed(1)}" y2="${botY}" stroke="#CBD5E1" stroke-dasharray="3 3"/>`; dividers+=`<text x="${(x0+sw/2).toFixed(1)}" y="${H-12}" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">${esc(ph)}</text>`; });
+      const c1 = Number(sc.current?.x??0.42), c2 = Number(sc.target?.x??0.72), cx1 = padL+c1*(W-padL-padR), cy1 = curveY(c1), cx2 = padL+c2*(W-padL-padR), cy2 = curveY(c2);
+      document.getElementById('scurve-chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="scGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1677FF" stop-opacity="0.18"/><stop offset="100%" stop-color="#1677FF" stop-opacity="0.01"/></linearGradient></defs><line x1="${padL}" y1="${botY}" x2="${W-padR}" y2="${botY}" stroke="#94A3B8"/>${dividers}<path d="${pathD} L ${W-padR} ${botY} L ${padL} ${botY} Z" fill="url(#scGrad)"/><path d="${pathD}" fill="none" stroke="#1A356C" stroke-width="2.6"/><path d="M ${cx1.toFixed(1)} ${cy1.toFixed(1)} Q ${((cx1+cx2)/2).toFixed(1)} ${(Math.min(cy1,cy2)-28).toFixed(1)} ${cx2.toFixed(1)} ${cy2.toFixed(1)}" fill="none" stroke="#1677FF" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="${cx1.toFixed(1)}" cy="${cy1.toFixed(1)}" r="11" fill="#1677FF" fill-opacity="0.16"/><circle cx="${cx1.toFixed(1)}" cy="${cy1.toFixed(1)}" r="5.5" fill="#1677FF" stroke="#FFF" stroke-width="2"/><g transform="translate(${Math.max(padL,cx1-115).toFixed(1)},${Math.max(8,cy1-52).toFixed(1)})"><rect width="176" height="36" rx="4" fill="#0A192F"/><text x="8" y="15" font-size="10.5" font-weight="700" fill="#FFF">${esc(sc.current?.label||'')}</text><text x="8" y="29" font-size="9.5" fill="#93C5FD">${esc(sc.current?.sub||'')}</text></g><circle cx="${cx2.toFixed(1)}" cy="${cy2.toFixed(1)}" r="5" fill="#0D9488" stroke="#FFF" stroke-width="2"/><g transform="translate(${Math.min(W-186,cx2-20).toFixed(1)},${(cy2+12).toFixed(1)})"><rect width="178" height="36" rx="4" fill="#FFF" stroke="#0D9488" stroke-width="1.2"/><text x="8" y="15" font-size="10.5" font-weight="700" fill="#0D9488">${esc(sc.target?.label||'')}</text><text x="8" y="29" font-size="9.5" fill="#475569">${esc(sc.target?.sub||'')}</text></g></svg>`;
+      document.getElementById('scurve-caption').innerHTML = `<span>${esc(sc.note_left||'')}</span><span style="color:var(--blue);font-weight:600;">${esc(sc.note_right||'')}</span>`;
+      const mom = d.momentum || {}, series = mom.series || [];
+      if (series.length) {
+        const mW=420, mH=200, pL=32, pR=24, pT=28, pB=34, maxV=Math.max(...series.map(s=>Number(s.val)||0),10)*1.15;
+        const pts = series.map((s,i)=>({ x: pL+(i/Math.max(1,series.length-1))*(mW-pL-pR), y: (mH-pB)-((Number(s.val)||0)/maxV)*(mH-pT-pB), ...s }));
+        const lp = pts.map((p,i)=>`${i?'L':'M'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+        document.getElementById('momentum-chart').innerHTML = `<svg viewBox="0 0 ${mW} ${mH}"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0D9488" stop-opacity="0.25"/><stop offset="100%" stop-color="#0D9488" stop-opacity="0.02"/></linearGradient></defs>${[0.25,0.5,0.75,1].map(r=>`<line x1="${pL}" y1="${((mH-pB)-r*(mH-pT-pB)).toFixed(1)}" x2="${mW-pR}" y2="${((mH-pB)-r*(mH-pT-pB)).toFixed(1)}" stroke="#E2E8F0"/>`).join('')}<line x1="${pL}" y1="${mH-pB}" x2="${mW-pR}" y2="${mH-pB}" stroke="#94A3B8"/><path d="${lp} L ${pts[pts.length-1].x.toFixed(1)} ${mH-pB} L ${pts[0].x.toFixed(1)} ${mH-pB} Z" fill="url(#mg)"/><path d="${lp}" fill="none" stroke="#0D9488" stroke-width="2.5"/>${pts.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#FFF" stroke="#0D9488" stroke-width="2.2"/><text x="${p.x.toFixed(1)}" y="${(p.y-10).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#0A192F" font-family="ui-monospace,monospace">${esc(p.val)}</text><text x="${p.x.toFixed(1)}" y="${mH-12}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748B">${esc(p.year)}</text>`).join('')}</svg>`;
+        document.getElementById('momentum-caption').innerHTML = `<span>${esc(mom.note_left||'')}</span><span style="color:var(--teal);font-weight:600;">${esc(mom.note_right||'')}</span>`;
+      }
+      const vc = d.value_chain || {}, arrow = `<div class="chain-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>`;
+      const rSt = (st, f) => `<div class="chain-stage ${f?'focus':''}"><div class="stage-top"><span class="stage-name">${esc(st?.title||'')}</span><span class="stage-share">${esc(st?.share||'')}</span></div>${(st?.nodes||[]).map(n=>`<div class="chain-node"><div class="cn-head"><span class="cn-name">${esc(n.name)}</span>${n.flag?`<span class="cn-flag">${esc(n.flag)}</span>`:''}</div><div class="cn-sub">${esc(n.sub)}</div></div>`).join('')}</div>`;
+      document.getElementById('chain-flow').innerHTML = rSt(vc.upstream,false)+arrow+rSt(vc.midstream,true)+arrow+rSt(vc.downstream,false);
+      document.getElementById('matrix-tbody').innerHTML = (d.route_matrix||[]).map(r=>`<tr class="${r.hot?'highlight-row':''}"><td><div class="route-name">${esc(r.name)}</div><div class="route-sub">${esc(r.sub)}</div></td><td class="metric-mono">${esc(r.energy)}</td><td class="center">${harveyBall(r.safety)}</td><td class="center">${harveyBall(r.manufacturability)}</td><td class="center">${harveyBall(r.cost)}</td><td class="center">${harveyBall(r.compatibility)}</td><td><span class="pill-stage ${r.hot?'hot':''}">${esc(r.stage)}</span></td><td>${esc(r.players)}</td></tr>`).join('');
+      document.getElementById('harvey-legend').innerHTML = `<span style="font-weight:700;color:var(--ink);">哈维球图例：</span>`+[[4,'极强 / 成熟'],[3,'较强 / 良好'],[2,'中等 / 攻关中'],[1,'较弱 / 瓶颈']].map(([s,l])=>`<span class="legend-item">${harveyBall(s,14)}<span>${l}</span></span>`).join('');
+      document.getElementById('tech-stack-list').innerHTML = (d.tech_stack||[]).map(t=>`<div class="tech-row"><div><div class="tr-name">${esc(t.name)}</div><div class="tr-desc">${esc(t.desc)}</div>${t.bottleneck?`<span class="tr-bottleneck">${esc(t.bottleneck)}</span>`:''}</div><span class="trl-pill">${esc(t.trl)}</span></div>`).join('');
+      document.getElementById('geo-list').innerHTML = (d.regions||[]).map(g=>`<div class="geo-row"><div class="geo-top"><span class="geo-name">${esc(g.name)}</span><span class="geo-role">${esc(g.role)}</span></div><div class="geo-bar-wrap"><div class="geo-track"><div class="geo-fill" style="width:${g.share||0}%"></div></div><span class="geo-pct">${esc(g.share)}%</span></div><div class="geo-desc">${esc(g.desc)}</div></div>`).join('');
+      document.getElementById('motive-grid').innerHTML = (d.motives||[]).map((m,i)=>`<div class="motive-row"><div class="motive-no">0${i+1}</div><div><div class="motive-t">${esc(m.title)}</div><div class="motive-d">${esc(m.desc)}</div></div></div>`).join('');
+      const b = d.boundary || {};
+      document.getElementById('scope-in').innerHTML = (b.in_scope||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+      document.getElementById('scope-out').innerHTML = (b.out_of_scope||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+      document.getElementById('footer-date').textContent = meta.updated_at || '-';
+      document.getElementById('btn-json').addEventListener('click', ()=>{ const bl=new Blob([JSON.stringify(d,null,2)],{type:'application/json'}); const u=URL.createObjectURL(bl); const a=document.createElement('a'); a.href=u; a.download='T01_产业研究对象识别卡.json'; a.click(); URL.revokeObjectURL(u); });
+    })();
+  </script>
+</body>
+</html>

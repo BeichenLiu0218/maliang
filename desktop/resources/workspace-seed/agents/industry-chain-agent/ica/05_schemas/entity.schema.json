@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "entity_id",
+    "name",
+    "entity_type"
+  ],
+  "properties": {
+    "entity_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "entity_type": {
+      "enum": [
+        "industry",
+        "industry_segment",
+        "company",
+        "government",
+        "research_institute",
+        "university",
+        "association",
+        "park",
+        "product",
+        "technology",
+        "market",
+        "region",
+        "person",
+        "other"
+      ]
+    },
+    "country_or_region": {
+      "type": "string"
+    },
+    "website": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "version": {
+      "type": "integer"
+    }
+  }
+}

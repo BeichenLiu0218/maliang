@@ -1,0 +1,258 @@
+{
+  "version": "2.0.0",
+  "chain": "资本链",
+  "skills": [
+    {
+      "skill_id": "C01",
+      "name": "资本需求识别",
+      "description": "把企业战略、技术项目和产业布局拆解为资金需求、资金时点、资金用途与资金缺口。",
+      "path": "references/kit/skills/C01_skill/SKILL.md",
+      "group": "资金需求与机会",
+      "triggers": [
+        "资本需求识别",
+        "把企业战略、技术项目和产业布局拆解为资金需求、资"
+      ],
+      "dependencies": "可独立；战略规划/项目数据可提升精度",
+      "primary_output": "capital_need_model",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "C02",
+      "name": "政策与资金机会搜集",
+      "description": "发现政府资金、产业基金、专项计划、补贴、税收优惠、科研资助和其他政策资金机会。",
+      "path": "references/kit/skills/C02_skill/SKILL.md",
+      "group": "资金需求与机会",
+      "triggers": [
+        "政策与资金机会搜集",
+        "发现政府资金、产业基金、专项计划、补贴、税收优惠"
+      ],
+      "dependencies": "C13搜集层或用户提供政策文件",
+      "primary_output": "funding_opportunities",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "C03",
+      "name": "投资标的发现",
+      "description": "围绕战略主题、产业节点或技术方向发现潜在投资、并购、合资和生态合作标的。",
+      "path": "references/kit/skills/C03_skill/SKILL.md",
+      "group": "标的发现与评价",
+      "triggers": [
+        "投资标的发现",
+        "围绕战略主题、产业节点或技术方向发现潜在投资、并"
+      ],
+      "dependencies": "C13/C14/C16及产业链主体信息",
+      "primary_output": "investment_target_shortlist",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "C04",
+      "name": "投资标的尽职调查",
+      "description": "对候选企业/项目开展商业、技术、财务、法务、治理、知识产权和运营风险核查。",
+      "path": "references/kit/skills/C04_skill/SKILL.md",
+      "group": "标的发现与评价",
+      "triggers": [
+        "投资标的尽职调查",
+        "对候选企业/项目开展商业、技术、财务、法务、治理"
+      ],
+      "dependencies": "C03标的发现；需合法授权的数据室或公开资料",
+      "primary_output": "due_diligence_findings",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "C05",
+      "name": "技术与项目价值评估",
+      "description": "评估技术、项目、知识产权和商业化资产的价值基础、价值驱动与估值区间。",
+      "path": "references/kit/skills/C05_skill/SKILL.md",
+      "group": "标的发现与评价",
+      "triggers": [
+        "技术与项目价值评估",
+        "评估技术、项目、知识产权和商业化资产的价值基础、"
+      ],
+      "dependencies": "C04尽调事实及可验证的现金流/可比数据",
+      "primary_output": "asset_valuation_analysis",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "C06",
+      "name": "投资可行性分析",
+      "description": "评估项目/交易的资金投入、未来现金流、回报、风险与战略价值是否满足约束。",
+      "path": "references/kit/skills/C06_skill/SKILL.md",
+      "group": "标的发现与评价",
+      "triggers": [
+        "投资可行性分析",
+        "评估项目/交易的资金投入、未来现金流、回报、风险"
+      ],
+      "dependencies": "C04/C05及财务预测输入",
+      "primary_output": "investment_feasibility_model",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "C07",
+      "name": "融资工具与资金匹配",
+      "description": "根据资金用途、项目阶段、期限、风险、控制权和偿付能力匹配融资工具。",
+      "path": "references/kit/skills/C07_skill/SKILL.md",
+      "group": "融资结构与组合",
+      "triggers": [
+        "融资工具与资金匹配",
+        "根据资金用途、项目阶段、期限、风险、控制权和偿付"
+      ],
+      "dependencies": "C01需求模型；C02资金机会",
+      "primary_output": "financing_options",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "C08",
+      "name": "投资组合配置",
+      "description": "在资金预算、风险容忍、行业相关性和战略约束下配置投资组合。",
+      "path": "references/kit/skills/C08_skill/SKILL.md",
+      "group": "融资结构与组合",
+      "triggers": [
+        "投资组合配置",
+        "在资金预算、风险容忍、行业相关性和战略约束下配置"
+      ],
+      "dependencies": "C05/C06及可比风险回报数据",
+      "primary_output": "capital_portfolio",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "C09",
+      "name": "投资风险监测",
+      "description": "持续识别被投企业、项目和基金的财务、市场、技术、治理、合规与执行风险信号。",
+      "path": "references/kit/skills/C09_skill/SKILL.md",
+      "group": "跟踪与回报",
+      "triggers": [
+        "投资风险监测",
+        "持续识别被投企业、项目和基金的财务、市场、技术、"
+      ],
+      "dependencies": "C03/C04/C10；持续监测需有效数据源",
+      "primary_output": "investment_risk_dashboard",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "C10",
+      "name": "投资里程碑跟踪",
+      "description": "跟踪投资审批、签约、交割、资金拨付、项目建设、经营目标和退出节点。",
+      "path": "references/kit/skills/C10_skill/SKILL.md",
+      "group": "跟踪与回报",
+      "triggers": [
+        "投资里程碑跟踪",
+        "跟踪投资审批、签约、交割、资金拨付、项目建设、经"
+      ],
+      "dependencies": "正式里程碑计划或项目记录",
+      "primary_output": "investment_milestone_tracker",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "C11",
+      "name": "资本回报评价",
+      "description": "评价已实现和未实现回报，形成投后复盘、退出判断和经验反馈。",
+      "path": "references/kit/skills/C11_skill/SKILL.md",
+      "group": "跟踪与回报",
+      "triggers": [
+        "资本回报评价",
+        "评价已实现和未实现回报，形成投后复盘、退出判断和"
+      ],
+      "dependencies": "C10及可信现金流记录",
+      "primary_output": "capital_return_assessment",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "C12",
+      "name": "资本战略与配置规划",
+      "description": "将企业战略转化为资本配置方向、投资组合、资金节奏、治理机制和退出策略。",
+      "path": "references/kit/skills/C12_skill/SKILL.md",
+      "group": "决策规划",
+      "triggers": [
+        "资本战略与配置规划",
+        "将企业战略转化为资本配置方向、投资组合、资金节奏"
+      ],
+      "dependencies": "C01-C11相关分析；需要企业授权战略和资本约束",
+      "primary_output": "capital_strategy_roadmap",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "C13",
+      "name": "资本情报搜集",
+      "description": "系统搜集融资、投资、基金设立、并购、上市、退出、资金政策和资本市场变化信息。",
+      "path": "references/kit/skills/C13_skill/SKILL.md",
+      "group": "资本情报",
+      "triggers": [
+        "资本情报搜集",
+        "系统搜集融资、投资、基金设立、并购、上市、退出、"
+      ],
+      "dependencies": "无硬前置；为C14-C18提供数据",
+      "primary_output": "capital_source_coverage",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "C14",
+      "name": "资本事件识别",
+      "description": "识别融资、股权投资、并购重组、基金设立、上市、定增、债券、退出和违约等事件。",
+      "path": "references/kit/skills/C14_skill/SKILL.md",
+      "group": "资本情报",
+      "triggers": [
+        "资本事件识别",
+        "识别融资、股权投资、并购重组、基金设立、上市、定"
+      ],
+      "dependencies": "C13或用户提供公告",
+      "primary_output": "capital_events",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "C15",
+      "name": "融资与投资信息抽取及证据核验",
+      "description": "对融资公告、基金文件、年报、上市披露和投资新闻抽取字段并逐项核验证据。",
+      "path": "references/kit/skills/C15_skill/SKILL.md",
+      "group": "资本情报",
+      "triggers": [
+        "融资与投资信息抽取及证据核验",
+        "对融资公告、基金文件、年报、上市披露和投资新闻抽"
+      ],
+      "dependencies": "C13/C14或财务披露文件",
+      "primary_output": "verified_capital_records",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "C16",
+      "name": "投资机构与资本主体画像",
+      "description": "构建投资机构、产业基金、政府基金、银行、战略投资者及融资企业的资本能力与关系画像。",
+      "path": "references/kit/skills/C16_skill/SKILL.md",
+      "group": "资本情报",
+      "triggers": [
+        "投资机构与资本主体画像",
+        "构建投资机构、产业基金、政府基金、银行、战略投资"
+      ],
+      "dependencies": "C13-C15；也可接收已知机构清单",
+      "primary_output": "capital_actor_profiles",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "C17",
+      "name": "资本流向与投资热点分析",
+      "description": "分析资本在技术赛道、产业环节、地域、融资阶段和投资机构之间的迁移趋势。",
+      "path": "references/kit/skills/C17_skill/SKILL.md",
+      "group": "资本研判",
+      "triggers": [
+        "资本流向与投资热点分析",
+        "分析资本在技术赛道、产业环节、地域、融资阶段和投"
+      ],
+      "dependencies": "C14/C15/C16；需足够事件样本",
+      "primary_output": "capital_flow_and_hotspots",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "C18",
+      "name": "企业上市与资本市场机会识别",
+      "description": "追踪IPO、再融资、并购重组、产业整合和退出窗口，识别资本市场相关机会与风险。",
+      "path": "references/kit/skills/C18_skill/SKILL.md",
+      "group": "资本研判",
+      "triggers": [
+        "企业上市与资本市场机会识别",
+        "追踪IPO、再融资、并购重组、产业整合和退出窗口"
+      ],
+      "dependencies": "C13-C16和公开监管披露",
+      "primary_output": "capital_market_opportunities",
+      "status": "specification_ready"
+    }
+  ]
+}

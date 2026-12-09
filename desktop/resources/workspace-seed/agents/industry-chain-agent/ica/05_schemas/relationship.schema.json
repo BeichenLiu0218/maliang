@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "relationship_id",
+    "source_entity_id",
+    "target_entity_id",
+    "relationship_type",
+    "evidence_ids"
+  ],
+  "properties": {
+    "relationship_id": {
+      "type": "string"
+    },
+    "source_entity_id": {
+      "type": "string"
+    },
+    "target_entity_id": {
+      "type": "string"
+    },
+    "relationship_type": {
+      "enum": [
+        "upstream_downstream",
+        "supplier",
+        "customer",
+        "competitor",
+        "cooperation",
+        "investment",
+        "holding",
+        "joint_venture",
+        "research",
+        "policy_impact",
+        "product_of",
+        "technology_of",
+        "located_in",
+        "other"
+      ]
+    },
+    "valid_from": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "valid_to": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "unknown"
+      ]
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

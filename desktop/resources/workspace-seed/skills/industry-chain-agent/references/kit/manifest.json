@@ -1,0 +1,292 @@
+{
+  "project": "ChangAn 产业链 Agent",
+  "chain": "产业链",
+  "version": "2.0.0",
+  "status": "specification_ready",
+  "skill_count": 20,
+  "skills": [
+    {
+      "skill_id": "P01",
+      "name": "产业情报搜集",
+      "description": "围绕产业主题建立可审计的多源发现过程，发现产业结构、企业、供需、政策、资本、技术和风险信号。",
+      "path": "references/kit/skills/P01_skill/SKILL.md",
+      "group": "信息感知",
+      "triggers": [
+        "产业情报搜集",
+        "围绕产业主题建立可审计的多源发现过程，发现产业结"
+      ],
+      "dependencies": "无硬前置；为P02-P20提供原始情报和覆盖记录",
+      "primary_output": "source_coverage_audit",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "P02",
+      "name": "产业事件识别",
+      "description": "从公告、新闻、招投标、项目公示、政策、停产扩产和合作信息中识别产业事件并形成可追踪时间线。",
+      "path": "references/kit/skills/P02_skill/SKILL.md",
+      "group": "信息感知",
+      "triggers": [
+        "产业事件识别",
+        "从公告、新闻、招投标、项目公示、政策、停产扩产和"
+      ],
+      "dependencies": "P01或用户提供的原始记录；可独立处理小批量资料",
+      "primary_output": "industry_events",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "P03",
+      "name": "产业文档解析",
+      "description": "解析产业研究报告、企业年报、招股书、环评、项目备案、招投标文件、标准和政策文件。",
+      "path": "references/kit/skills/P03_skill/SKILL.md",
+      "group": "信息感知",
+      "triggers": [
+        "产业文档解析",
+        "解析产业研究报告、企业年报、招股书、环评、项目备"
+      ],
+      "dependencies": "用户文件或P01采集记录",
+      "primary_output": "parsed_industry_documents",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "P04",
+      "name": "产业信息抽取",
+      "description": "将非结构化产业信息转化为产业、企业、产品、产能、客户、供应商、项目和关系记录。",
+      "path": "references/kit/skills/P04_skill/SKILL.md",
+      "group": "信息感知",
+      "triggers": [
+        "产业信息抽取",
+        "将非结构化产业信息转化为产业、企业、产品、产能、"
+      ],
+      "dependencies": "P03或结构化外部数据",
+      "primary_output": "industry_records",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "P05",
+      "name": "产业证据核验",
+      "description": "核验产业事实、企业关系、产能数据、市场规模和项目状态，处理来源冲突并评估证据强度。",
+      "path": "references/kit/skills/P05_skill/SKILL.md",
+      "group": "信息感知",
+      "triggers": [
+        "产业证据核验",
+        "核验产业事实、企业关系、产能数据、市场规模和项目"
+      ],
+      "dependencies": "P01-P04或用户提供的事实主张",
+      "primary_output": "verified_industry_claims",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "P06",
+      "name": "产业边界与分类识别",
+      "description": "界定产业研究对象、统计口径和产业分类边界，防止把技术、产品、市场和产业环节混为一谈。",
+      "path": "references/kit/skills/P06_skill/SKILL.md",
+      "group": "产业认知",
+      "triggers": [
+        "产业边界与分类识别",
+        "界定产业研究对象、统计口径和产业分类边界，防止把"
+      ],
+      "dependencies": "可独立；P01提供资料有助于校准",
+      "primary_output": "industry_scope_and_taxonomy",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "P07",
+      "name": "产业链结构拆解",
+      "description": "将产业拆为层级环节，识别原材料、零部件、设备、工艺、系统集成、渠道和终端应用的投入产出关系。",
+      "path": "references/kit/skills/P07_skill/SKILL.md",
+      "group": "产业认知",
+      "triggers": [
+        "产业链结构拆解",
+        "将产业拆为层级环节，识别原材料、零部件、设备、工"
+      ],
+      "dependencies": "P06定义产业边界",
+      "primary_output": "industry_chain_map",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "P08",
+      "name": "产业主体识别与画像",
+      "description": "发现并建立企业、供应商、客户、研究机构、平台、协会及关键项目的可追溯画像。",
+      "path": "references/kit/skills/P08_skill/SKILL.md",
+      "group": "产业认知",
+      "triggers": [
+        "产业主体识别与画像",
+        "发现并建立企业、供应商、客户、研究机构、平台、协"
+      ],
+      "dependencies": "P01/P04；也可接收用户企业清单",
+      "primary_output": "industry_entity_profiles",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "P09",
+      "name": "产业关系与生态网络分析",
+      "description": "识别企业间的供货、采购、代工、授权、合资、投资、研发合作、竞争和替代关系。",
+      "path": "references/kit/skills/P09_skill/SKILL.md",
+      "group": "产业认知",
+      "triggers": [
+        "产业关系与生态网络分析",
+        "识别企业间的供货、采购、代工、授权、合资、投资、"
+      ],
+      "dependencies": "P08实体画像；P07提供产业节点可定位关系",
+      "primary_output": "industry_relationship_graph",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "P10",
+      "name": "产业发展阶段识别",
+      "description": "判断细分产业或产业环节处于萌芽、成长、扩张、成熟、整合或衰退阶段，并识别阶段迁移信号。",
+      "path": "references/kit/skills/P10_skill/SKILL.md",
+      "group": "产业研判",
+      "triggers": [
+        "产业发展阶段识别",
+        "判断细分产业或产业环节处于萌芽、成长、扩张、成熟"
+      ],
+      "dependencies": "P06/P11/P12；缺数据时可定性判断",
+      "primary_output": "industry_lifecycle_assessment",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "P11",
+      "name": "产业化条件与市场空间评价",
+      "description": "评估技术或产品进入规模化产业应用的条件，并估算可服务市场空间与商业化窗口。",
+      "path": "references/kit/skills/P11_skill/SKILL.md",
+      "group": "产业研判",
+      "triggers": [
+        "产业化条件与市场空间评价",
+        "评估技术或产品进入规模化产业应用的条件，并估算可"
+      ],
+      "dependencies": "P07/P08和技术证据；可与创新链成熟度结果衔接",
+      "primary_output": "industrialization_readiness_and_market",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "P12",
+      "name": "产业供需与产能分析",
+      "description": "分析市场需求、有效产能、产量、利用率、交付周期、库存和结构性供需缺口。",
+      "path": "references/kit/skills/P12_skill/SKILL.md",
+      "group": "产业研判",
+      "triggers": [
+        "产业供需与产能分析",
+        "分析市场需求、有效产能、产量、利用率、交付周期、"
+      ],
+      "dependencies": "P04/P05/P08；需可比口径数据",
+      "primary_output": "supply_demand_balance",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "P13",
+      "name": "产业趋势与机会识别",
+      "description": "识别产业结构、技术替代、需求变化、供给重构和政策变化带来的中长期机会。",
+      "path": "references/kit/skills/P13_skill/SKILL.md",
+      "group": "产业研判",
+      "triggers": [
+        "产业趋势与机会识别",
+        "识别产业结构、技术替代、需求变化、供给重构和政策"
+      ],
+      "dependencies": "P02/P05/P10-P12/P18",
+      "primary_output": "industry_trend_opportunities",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "P14",
+      "name": "产业竞争格局分析",
+      "description": "识别市场参与者、竞争位置、份额变化、竞争策略和产业集中程度。",
+      "path": "references/kit/skills/P14_skill/SKILL.md",
+      "group": "产业研判",
+      "triggers": [
+        "产业竞争格局分析",
+        "识别市场参与者、竞争位置、份额变化、竞争策略和产"
+      ],
+      "dependencies": "P06/P08/P12",
+      "primary_output": "industry_competition_assessment",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "P15",
+      "name": "产业价值链与利润分布分析",
+      "description": "分析产业不同环节的成本、毛利、价值创造和利润池迁移，识别价值捕获位置。",
+      "path": "references/kit/skills/P15_skill/SKILL.md",
+      "group": "产业研判",
+      "triggers": [
+        "产业价值链与利润分布分析",
+        "分析产业不同环节的成本、毛利、价值创造和利润池迁"
+      ],
+      "dependencies": "P07/P08/P05",
+      "primary_output": "value_profit_pool_analysis",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "P16",
+      "name": "产业进入壁垒与能力要求评价",
+      "description": "评价进入某产业环节所需的技术、资本、资质、客户认证、规模、渠道和生态条件。",
+      "path": "references/kit/skills/P16_skill/SKILL.md",
+      "group": "产业研判",
+      "triggers": [
+        "产业进入壁垒与能力要求评价",
+        "评价进入某产业环节所需的技术、资本、资质、客户认"
+      ],
+      "dependencies": "P06/P08/P11/P18",
+      "primary_output": "entry_barrier_assessment",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "P17",
+      "name": "产业风险与脆弱性分析",
+      "description": "识别供应中断、地缘、质量、单点依赖、价格波动、合规和技术替代风险。",
+      "path": "references/kit/skills/P17_skill/SKILL.md",
+      "group": "风险与竞争",
+      "triggers": [
+        "产业风险与脆弱性分析",
+        "识别供应中断、地缘、质量、单点依赖、价格波动、合"
+      ],
+      "dependencies": "P07-P09/P12；内部采购/BOM权限数据可显著提高准确性",
+      "primary_output": "industry_risk_register",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "P18",
+      "name": "产业政策与外部环境分析",
+      "description": "分析产业政策、标准法规、贸易规则、地缘和宏观环境对产业参与者与布局的影响。",
+      "path": "references/kit/skills/P18_skill/SKILL.md",
+      "group": "风险与竞争",
+      "triggers": [
+        "产业政策与外部环境分析",
+        "分析产业政策、标准法规、贸易规则、地缘和宏观环境"
+      ],
+      "dependencies": "P01/P03/P05",
+      "primary_output": "policy_environment_assessment",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "P19",
+      "name": "产业布局机会评价",
+      "description": "评价产业环节在战略相关性、市场空间、能力基础、投资强度、风险和进入时间上的优先级。",
+      "path": "references/kit/skills/P19_skill/SKILL.md",
+      "group": "决策规划",
+      "triggers": [
+        "产业布局机会评价",
+        "评价产业环节在战略相关性、市场空间、能力基础、投"
+      ],
+      "dependencies": "P10-P18及企业授权内部能力/预算数据",
+      "primary_output": "industry_layout_opportunity_ranking",
+      "status": "specification_ready"
+    },
+    {
+      "skill_id": "P20",
+      "name": "产业生态协同与布局规划",
+      "description": "将产业机会转化为自主建设、合作、投资、并购、采购和生态协同的组合路线图。",
+      "path": "references/kit/skills/P20_skill/SKILL.md",
+      "group": "决策规划",
+      "triggers": [
+        "产业生态协同与布局规划",
+        "将产业机会转化为自主建设、合作、投资、并购、采购"
+      ],
+      "dependencies": "P10-P19；需要企业战略与资源约束授权输入",
+      "primary_output": "industry_ecosystem_roadmap",
+      "status": "specification_ready"
+    }
+  ],
+  "default_report_format": "self_contained_html",
+  "target_environment": "platform_neutral",
+  "legacy_v1_migration": "references/kit/compatibility/LEGACY_V1_MAPPING.md"
+}

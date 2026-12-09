@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "人才画像抽取输出",
+  "type": "object",
+  "required": [
+    "task_id",
+    "skill_id",
+    "status",
+    "findings",
+    "evidence",
+    "data_gaps",
+    "human_review_required"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "skill_id": {
+      "type": "string",
+      "const": "talent_profile_extraction"
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "partial",
+        "blocked",
+        "failed"
+      ]
+    },
+    "scope": {
+      "type": "object"
+    },
+    "as_of": {
+      "type": "string"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "statement",
+          "type"
+        ],
+        "properties": {
+          "statement": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "fact",
+              "analysis",
+              "inference",
+              "scenario"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "priority": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "evidence_id",
+          "source",
+          "claim_supported"
+        ],
+        "properties": {
+          "evidence_id": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retrieved_at": {
+            "type": "string"
+          },
+          "url_or_record_id": {
+            "type": "string"
+          },
+          "claim_supported": {
+            "type": "string"
+          },
+          "quality": {
+            "enum": [
+              "high",
+              "medium",
+              "low",
+              "unverified"
+            ]
+          }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "data_gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "human_review_required": {
+      "type": "boolean"
+    },
+    "execution_log": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "skill_version": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

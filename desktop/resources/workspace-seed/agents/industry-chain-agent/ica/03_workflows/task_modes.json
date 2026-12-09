@@ -1,0 +1,9 @@
+{
+  "modes": {
+    "single_query": {"description":"单项查询","minimum_skills":["S01","S07","S20"]},
+    "single_domain": {"description":"政策、产业或竞争单端研究","minimum_skills":["S01","S02","S03","S04","S07","S20"]},
+    "topic_study": {"description":"围绕特定技术、产品、区域或企业开展专题研究","minimum_skills":["S01","S02","S03","S04","S07","S18","S19","S20"]},
+    "full_industry_study": {"description":"完整产业研究","minimum_skills":["S01","S02","S03","S04","S05","S06","S07","S08","S09","S10","S11","S12","S13","S14","S15","S16","S17","S18","S19","S20"]},
+    "monitoring": {"description":"产业动态监测","minimum_skills":["S01","S04","S05","S06","S07","S19","S20"]}
+  }
+}

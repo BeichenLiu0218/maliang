@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S22 技术布局规划 Input",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_id": {
+      "const": "technology_portfolio_planning"
+    },
+    "skill_version": {
+      "const": "2.0.0"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "strategic_value_assessment": {
+          "type": "string"
+        },
+        "capability_profile": {
+          "type": "string"
+        },
+        "gap_diagnosis": {
+          "type": "string"
+        },
+        "technology_roadmaps": {
+          "type": "string"
+        },
+        "resource_constraints": {
+          "type": "string"
+        },
+        "planning_horizon": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "strategic_value_assessment",
+        "capability_profile",
+        "gap_diagnosis",
+        "technology_roadmaps",
+        "resource_constraints",
+        "planning_horizon"
+      ],
+      "additionalProperties": true
+    },
+    "upstream_outputs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "task_id",
+    "skill_id",
+    "skill_version",
+    "parameters"
+  ]
+}

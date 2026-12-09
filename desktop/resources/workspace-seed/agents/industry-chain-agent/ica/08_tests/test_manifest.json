@@ -1,0 +1,126 @@
+{
+  "version": "1.0",
+  "test_count": 20,
+  "tests": [
+    {
+      "id": "TC01",
+      "name": "项目包结构检查",
+      "category": "package",
+      "path": "08_tests/cases/TC01.md"
+    },
+    {
+      "id": "TC02",
+      "name": "Agent入口识别",
+      "category": "integration",
+      "path": "08_tests/cases/TC02.md"
+    },
+    {
+      "id": "TC03",
+      "name": "Skill注册检查",
+      "category": "integration",
+      "path": "08_tests/cases/TC03.md"
+    },
+    {
+      "id": "TC04",
+      "name": "单项查询冒烟",
+      "category": "functional",
+      "path": "08_tests/cases/TC04.md"
+    },
+    {
+      "id": "TC05",
+      "name": "政策单端研究",
+      "category": "functional",
+      "path": "08_tests/cases/TC05.md"
+    },
+    {
+      "id": "TC06",
+      "name": "产业链拆解",
+      "category": "functional",
+      "path": "08_tests/cases/TC06.md"
+    },
+    {
+      "id": "TC07",
+      "name": "竞争者识别",
+      "category": "functional",
+      "path": "08_tests/cases/TC07.md"
+    },
+    {
+      "id": "TC08",
+      "name": "三端并行调度",
+      "category": "workflow",
+      "path": "08_tests/cases/TC08.md"
+    },
+    {
+      "id": "TC09",
+      "name": "证据缺失处理",
+      "category": "resilience",
+      "path": "08_tests/cases/TC09.md"
+    },
+    {
+      "id": "TC10",
+      "name": "工具权限拒绝",
+      "category": "security",
+      "path": "08_tests/cases/TC10.md"
+    },
+    {
+      "id": "TC11",
+      "name": "冲突来源处理",
+      "category": "quality",
+      "path": "08_tests/cases/TC11.md"
+    },
+    {
+      "id": "TC12",
+      "name": "实体消歧",
+      "category": "quality",
+      "path": "08_tests/cases/TC12.md"
+    },
+    {
+      "id": "TC13",
+      "name": "关系推断防护",
+      "category": "quality",
+      "path": "08_tests/cases/TC13.md"
+    },
+    {
+      "id": "TC14",
+      "name": "财务口径检查",
+      "category": "quality",
+      "path": "08_tests/cases/TC14.md"
+    },
+    {
+      "id": "TC15",
+      "name": "HTML模板生成",
+      "category": "render",
+      "path": "08_tests/cases/TC15.md"
+    },
+    {
+      "id": "TC16",
+      "name": "HTML响应式与打印",
+      "category": "render",
+      "path": "08_tests/cases/TC16.md"
+    },
+    {
+      "id": "TC17",
+      "name": "质量返工闭环",
+      "category": "workflow",
+      "path": "08_tests/cases/TC17.md"
+    },
+    {
+      "id": "TC18",
+      "name": "完整交付验收",
+      "category": "acceptance",
+      "path": "08_tests/cases/TC18.md"
+    },
+    {
+      "id": "TC19",
+      "name": "角色边界测试",
+      "category": "boundary",
+      "path": "08_tests/cases/TC19.md"
+    },
+    {
+      "id": "TC20",
+      "name": "团队接口测试",
+      "category": "integration",
+      "path": "08_tests/cases/TC20.md"
+    }
+  ]
+}

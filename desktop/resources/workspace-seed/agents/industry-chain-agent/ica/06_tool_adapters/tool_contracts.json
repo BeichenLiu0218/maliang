@@ -1,0 +1,20 @@
+{
+  "contract_version": "1.0",
+  "note": "These are logical capabilities. Map each capability to tools exposed by the host Harness; names below are canonical identifiers, not assumed native tool names.",
+  "capabilities": [
+    {"id":"web_search","required_for":["S04","S07"],"input":{"query":"string","time_range":"string|null","domains":"array|null"},"output":{"results":"array"},"fallback":"mark coverage gap"},
+    {"id":"web_open","required_for":["S07","S08","S09","S15"],"input":{"url":"string"},"output":{"content":"string","metadata":"object"},"fallback":"use accessible source or mark source unavailable"},
+    {"id":"workspace_read","required_for":["S19","S20"],"input":{"path":"string"},"output":{"content":"string"},"fallback":"blocked if source artifact is required"},
+    {"id":"workspace_write","required_for":["S19","S20"],"input":{"path":"string","content":"string"},"output":{"path":"string","success":"boolean"},"fallback":"return content inline and mark artifact generation blocked"},
+    {"id":"html_render_or_write","required_for":["S19","S20"],"input":{"template_id":"string","data":"object","output_path":"string"},"output":{"artifact_path":"string","validation":"object"},"fallback":"generate HTML source if file write available"},
+    {"id":"structured_data_store","required_for":["S19"],"optional":true,"input":{"dataset":"string","records":"array"},"output":{"record_count":"integer"},"fallback":"persist JSON/CSV files in workspace"},
+    {"id":"clock","required_for":["S04","S06","S20"],"optional":true,"input":{},"output":{"current_datetime":"ISO-8601"},"fallback":"ask host for date or explicitly state assumed date"}
+  ],
+  "permission_principles": [
+    "Use least privilege.",
+    "Read only within project workspace unless user authorizes otherwise.",
+    "Do not execute arbitrary shell commands unless explicitly enabled by host and user.",
+    "External network access must follow host policy.",
+    "Never write secrets or API keys into project files."
+  ]
+}

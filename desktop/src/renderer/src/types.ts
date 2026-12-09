@@ -761,6 +761,8 @@ export interface ModelProvider {
   api_base?: string
   api_base_default?: string
   api_base_placeholder?: string
+  /** User-configured rate limit in requests/min; undefined = unlimited. */
+  rate_limit_rpm?: number | null
   // The model catalog is an OVERLAY on the presets, not a replacement:
   // - `catalog` is the user's raw overrides (edited/added entries),
   // - `hidden` is the preset names the user removed (tombstones),

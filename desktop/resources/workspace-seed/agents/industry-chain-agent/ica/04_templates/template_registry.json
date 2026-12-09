@@ -1,0 +1,390 @@
+{
+  "version": "7.0",
+  "paradigm": "LIVING_GENERATIVE_REFERENCE",
+  "default_format": "HTML5_SELF_CONTAINED_LIVING_DOSSIER",
+  "design_system_guide": "04_templates/DESIGN_SYSTEM_LIVING_GUIDE.md",
+  "taxonomy_seed": "05_schemas/industry_taxonomy_L0_L1_L2.json",
+  "architecture_summary": "三层金字塔活模板体系：L1全域多级组合(ICA_PORTFOLIO) -> L2单链机会深潜(ICA_FINAL) -> L3 40套原子专项(T01-T40)。全部模板均为AI仿写参考蓝图，绝非死板JSON填空表单。",
+  "templates": [
+    {
+      "id": "ICA_PORTFOLIO",
+      "tier": "L1_PORTFOLIO_MASTER",
+      "name": "全域多级产业链机会发现与组合总模板",
+      "category": "全域组合总纲",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE",
+      "html_path": "04_templates/html/ICA_PORTFOLIO.html",
+      "spec_path": "04_templates/specs/ICA_PORTFOLIO.md",
+      "serves_four_chain_fusion": true
+    },
+    {
+      "id": "ICA_FINAL",
+      "tier": "L2_SINGLE_CHAIN_MASTER",
+      "name": "单产业链机会发现全景总模板",
+      "category": "单链机会总纲",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE",
+      "html_path": "04_templates/html/ICA_FINAL.html",
+      "spec_path": "04_templates/specs/ICA_FINAL.md",
+      "serves_four_chain_fusion": true
+    },
+    {
+      "id": "T01",
+      "name": "产业研究对象识别卡",
+      "category": "立项",
+      "html_path": "04_templates/html/T01.html",
+      "spec_path": "04_templates/specs/T01.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T02",
+      "name": "产业研究边界说明书",
+      "category": "立项",
+      "html_path": "04_templates/html/T02.html",
+      "spec_path": "04_templates/specs/T02.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T03",
+      "name": "产业研究任务立项书",
+      "category": "立项",
+      "html_path": "04_templates/html/T03.html",
+      "spec_path": "04_templates/specs/T03.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T04",
+      "name": "全球产业情报搜集计划",
+      "category": "情报",
+      "html_path": "04_templates/html/T04.html",
+      "spec_path": "04_templates/specs/T04.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T05",
+      "name": "全球产业主体发现图谱",
+      "category": "情报",
+      "html_path": "04_templates/html/T05.html",
+      "spec_path": "04_templates/specs/T05.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T06",
+      "name": "产业事件时间轴",
+      "category": "情报",
+      "html_path": "04_templates/html/T06.html",
+      "spec_path": "04_templates/specs/T06.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T07",
+      "name": "产业证据中心与覆盖审计",
+      "category": "情报",
+      "html_path": "04_templates/html/T07.html",
+      "spec_path": "04_templates/specs/T07.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T08",
+      "name": "政策产业名录",
+      "category": "政策",
+      "html_path": "04_templates/html/T08.html",
+      "spec_path": "04_templates/specs/T08.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T09",
+      "name": "政策基础档案",
+      "category": "政策",
+      "html_path": "04_templates/html/T09.html",
+      "spec_path": "04_templates/specs/T09.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T10",
+      "name": "政策核心内容解析",
+      "category": "政策",
+      "html_path": "04_templates/html/T10.html",
+      "spec_path": "04_templates/specs/T10.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T11",
+      "name": "政策影响分析及关联图谱",
+      "category": "政策",
+      "html_path": "04_templates/html/T11.html",
+      "spec_path": "04_templates/specs/T11.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T12",
+      "name": "产业链结构图谱",
+      "category": "产业",
+      "html_path": "04_templates/html/T12.html",
+      "spec_path": "04_templates/specs/T12.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T13",
+      "name": "产业发展现状分析",
+      "category": "产业",
+      "html_path": "04_templates/html/T13.html",
+      "spec_path": "04_templates/specs/T13.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T14",
+      "name": "产业主体信息卡",
+      "category": "产业",
+      "html_path": "04_templates/html/T14.html",
+      "spec_path": "04_templates/specs/T14.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T15",
+      "name": "科研资源与创新平台图谱",
+      "category": "产业",
+      "html_path": "04_templates/html/T15.html",
+      "spec_path": "04_templates/specs/T15.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T16",
+      "name": "产业壁垒清单",
+      "category": "产业",
+      "html_path": "04_templates/html/T16.html",
+      "spec_path": "04_templates/specs/T16.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T17",
+      "name": "产业壁垒事实与成因分析",
+      "category": "产业",
+      "html_path": "04_templates/html/T17.html",
+      "spec_path": "04_templates/specs/T17.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T18",
+      "name": "产业壁垒数据看板",
+      "category": "产业",
+      "html_path": "04_templates/html/T18.html",
+      "spec_path": "04_templates/specs/T18.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T19",
+      "name": "产业壁垒突破案例",
+      "category": "产业",
+      "html_path": "04_templates/html/T19.html",
+      "spec_path": "04_templates/specs/T19.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T20",
+      "name": "产业核心信息卡",
+      "category": "产业",
+      "html_path": "04_templates/html/T20.html",
+      "spec_path": "04_templates/specs/T20.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T21",
+      "name": "竞争者识别与分层图谱",
+      "category": "竞争",
+      "html_path": "04_templates/html/T21.html",
+      "spec_path": "04_templates/specs/T21.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T22",
+      "name": "竞争对手战略全景",
+      "category": "竞争",
+      "html_path": "04_templates/html/T22.html",
+      "spec_path": "04_templates/specs/T22.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T23",
+      "name": "竞争对手产品布局图谱",
+      "category": "竞争",
+      "html_path": "04_templates/html/T23.html",
+      "spec_path": "04_templates/specs/T23.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T24",
+      "name": "竞争对手产业布局图谱",
+      "category": "竞争",
+      "html_path": "04_templates/html/T24.html",
+      "spec_path": "04_templates/specs/T24.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T25",
+      "name": "竞争对手合资合作图谱",
+      "category": "竞争",
+      "html_path": "04_templates/html/T25.html",
+      "spec_path": "04_templates/specs/T25.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T26",
+      "name": "竞争对手技术研发图谱",
+      "category": "竞争",
+      "html_path": "04_templates/html/T26.html",
+      "spec_path": "04_templates/specs/T26.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T27",
+      "name": "竞争对手经营财务分析",
+      "category": "竞争",
+      "html_path": "04_templates/html/T27.html",
+      "spec_path": "04_templates/specs/T27.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T28",
+      "name": "竞争对手全球化布局地图",
+      "category": "竞争",
+      "html_path": "04_templates/html/T28.html",
+      "spec_path": "04_templates/specs/T28.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T29",
+      "name": "政策产业竞争三端关联图",
+      "category": "融合",
+      "html_path": "04_templates/html/T29.html",
+      "spec_path": "04_templates/specs/T29.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T30",
+      "name": "产业关键变量分析",
+      "category": "融合",
+      "html_path": "04_templates/html/T30.html",
+      "spec_path": "04_templates/specs/T30.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T31",
+      "name": "产业机会风险地图",
+      "category": "融合",
+      "html_path": "04_templates/html/T31.html",
+      "spec_path": "04_templates/specs/T31.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T32",
+      "name": "产业综合研判报告",
+      "category": "融合",
+      "html_path": "04_templates/html/T32.html",
+      "spec_path": "04_templates/specs/T32.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T33",
+      "name": "产业实体数据库",
+      "category": "知识资产",
+      "html_path": "04_templates/html/T33.html",
+      "spec_path": "04_templates/specs/T33.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T34",
+      "name": "产业关系网络数据库",
+      "category": "知识资产",
+      "html_path": "04_templates/html/T34.html",
+      "spec_path": "04_templates/specs/T34.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T35",
+      "name": "产业事件与指标中心",
+      "category": "知识资产",
+      "html_path": "04_templates/html/T35.html",
+      "spec_path": "04_templates/specs/T35.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T36",
+      "name": "产业研究成果中心",
+      "category": "知识资产",
+      "html_path": "04_templates/html/T36.html",
+      "spec_path": "04_templates/specs/T36.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T37",
+      "name": "产业情报质量验收报告",
+      "category": "QA",
+      "html_path": "04_templates/html/T37.html",
+      "spec_path": "04_templates/specs/T37.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T38",
+      "name": "产业研究完整性验收",
+      "category": "QA",
+      "html_path": "04_templates/html/T38.html",
+      "spec_path": "04_templates/specs/T38.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T39",
+      "name": "HTML可视化质量报告",
+      "category": "QA",
+      "html_path": "04_templates/html/T39.html",
+      "spec_path": "04_templates/specs/T39.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    },
+    {
+      "id": "T40",
+      "name": "产业研究最终交付包",
+      "category": "交付",
+      "html_path": "04_templates/html/T40.html",
+      "spec_path": "04_templates/specs/T40.md",
+      "tier": "L3_ATOMIC_SPECIALIST",
+      "paradigm": "LIVING_GENERATIVE_REFERENCE"
+    }
+  ]
+}

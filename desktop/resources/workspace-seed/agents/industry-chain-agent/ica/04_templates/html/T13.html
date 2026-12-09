@@ -1,0 +1,978 @@
+<!doctype html>
+<!--
+================================================================================
+[AI LIVING GENERATIVE TEMPLATE DIRECTIVE — L3 原子活模板仿写指令]
+模板编号：T13｜产业发展现状分析（所属模块：产业）
+使用范式：本 HTML 文件是给 AI 借鉴的【出版级视觉风格与布局示范样板】，绝非死板 JSON 填空模板！
+AI 生成指引：
+1. 学习本页的蓝白配色基因、报头/KPI遥测带、原生矢量 SVG 图表与高密度表格工艺；
+2. 根据真实研究对象与实际抓取数据，自由重写 HTML 结构、增删板块、更换最契合的 SVG 图表与表格列；
+3. 严禁为迁就示例结构而截断分析深度，严禁残留示例行业词汇；
+4. 配套蓝图：`04_templates/specs/T13.md` 与 `04_templates/DESIGN_SYSTEM_LIVING_GUIDE.md`。
+================================================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T13｜产业发展现状分析</title>
+  <style>
+:root {
+  --ink: #0A192F;
+  --ink-2: #1E293B;
+  --muted: #64748B;
+  --subtle: #94A3B8;
+  --blue: #1677FF;
+  --blue-deep: #1A356C;
+  --blue-tint: #EFF6FF;
+  --teal: #0D9488;
+  --teal-tint: #F0FDFA;
+  --amber: #D97706;
+  --amber-tint: #FFFBEB;
+  --red: #DC2626;
+  --red-tint: #FEF2F2;
+  --paper: #FFFFFF;
+  --canvas: #F1F5F9;
+  --surface: #F8FAFC;
+  --rule: #CBD5E1;
+  --rule-light: #E2E8F0;
+  --font-sans: 'Inter', 'Microsoft YaHei', 'PingFang SC', -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-sans);
+  background: var(--canvas);
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  padding: 24px 16px 40px;
+}
+.dossier {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  box-shadow: 0 20px 50px rgba(10, 25, 47, 0.08);
+}
+.top-accent-bar {
+  height: 5px;
+  background: linear-gradient(90deg, var(--ink) 0%, var(--blue-deep) 45%, var(--blue) 80%, #38BDF8 100%);
+}
+.masthead {
+  padding: 24px 32px 22px;
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 28px;
+  align-items: center;
+}
+.eyebrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.doc-id {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #FFFFFF;
+  background: var(--ink);
+  padding: 2px 8px;
+}
+.tax-crumb {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--blue-deep);
+  background: var(--blue-tint);
+  border: 1px solid #BFDBFE;
+  padding: 1px 8px;
+}
+.title-block { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.entity-title { font-size: 30px; font-weight: 800; color: var(--ink); letter-spacing: -0.5px; line-height: 1.18; }
+.entity-en { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
+.entity-one-liner { margin-top: 8px; font-size: 13.5px; color: var(--ink-2); max-width: 780px; }
+.alias-strip { margin-top: 10px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.alias-tag { font-size: 11.5px; color: var(--ink-2); background: var(--surface); border: 1px solid var(--rule-light); padding: 1px 8px; }
+
+.mosaic-widget {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 18px;
+  background: var(--surface);
+  border: 1px solid var(--rule-light);
+  border-left: 3px solid var(--blue);
+}
+.gauge-box { width: 74px; height: 74px; flex-shrink: 0; }
+.mosaic-meta { display: flex; flex-direction: column; gap: 2px; }
+.mosaic-k { font-family: var(--font-mono); font-size: 10px; color: var(--muted); letter-spacing: 0.6px; text-transform: uppercase; }
+.mosaic-grade { font-size: 15.5px; font-weight: 800; color: var(--ink); }
+.mosaic-sub { font-size: 11.5px; color: var(--muted); }
+.mast-actions { margin-top: 6px; display: flex; gap: 6px; }
+.btn-mini {
+  background: #FFFFFF;
+  border: 1px solid var(--rule);
+  color: var(--ink-2);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  cursor: pointer;
+}
+.btn-mini:hover { border-color: var(--blue); color: var(--blue); }
+
+.telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface);
+}
+.tele-cell { padding: 14px 20px; border-right: 1px solid var(--rule-light); }
+.tele-cell:last-child { border-right: none; }
+.tele-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+.tele-val {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  margin-top: 3px;
+  line-height: 1.2;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tele-delta { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--teal); }
+.tele-delta.warn { color: var(--amber); }
+.tele-delta.danger { color: var(--red); }
+.tele-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+.grid-band { display: grid; border-bottom: 1px solid var(--rule); }
+.band-65-35 { grid-template-columns: 1.35fr 1fr; }
+.band-60-40 { grid-template-columns: 1.2fr 1fr; }
+.band-50-50 { grid-template-columns: 1fr 1fr; }
+.band-40-60 { grid-template-columns: 0.85fr 1.15fr; }
+.band-35-65 { grid-template-columns: 1fr 1.35fr; }
+.band-100 { grid-template-columns: 1fr; }
+.cell {
+  padding: 22px 28px;
+  border-right: 1px solid var(--rule-light);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.cell:last-child { border-right: none; }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; gap: 10px; }
+.sec-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: 0.3px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-num { font-family: var(--font-mono); font-size: 11px; color: var(--blue); font-weight: 700; }
+.sec-kicker { font-family: var(--font-mono); font-size: 10.5px; color: var(--subtle); letter-spacing: 0.5px; text-transform: uppercase; }
+
+.chart-box { width: 100%; background: var(--surface); border: 1px solid var(--rule-light); padding: 12px 14px 8px; }
+.chart-box svg { width: 100%; height: auto; display: block; }
+.chart-caption { margin-top: 8px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* 表格 */
+.matrix-wrap { width: 100%; overflow-x: auto; }
+table.mck-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.mck-table th {
+  text-align: left;
+  padding: 9px 10px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--surface);
+  white-space: nowrap;
+}
+.mck-table th.center, .mck-table td.center { text-align: center; }
+.mck-table td { padding: 10px; border-bottom: 1px solid var(--rule-light); vertical-align: middle; }
+.mck-table tbody tr:hover { background: #F8FAFC; }
+.mck-table tr.highlight-row { background: var(--blue-tint); }
+.metric-mono { font-family: var(--font-mono); font-weight: 700; color: var(--blue-deep); font-variant-numeric: tabular-nums; }
+
+/* 徽章与状态 */
+.pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border: 1px solid var(--rule); background: #FFFFFF; color: var(--ink); white-space: nowrap; }
+.pill-blue { border-color: #93C5FD; background: var(--blue-tint); color: var(--blue); }
+.pill-teal { border-color: #99F6E4; background: var(--teal-tint); color: var(--teal); }
+.pill-amber { border-color: #FDE68A; background: var(--amber-tint); color: var(--amber); }
+.pill-red { border-color: #FECACA; background: var(--red-tint); color: var(--red); }
+
+/* 卡片列表与双栏 */
+.card-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.card-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.card-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.stack-col { display: flex; flex-direction: column; gap: 10px; }
+.item-card {
+  background: var(--surface);
+  border: 1px solid var(--rule-light);
+  border-left: 3px solid var(--blue-deep);
+  padding: 11px 14px;
+}
+.item-card.teal { border-left-color: var(--teal); }
+.item-card.amber { border-left-color: var(--amber); }
+.item-card.red { border-left-color: var(--red); }
+.ic-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+.ic-title { font-weight: 700; font-size: 13px; color: var(--ink); }
+.ic-desc { font-size: 12px; color: var(--muted); }
+.ic-tags { margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap; }
+
+/* 进度条列表 */
+.bar-list { display: flex; flex-direction: column; gap: 11px; }
+.bar-row { display: flex; flex-direction: column; gap: 4px; }
+.bar-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; gap: 8px; }
+.bar-track-wrap { display: flex; align-items: center; gap: 10px; }
+.bar-track { flex: 1; height: 7px; background: var(--rule-light); overflow: hidden; }
+.bar-fill { height: 100%; background: var(--blue-deep); }
+.bar-fill.teal { background: var(--teal); }
+.bar-fill.amber { background: var(--amber); }
+.bar-pct { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--ink); width: 42px; text-align: right; }
+
+/* 链式流程 */
+.chain-flow { display: grid; grid-template-columns: 1fr 22px 1.2fr 22px 1fr; align-items: stretch; gap: 4px; }
+.chain-stage { border: 1px solid var(--rule-light); background: var(--surface); padding: 13px; display: flex; flex-direction: column; gap: 8px; }
+.chain-stage.focus { background: #FFFFFF; border: 2px solid var(--blue); }
+.stage-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 7px; border-bottom: 1px solid var(--rule-light); }
+.stage-name { font-size: 12.5px; font-weight: 800; color: var(--ink); }
+.chain-stage.focus .stage-name { color: var(--blue); }
+.chain-node { background: #FFFFFF; border: 1px solid var(--rule-light); padding: 8px 10px; }
+.chain-stage.focus .chain-node { background: var(--surface); border-color: #BFDBFE; }
+.chain-arrow { display: flex; align-items: center; justify-content: center; color: var(--subtle); }
+
+/* 边界/对比双栏 */
+.scope-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.scope-box { padding: 12px 14px; border: 1px solid var(--rule-light); }
+.scope-box.in { border-top: 3px solid var(--teal); background: #FAFFFE; }
+.scope-box.out { border-top: 3px solid var(--subtle); background: var(--surface); }
+.scope-h { font-size: 12px; font-weight: 800; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.4px; }
+.scope-box.in .scope-h { color: var(--teal); }
+.scope-box.out .scope-h { color: var(--muted); }
+.scope-ul { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; color: var(--ink-2); }
+.scope-ul li { position: relative; padding-left: 14px; }
+.scope-box.in .scope-ul li::before { content: "+"; position: absolute; left: 0; color: var(--teal); font-weight: 800; }
+.scope-box.out .scope-ul li::before { content: "−"; position: absolute; left: 0; color: var(--subtle); font-weight: 800; }
+
+/* 交互筛选条 */
+.filter-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.search-input {
+  border: 1px solid var(--rule);
+  padding: 6px 10px;
+  font-size: 12.5px;
+  min-width: 220px;
+  outline: none;
+  font-family: var(--font-sans);
+}
+.search-input:focus { border-color: var(--blue); }
+.filter-btn {
+  background: var(--surface);
+  border: 1px solid var(--rule-light);
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.filter-btn.active { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+/* 时间轴 */
+.timeline { position: relative; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; }
+.timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--blue), var(--teal)); }
+.tl-item { position: relative; background: var(--surface); border: 1px solid var(--rule-light); padding: 10px 14px; }
+.tl-item::before { content: ""; position: absolute; left: -18px; top: 14px; width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF; border: 2.5px solid var(--blue); }
+.tl-item.hot { background: var(--blue-tint); border-color: #BFDBFE; }
+.tl-item.hot::before { background: var(--blue); }
+
+/* 底部出版栏 */
+.colophon {
+  padding: 12px 28px;
+  background: var(--ink);
+  color: #94A3B8;
+  font-size: 11.5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.colophon strong { color: #FFFFFF; font-weight: 600; }
+
+@media (max-width: 960px) {
+  .masthead, .band-65-35, .band-60-40, .band-50-50, .band-40-60, .band-35-65, .chain-flow, .scope-cols, .card-grid-2, .card-grid-3, .card-grid-4 { grid-template-columns: 1fr; }
+  .cell { border-right: none; border-bottom: 1px solid var(--rule-light); }
+  .chain-arrow { transform: rotate(90deg); height: 20px; }
+}
+@media print { .ai-living-nav { display: none !important; } 
+  body { background: #FFFFFF; padding: 0; }
+  .dossier { box-shadow: none; border: 1px solid var(--rule); }
+  .top-accent-bar, .doc-id, .colophon, .bar-fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .mast-actions, .filter-bar { display: none; }
+}
+</style>
+</head>
+<body>
+  <div class="ai-living-nav" style="max-width:1160px;margin:0 auto 12px;background:#0A192F;color:#CBD5E1;padding:8px 18px;border-radius:4px;font-family:'Inter','Microsoft YaHei',sans-serif;font-size:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+    <div><span style="background:#1677FF;color:#FFF;font-family:ui-monospace,monospace;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:3px;margin-right:8px;">AI 活模板样板 · T13</span><strong style="color:#FFF;">产业发展现状分析</strong> <span style="color:#94A3B8;margin-left:6px;">(AI 仿写参考蓝图：specs/T13.md)</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a href="ICA_PORTFOLIO.html" style="color:#38BDF8;text-decoration:none;font-weight:700;">L1 全域总纲</a>
+      <span style="color:#475569;">|</span>
+      <a href="ICA_FINAL.html" style="color:#38BDF8;text-decoration:none;font-weight:700;">L2 单链总纲</a>
+      <span style="color:#475569;">|</span>
+      <a href="T40.html" style="color:#93C5FD;text-decoration:none;font-weight:700;">← L3 40套门户</a>
+    </div>
+  </div>
+  <article class="dossier">
+    <div class="top-accent-bar"></div>
+    <header class="masthead">
+      <div>
+        <div class="eyebrow" id="eyebrow"></div>
+        <div class="title-block">
+          <h1 class="entity-title" id="entity-title">-</h1>
+          <span class="entity-en" id="entity-en"></span>
+        </div>
+        <p class="entity-one-liner" id="entity-desc"></p>
+        <div class="alias-strip" id="alias-strip"></div>
+      </div>
+      <div class="mosaic-widget">
+        <div class="gauge-box" id="mosaic-gauge"></div>
+        <div class="mosaic-meta">
+          <span class="mosaic-k" id="mosaic-k">ICA INDEX</span>
+          <span class="mosaic-grade" id="mosaic-grade">-</span>
+          <span class="mosaic-sub" id="mosaic-sub">-</span>
+          <div class="mast-actions">
+            <button class="btn-mini" type="button" onclick="window.print()">导出 PDF</button>
+            <button class="btn-mini" type="button" id="btn-json">导出 JSON</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section class="telemetry-strip" id="telemetry-strip"></section>
+    <div id="bands-root"></div>
+    <footer class="colophon">
+      <div><strong>产业链智能体</strong> · <span id="footer-tpl"></span></div>
+      <div>更新日期：<span id="footer-date">-</span></div>
+    </footer>
+  </article>
+  <script id="report-data" type="application/json">
+{
+  "meta": {
+    "code": "T13",
+    "name": "产业发展现状分析",
+    "module": "产业模块",
+    "updated_at": "2026-11-23"
+  },
+  "hero": {
+    "title": "产业发展现状分析：规模、供需与商业化进程",
+    "en_title": "INDUSTRY STATUS & MARKET DYNAMICS",
+    "subtitle": "量化呈现全球固态电池市场规模增速、供需产能匹配度、区域商业化格局与核心经济性指标。",
+    "tags": [
+      "市场规模",
+      "供需平衡",
+      "商业化进展"
+    ],
+    "chips": [
+      "2026E 全球出货：78 GWh",
+      "中国装车占比：64%"
+    ],
+    "score": 84,
+    "score_label": "MARKET HEALTH",
+    "grade": "高速导入期",
+    "grade_sub": "半固态放量 · 全固态中试爬坡"
+  },
+  "telemetry": [
+    {
+      "label": "2026E 全球出货量",
+      "value": "78 GWh",
+      "delta": "+123% YoY",
+      "sub": "以半固态装车为主力"
+    },
+    {
+      "label": "2030E 市场空间",
+      "value": "614 GWh",
+      "delta": "CAGR 68.5%",
+      "sub": "对应市场规模超 5000 亿"
+    },
+    {
+      "label": "有效落地产能",
+      "value": "145 GWh",
+      "delta": "名义规划 >400",
+      "tone": "warn",
+      "sub": "实际开工达产率约 36%"
+    },
+    {
+      "label": "半固态电芯均价",
+      "value": "0.82 元/Wh",
+      "delta": "-18% YoY",
+      "sub": "较液态三元溢价收窄至 25%"
+    },
+    {
+      "label": "全固态中试成本",
+      "value": "2.6 元/Wh",
+      "delta": "待降本 55%",
+      "tone": "warn",
+      "sub": "目标 2028 降至 1.2 元/Wh"
+    }
+  ],
+  "bands": [
+    {
+      "layout": "band-50-50",
+      "blocks": [
+        {
+          "type": "area",
+          "title": "2024–2030E 全球固态电池出货规模趋势",
+          "kicker": "GLOBAL SHIPMENT FORECAST (GWh)",
+          "color": "#1677FF",
+          "unit": "",
+          "series": [
+            {
+              "label": "2024",
+              "val": 12
+            },
+            {
+              "label": "2025",
+              "val": 35
+            },
+            {
+              "label": "2026E",
+              "val": 78
+            },
+            {
+              "label": "2027E",
+              "val": 165
+            },
+            {
+              "label": "2028E",
+              "val": 310
+            },
+            {
+              "label": "2030E",
+              "val": 614
+            }
+          ],
+          "note_left": "单位：GWh（含半固态及全固态）",
+          "note_right": "2027 年起全固态贡献显著增量"
+        },
+        {
+          "type": "grouped_bar",
+          "title": "有效落地产能 vs 终端装车需求对比 (GWh)",
+          "kicker": "SUPPLY vs DEMAND BALANCE",
+          "label_a": "有效落地产能",
+          "label_b": "终端装车需求",
+          "items": [
+            {
+              "label": "2024",
+              "val": 0,
+              "a": 28,
+              "b": 12
+            },
+            {
+              "label": "2025",
+              "a": 68,
+              "b": 35
+            },
+            {
+              "label": "2026E",
+              "a": 145,
+              "b": 78
+            },
+            {
+              "label": "2027E",
+              "a": 240,
+              "b": 165
+            },
+            {
+              "label": "2028E",
+              "a": 390,
+              "b": 310
+            }
+          ],
+          "note_left": "呈现结构性过剩与高端有效产能紧缺并存",
+          "note_right": "良率提升将决定真实有效供给"
+        }
+      ]
+    },
+    {
+      "layout": "band-50-50",
+      "blocks": [
+        {
+          "type": "bars",
+          "title": "全球各区域商业化落地进度占比",
+          "kicker": "REGIONAL COMMERCIALIZATION SHARE",
+          "items": [
+            {
+              "name": "中国（半固态量产领先，全固态加速追赶）",
+              "role": "主力市场",
+              "pct": 64,
+              "val_text": "64%"
+            },
+            {
+              "name": "日本（聚焦全固态，半固态布局较少）",
+              "role": "蓄力期",
+              "pct": 14,
+              "val_text": "14%",
+              "tone": "teal"
+            },
+            {
+              "name": "韩国（2027 全固态中试线冲刺）",
+              "role": "中试期",
+              "pct": 12,
+              "val_text": "12%"
+            },
+            {
+              "name": "欧美（车企投资初创企业送样阶段）",
+              "role": "验证期",
+              "pct": 10,
+              "val_text": "10%",
+              "tone": "amber"
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "title": "当前商业化核心特征研判",
+          "kicker": "COMMERCIALIZATION REALITY CHECK",
+          "cols": 1,
+          "items": [
+            {
+              "title": "双轨并进：半固态走量降本，全固态抢占制高点",
+              "badge": "现实路径",
+              "desc": "半固态已进入 20–30 万元主流新能源车型，全固态则锁定 40 万元以上旗舰与 eVTOL 市场。"
+            },
+            {
+              "title": "装车瓶颈从“实验室性能”转向“产线一致性”",
+              "badge": "工程转向",
+              "tone": "teal",
+              "desc": "当前制约规模交付的核心已非单一电导率指标，而是大容量 60Ah+ 软包/方形电芯的循环与良率。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script>
+
+const ICA = (function () {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+  function harveyBall(score, size = 18) {
+    const s = Math.max(0, Math.min(4, Number(score) || 0));
+    let p = '';
+    if (s === 1) p = '<path d="M10,10 L10,2 A8,8 0 0,1 18,10 Z" fill="#1A356C"/>';
+    else if (s === 2) p = '<path d="M10,10 L10,2 A8,8 0 0,1 10,18 Z" fill="#1A356C"/>';
+    else if (s === 3) p = '<path d="M10,10 L10,2 A8,8 0 1,1 2,10 Z" fill="#1A356C"/>';
+    else if (s === 4) p = '<circle cx="10" cy="10" r="8" fill="#1A356C"/>';
+    return `<svg width="${size}" height="${size}" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="#FFF" stroke="#1A356C" stroke-width="1.5"/>${p}</svg>`;
+  }
+
+  function gauge(score, color = '#1677FF') {
+    const v = Math.max(0, Math.min(100, Number(score) || 0));
+    const R = 31, C = 2 * Math.PI * R, off = C * (1 - v / 100);
+    return `<svg viewBox="0 0 80 80">
+      <circle cx="40" cy="40" r="${R}" fill="none" stroke="#E2E8F0" stroke-width="7"/>
+      <circle cx="40" cy="40" r="${R}" fill="none" stroke="${color}" stroke-width="7" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 40 40)"/>
+      <text x="40" y="44" text-anchor="middle" font-size="19" font-weight="800" fill="#0A192F" font-family="ui-monospace,monospace">${v}</text>
+      <text x="40" y="56" text-anchor="middle" font-size="8.5" fill="#64748B">/ 100</text>
+    </svg>`;
+  }
+
+  function areaTrend(series, color = '#0D9488', unit = '') {
+    if (!series || !series.length) return '';
+    const W = 440, H = 195, pL = 34, pR = 26, pT = 28, pB = 32;
+    const maxV = Math.max(...series.map(s => Number(s.val) || 0), 10) * 1.18;
+    const pts = series.map((s, i) => ({
+      x: pL + (i / Math.max(1, series.length - 1)) * (W - pL - pR),
+      y: (H - pB) - ((Number(s.val) || 0) / maxV) * (H - pT - pB),
+      ...s
+    }));
+    const lp = pts.map((p, i) => `${i ? 'L' : 'M'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+    const fp = `${lp} L ${pts[pts.length - 1].x.toFixed(1)} ${H - pB} L ${pts[0].x.toFixed(1)} ${H - pB} Z`;
+    const grid = [0.25, 0.5, 0.75, 1].map(r => `<line x1="${pL}" y1="${((H-pB)-r*(H-pT-pB)).toFixed(1)}" x2="${W-pR}" y2="${((H-pB)-r*(H-pT-pB)).toFixed(1)}" stroke="#E2E8F0"/>`).join('');
+    const gid = 'g' + Math.random().toString(36).slice(2, 7);
+    return `<svg viewBox="0 0 ${W} ${H}">
+      <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity="0.24"/><stop offset="100%" stop-color="${color}" stop-opacity="0.02"/></linearGradient></defs>
+      ${grid}<line x1="${pL}" y1="${H-pB}" x2="${W-pR}" y2="${H-pB}" stroke="#94A3B8"/>
+      <path d="${fp}" fill="url(#${gid})"/><path d="${lp}" fill="none" stroke="${color}" stroke-width="2.5"/>
+      ${pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="#FFF" stroke="${color}" stroke-width="2.2"/>
+        <text x="${p.x.toFixed(1)}" y="${(p.y-10).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0A192F" font-family="ui-monospace,monospace">${esc(p.val)}${esc(unit)}</text>
+        <text x="${p.x.toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748B">${esc(p.label)}</text>`).join('')}
+    </svg>`;
+  }
+
+  function barChart(items, color = '#1A356C', unit = '') {
+    if (!items || !items.length) return '';
+    const W = 460, H = 195, pL = 28, pR = 20, pT = 28, pB = 34;
+    const maxV = Math.max(...items.map(d => Number(d.val) || 0), 10) * 1.18;
+    const slot = (W - pL - pR) / items.length;
+    const bw = Math.min(40, slot * 0.56);
+    const grid = [0.25, 0.5, 0.75, 1].map(r => `<line x1="${pL}" y1="${((H-pB)-r*(H-pT-pB)).toFixed(1)}" x2="${W-pR}" y2="${((H-pB)-r*(H-pT-pB)).toFixed(1)}" stroke="#E2E8F0"/>`).join('');
+    return `<svg viewBox="0 0 ${W} ${H}">
+      ${grid}<line x1="${pL}" y1="${H-pB}" x2="${W-pR}" y2="${H-pB}" stroke="#94A3B8"/>
+      ${items.map((d, i) => {
+        const cx = pL + slot * (i + 0.5);
+        const h = ((Number(d.val) || 0) / maxV) * (H - pT - pB);
+        const y = (H - pB) - h;
+        const fill = d.highlight ? '#1677FF' : color;
+        return `<rect x="${(cx - bw/2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" fill="${fill}"/>
+          <text x="${cx.toFixed(1)}" y="${(y-7).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0A192F" font-family="ui-monospace,monospace">${esc(d.val)}${esc(unit)}</text>
+          <text x="${cx.toFixed(1)}" y="${H-12}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748B">${esc(d.label)}</text>`;
+      }).join('')}
+    </svg>`;
+  }
+
+  function groupedBar(items, labelA = '指标A', labelB = '指标B') {
+    if (!items || !items.length) return '';
+    const W = 500, H = 205, pL = 28, pR = 20, pT = 32, pB = 34;
+    const maxV = Math.max(...items.flatMap(d => [Number(d.a)||0, Number(d.b)||0]), 10) * 1.18;
+    const slot = (W - pL - pR) / items.length;
+    const bw = Math.min(22, slot * 0.3);
+    return `<svg viewBox="0 0 ${W} ${H}">
+      <rect x="${W-190}" y="6" width="10" height="10" fill="#1A356C"/><text x="${W-176}" y="15" font-size="10.5" fill="#475569">${esc(labelA)}</text>
+      <rect x="${W-95}" y="6" width="10" height="10" fill="#0D9488"/><text x="${W-81}" y="15" font-size="10.5" fill="#475569">${esc(labelB)}</text>
+      <line x1="${pL}" y1="${H-pB}" x2="${W-pR}" y2="${H-pB}" stroke="#94A3B8"/>
+      ${items.map((d, i) => {
+        const cx = pL + slot * (i + 0.5);
+        const ha = ((Number(d.a)||0)/maxV)*(H-pT-pB), hb = ((Number(d.b)||0)/maxV)*(H-pT-pB);
+        return `<rect x="${(cx-bw-2).toFixed(1)}" y="${(H-pB-ha).toFixed(1)}" width="${bw}" height="${ha.toFixed(1)}" fill="#1A356C"/>
+          <text x="${(cx-bw/2-2).toFixed(1)}" y="${(H-pB-ha-5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1A356C">${esc(d.a)}</text>
+          <rect x="${(cx+2).toFixed(1)}" y="${(H-pB-hb).toFixed(1)}" width="${bw}" height="${hb.toFixed(1)}" fill="#0D9488"/>
+          <text x="${(cx+bw/2+2).toFixed(1)}" y="${(H-pB-hb-5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0D9488">${esc(d.b)}</text>
+          <text x="${cx.toFixed(1)}" y="${H-12}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#64748B">${esc(d.label)}</text>`;
+      }).join('')}
+    </svg>`;
+  }
+
+  function radar(items) {
+    if (!items || items.length < 3) return '';
+    const cx = 150, cy = 122, R = 82, N = items.length;
+    const pt = (i, r) => [cx + r * Math.cos(-Math.PI/2 + i*2*Math.PI/N), cy + r * Math.sin(-Math.PI/2 + i*2*Math.PI/N)];
+    let grids = '', axes = '', lbls = '';
+    [0.25, 0.5, 0.75, 1].forEach(f => {
+      grids += `<polygon points="${items.map((_,i)=>pt(i,R*f).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#E2E8F0"/>`;
+    });
+    const dpts = items.map((it, i) => {
+      const [ax, ay] = pt(i, R); axes += `<line x1="${cx}" y1="${cy}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="#E2E8F0"/>`;
+      const [lx, ly] = pt(i, R + 18); const anc = Math.abs(lx-cx)<8 ? 'middle' : (lx>cx ? 'start' : 'end');
+      lbls += `<text x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="${anc}" font-size="10.5" font-weight="600" fill="#475569">${esc(it.axis)} (${it.score})</text>`;
+      return pt(i, R * Math.min(100, Math.max(0, Number(it.score)||0)) / 100);
+    });
+    return `<svg viewBox="0 0 300 245">${grids}${axes}
+      <polygon points="${dpts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="rgba(22,119,255,0.18)" stroke="#1677FF" stroke-width="2"/>
+      ${dpts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="#1677FF" stroke="#FFF" stroke-width="1.5"/>`).join('')}${lbls}
+    </svg>`;
+  }
+
+  function quadrant(points, xLabel = 'X 轴', yLabel = 'Y 轴', qLabels = ['高潜突破', '核心主导', '边缘观察', '稳健基石']) {
+    const W = 500, H = 250, pL = 44, pR = 24, pT = 22, pB = 34;
+    const midX = (pL + W - pR) / 2, midY = (pT + H - pB) / 2;
+    const cols = ['#1677FF', '#0D9488', '#D97706', '#DC2626', '#1A356C'];
+    return `<svg viewBox="0 0 ${W} ${H}">
+      <rect x="${pL}" y="${pT}" width="${W-pL-pR}" height="${H-pT-pB}" fill="#FFFFFF" stroke="#CBD5E1"/>
+      <rect x="${midX}" y="${pT}" width="${W-pR-midX}" height="${midY-pT}" fill="#EFF6FF" fill-opacity="0.6"/>
+      <line x1="${midX}" y1="${pT}" x2="${midX}" y2="${H-pB}" stroke="#94A3B8" stroke-dasharray="4 3"/>
+      <line x1="${pL}" y1="${midY}" x2="${W-pR}" y2="${midY}" stroke="#94A3B8" stroke-dasharray="4 3"/>
+      <text x="${pL+8}" y="${pT+15}" font-size="10" font-weight="700" fill="#64748B">${esc(qLabels[0])}</text>
+      <text x="${W-pR-8}" y="${pT+15}" text-anchor="end" font-size="10" font-weight="700" fill="#1677FF">${esc(qLabels[1])}</text>
+      <text x="${pL+8}" y="${H-pB-8}" font-size="10" font-weight="700" fill="#94A3B8">${esc(qLabels[2])}</text>
+      <text x="${W-pR-8}" y="${H-pB-8}" text-anchor="end" font-size="10" font-weight="700" fill="#0D9488">${esc(qLabels[3])}</text>
+      <text x="${midX}" y="${H-8}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">${esc(xLabel)} →</text>
+      <text x="14" y="${midY}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569" transform="rotate(-90 14 ${midY})">${esc(yLabel)} →</text>
+      ${(points||[]).map((pt, i) => {
+        const px = pL + (Math.min(95, Math.max(5, Number(pt.x)||50))/100) * (W - pL - pR);
+        const py = (H - pB) - (Math.min(95, Math.max(5, Number(pt.y)||50))/100) * (H - pT - pB);
+        const r = Math.min(18, Math.max(7, Number(pt.r) || 10));
+        const c = pt.color || cols[i % cols.length];
+        return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r}" fill="${c}" fill-opacity="0.22" stroke="${c}" stroke-width="1.8"/>
+          <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3" fill="${c}"/>
+          <text x="${px.toFixed(1)}" y="${(py - r - 4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0A192F">${esc(pt.name)}</text>`;
+      }).join('')}
+    </svg>`;
+  }
+
+  function heatmap(rows, cols, matrix) {
+    const cellW = 72, cellH = 34, labelW = 130, topH = 32;
+    const W = labelW + cols.length * cellW + 12, H = topH + rows.length * cellH + 10;
+    const getColor = v => v >= 85 ? ['#1A356C','#FFF'] : v >= 65 ? ['#1677FF','#FFF'] : v >= 40 ? ['#93C5FD','#0A192F'] : ['#E2E8F0','#475569'];
+    return `<svg viewBox="0 0 ${W} ${H}">
+      ${cols.map((c, j) => `<text x="${labelW + j*cellW + cellW/2}" y="20" text-anchor="middle" font-size="10.5" font-weight="700" fill="#475569">${esc(c)}</text>`).join('')}
+      ${rows.map((r, i) => {
+        const y = topH + i * cellH;
+        return `<text x="${labelW-10}" y="${y + 21}" text-anchor="end" font-size="11" font-weight="700" fill="#0A192F">${esc(r)}</text>` +
+          cols.map((_, j) => {
+            const val = Number(matrix[i]?.[j] ?? 0);
+            const [bg, fg] = getColor(val);
+            return `<rect x="${labelW + j*cellW + 2}" y="${y+2}" width="${cellW-4}" height="${cellH-4}" fill="${bg}"/>
+              <text x="${labelW + j*cellW + cellW/2}" y="${y+21}" text-anchor="middle" font-size="11" font-weight="700" fill="${fg}" font-family="ui-monospace,monospace">${val}</text>`;
+          }).join('');
+      }).join('')}
+    </svg>`;
+  }
+
+  function layeredNetwork(layers) {
+    // layers: [{title, color, nodes:[{id, label, sub}]}]
+    const W = 820, colW = 210, gap = (W - layers.length * colW) / Math.max(1, layers.length - 1);
+    const maxN = Math.max(...layers.map(l => (l.nodes||[]).length), 1);
+    const H = Math.max(210, maxN * 62 + 48);
+    let coords = {}, nodesSvg = '', linksSvg = '';
+    layers.forEach((lay, ci) => {
+      const x = ci * (colW + gap);
+      nodesSvg += `<text x="${x + colW/2}" y="18" text-anchor="middle" font-size="11.5" font-weight="800" fill="${lay.color || '#1A356C'}">${esc(lay.title)}</text>`;
+      (lay.nodes || []).forEach((n, ni) => {
+        const y = 34 + ni * ((H - 44) / Math.max(1, lay.nodes.length));
+        coords[n.id] = { lx: x, rx: x + colW, cy: y + 22 };
+        nodesSvg += `<g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})">
+          <rect width="${colW}" height="44" fill="#FFFFFF" stroke="${lay.color || '#CBD5E1'}" stroke-width="1.3"/>
+          <rect width="4" height="44" fill="${lay.color || '#1677FF'}"/>
+          <text x="12" y="18" font-size="11.5" font-weight="700" fill="#0A192F">${esc(n.label)}</text>
+          <text x="12" y="34" font-size="10" fill="#64748B">${esc(n.sub || '')}</text>
+        </g>`;
+      });
+    });
+    layers.forEach(lay => (lay.nodes||[]).forEach(n => (n.to||[]).forEach(tid => {
+      const a = coords[n.id], b = coords[tid];
+      if (a && b) {
+        const mx = (a.rx + b.lx) / 2;
+        linksSvg += `<path d="M ${a.rx} ${a.cy} C ${mx} ${a.cy}, ${mx} ${b.cy}, ${b.lx} ${b.cy}" fill="none" stroke="#94A3B8" stroke-width="1.4" stroke-opacity="0.7"/>`;
+      }
+    })));
+    return `<svg viewBox="0 0 ${W} ${H}">${linksSvg}${nodesSvg}</svg>`;
+  }
+
+  function gantt(tasks) {
+    const W = 760, rowH = 38, leftW = 190, topH = 30, H = topH + tasks.length * rowH + 14;
+    const cols = ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8'];
+    const cw = (W - leftW - 16) / cols.length;
+    return `<svg viewBox="0 0 ${W} ${H}">
+      ${cols.map((c, i) => `<line x1="${leftW + i*cw}" y1="${topH}" x2="${leftW + i*cw}" y2="${H-10}" stroke="#E2E8F0"/>
+        <text x="${leftW + (i+0.5)*cw}" y="19" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748B">${c}</text>`).join('')}
+      ${tasks.map((t, i) => {
+        const y = topH + i * rowH;
+        const x = leftW + ((Number(t.start)||1) - 1) * cw;
+        const w = Math.max(1, Number(t.dur)||2) * cw;
+        return `<text x="${leftW-10}" y="${y+22}" text-anchor="end" font-size="11.5" font-weight="700" fill="#0A192F">${esc(t.name)}</text>
+          <rect x="${x.toFixed(1)}" y="${y+8}" width="${w.toFixed(1)}" height="20" fill="${t.color || '#1677FF'}"/>
+          <text x="${(x+w/2).toFixed(1)}" y="${y+22}" text-anchor="middle" font-size="10" font-weight="700" fill="#FFFFFF">${esc(t.owner || '')}</text>`;
+      }).join('')}
+    </svg>`;
+  }
+
+  function worldHubs(hubs) {
+    const W = 640, H = 260;
+    const regions = [
+      { n: '北美', x: 110, y: 95, w: 120, h: 70 },
+      { n: '欧洲', x: 280, y: 70, w: 105, h: 65 },
+      { n: '亚太 / 中日韩', x: 430, y: 90, w: 155, h: 85 },
+      { n: '拉美 / 中东非', x: 215, y: 165, w: 160, h: 60 }
+    ];
+    return `<svg viewBox="0 0 ${W} ${H}">
+      <rect width="${W}" height="${H}" fill="#F8FAFC"/>
+      ${regions.map(r => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="6" fill="#E2E8F0" fill-opacity="0.55" stroke="#CBD5E1" stroke-dasharray="3 2"/>
+        <text x="${r.x+8}" y="${r.y+15}" font-size="10" font-weight="700" fill="#64748B">${r.n}</text>`).join('')}
+      ${(hubs||[]).map(h => {
+        const cx = (Number(h.x)||50)/100 * W, cy = (Number(h.y)||50)/100 * H, r = Math.max(7, Math.min(18, Number(h.r)||10));
+        return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="#1677FF" fill-opacity="0.24" stroke="#1677FF" stroke-width="1.8"/>
+          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.2" fill="#1A356C"/>
+          <text x="${cx.toFixed(1)}" y="${(cy - r - 4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0A192F">${esc(h.name)}</text>`;
+      }).join('')}
+    </svg>`;
+  }
+
+  function bindExport(code, name, data) {
+    const btn = document.getElementById('btn-json');
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `${code}_${name}.json`; a.click();
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  return { esc, harveyBall, gauge, areaTrend, barChart, groupedBar, radar, quadrant, heatmap, layeredNetwork, gantt, worldHubs, bindExport };
+})();
+
+
+function renderUniversalTemplate(data) {
+  const esc = ICA.esc;
+  const meta = data.meta || {};
+  const hero = data.hero || {};
+
+  // 1. 报头
+  document.getElementById('eyebrow').innerHTML =
+    `<span class="doc-id">${esc(meta.code)} · ${esc(meta.module)}</span>` +
+    (hero.tags || []).map(t => `<span class="tax-crumb">${esc(t)}</span>`).join('');
+  document.getElementById('entity-title').textContent = hero.title || '-';
+  document.getElementById('entity-en').textContent = hero.en_title || '';
+  document.getElementById('entity-desc').textContent = hero.subtitle || '';
+  document.getElementById('alias-strip').innerHTML = (hero.chips || []).length
+    ? (hero.chips || []).map(c => `<span class="alias-tag">${esc(c)}</span>`).join('') : '';
+
+  document.getElementById('mosaic-gauge').innerHTML = ICA.gauge(hero.score ?? 85, hero.score_color || '#1677FF');
+  document.getElementById('mosaic-k').textContent = hero.score_label || 'ICA INDEX';
+  document.getElementById('mosaic-grade').textContent = hero.grade || '-';
+  document.getElementById('mosaic-sub').textContent = hero.grade_sub || '';
+
+  // 2. 遥测条
+  document.getElementById('telemetry-strip').innerHTML = (data.telemetry || []).map(t => `
+    <div class="tele-cell">
+      <div class="tele-label">${esc(t.label)}</div>
+      <div class="tele-val">${esc(t.value)}<span class="tele-delta ${esc(t.tone || '')}">${esc(t.delta || '')}</span></div>
+      <div class="tele-sub">${esc(t.sub || '')}</div>
+    </div>`).join('');
+
+  // 3. 渲染所有网格带 (bands)
+  const container = document.getElementById('bands-root');
+  let secCounter = 0;
+
+  function renderBlock(b) {
+    secCounter++;
+    const num = String(secCounter).padStart(2, '0');
+    let bodyHtml = '';
+
+    if (b.type === 'network') {
+      bodyHtml = `<div class="chart-box">${ICA.layeredNetwork(b.layers)}</div>`;
+    } else if (b.type === 'gantt') {
+      bodyHtml = `<div class="chart-box">${ICA.gantt(b.tasks)}</div>`;
+    } else if (b.type === 'heatmap') {
+      bodyHtml = `<div class="chart-box">${ICA.heatmap(b.rows, b.cols, b.matrix)}</div>`;
+    } else if (b.type === 'quadrant') {
+      bodyHtml = `<div class="chart-box">${ICA.quadrant(b.points, b.x_label, b.y_label, b.q_labels)}</div>`;
+    } else if (b.type === 'radar') {
+      bodyHtml = `<div class="chart-box" style="display:flex;justify-content:center;">${ICA.radar(b.items)}</div>`;
+    } else if (b.type === 'area') {
+      bodyHtml = `<div class="chart-box">${ICA.areaTrend(b.series, b.color || '#0D9488', b.unit || '')}</div>`;
+    } else if (b.type === 'bar') {
+      bodyHtml = `<div class="chart-box">${ICA.barChart(b.items, b.color || '#1A356C', b.unit || '')}</div>`;
+    } else if (b.type === 'grouped_bar') {
+      bodyHtml = `<div class="chart-box">${ICA.groupedBar(b.items, b.label_a, b.label_b)}</div>`;
+    } else if (b.type === 'world_hubs') {
+      bodyHtml = `<div class="chart-box">${ICA.worldHubs(b.hubs)}</div>`;
+    } else if (b.type === 'chain_flow') {
+      const arrow = `<div class="chain-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></div>`;
+      bodyHtml = `<div class="chain-flow">` + (b.stages || []).map((st, idx) => `
+        <div class="chain-stage ${st.focus ? 'focus' : ''}">
+          <div class="stage-top"><span class="stage-name">${esc(st.title)}</span><span class="pill pill-blue">${esc(st.badge || '')}</span></div>
+          ${(st.nodes || []).map(n => `<div class="chain-node"><div class="ic-head" style="margin-bottom:2px;"><span class="ic-title" style="font-size:12.5px;">${esc(n.name)}</span>${n.flag ? `<span class="pill pill-amber">${esc(n.flag)}</span>` : ''}</div><div class="ic-desc">${esc(n.sub || '')}</div></div>`).join('')}
+        </div>`).join(arrow) + `</div>`;
+    } else if (b.type === 'harvey_table') {
+      const cols = b.columns || [];
+      bodyHtml = `<div class="matrix-wrap"><table class="mck-table"><thead><tr>` +
+        cols.map(c => `<th class="${c.center ? 'center' : ''}">${esc(c.label)}</th>`).join('') +
+        `</tr></thead><tbody>` +
+        (b.rows || []).map(r => `<tr class="${r._highlight ? 'highlight-row' : ''}">` +
+          cols.map(c => {
+            const val = r[c.key];
+            if (c.kind === 'harvey') return `<td class="center">${ICA.harveyBall(val)}</td>`;
+            if (c.kind === 'pill') return `<td><span class="pill ${esc(r[c.key + '_tone'] || 'pill-blue')}">${esc(val)}</span></td>`;
+            if (c.kind === 'mono') return `<td class="metric-mono">${esc(val)}</td>`;
+            return `<td>${esc(val)}</td>`;
+          }).join('') + `</tr>`).join('') + `</tbody></table></div>`;
+    } else if (b.type === 'filter_table') {
+      const uid = 'ft_' + secCounter;
+      const cats = ['全部', ...Array.from(new Set((b.rows || []).map(r => r[b.filter_key]).filter(Boolean)))];
+      bodyHtml = `<div class="filter-bar" data-ft="${uid}">
+          <input class="search-input" type="text" placeholder="输入关键词实时筛选..." data-search="${uid}"/>
+          ${cats.map((c, i) => `<button type="button" class="filter-btn ${i===0?'active':''}" data-cat="${esc(c)}" data-target="${uid}">${esc(c)}</button>`).join('')}
+        </div>
+        <div class="matrix-wrap"><table class="mck-table" id="${uid}"><thead><tr>` +
+        (b.columns || []).map(c => `<th>${esc(c.label)}</th>`).join('') +
+        `</tr></thead><tbody>` +
+        (b.rows || []).map(r => `<tr data-fval="${esc(r[b.filter_key] || '')}" data-text="${esc(Object.values(r).join(' ').toLowerCase())}">` +
+          (b.columns || []).map(c => {
+            const v = r[c.key];
+            if (c.kind === 'pill') return `<td><span class="pill ${esc(r[c.key + '_tone'] || 'pill-blue')}">${esc(v)}</span></td>`;
+            if (c.kind === 'mono') return `<td class="metric-mono">${esc(v)}</td>`;
+            return `<td>${esc(v)}</td>`;
+          }).join('') + `</tr>`).join('') + `</tbody></table></div>`;
+    } else if (b.type === 'cards') {
+      const cls = b.cols === 4 ? 'card-grid-4' : b.cols === 3 ? 'card-grid-3' : b.cols === 2 ? 'card-grid-2' : 'stack-col';
+      bodyHtml = `<div class="${cls}">` + (b.items || []).map(it => `
+        <div class="item-card ${esc(it.tone || '')}">
+          <div class="ic-head"><span class="ic-title">${esc(it.title)}</span>${it.badge ? `<span class="pill ${esc(it.badge_tone || 'pill-blue')}">${esc(it.badge)}</span>` : ''}</div>
+          <div class="ic-desc">${esc(it.desc || '')}</div>
+          ${(it.tags && it.tags.length) ? `<div class="ic-tags">${it.tags.map(tg => `<span class="pill">${esc(tg)}</span>`).join('')}</div>` : ''}
+        </div>`).join('') + `</div>`;
+    } else if (b.type === 'bars') {
+      bodyHtml = `<div class="bar-list">` + (b.items || []).map(it => `
+        <div class="bar-row">
+          <div class="bar-top"><span style="font-weight:700;color:var(--ink);">${esc(it.name)}</span><span style="font-size:11.5px;color:var(--blue);font-weight:600;">${esc(it.role || '')}</span></div>
+          <div class="bar-track-wrap">
+            <div class="bar-track"><div class="bar-fill ${esc(it.tone || '')}" style="width:${Math.min(100, Math.max(4, Number(it.pct)||0))}%"></div></div>
+            <span class="bar-pct">${esc(it.val_text || (it.pct + '%'))}</span>
+          </div>
+          ${it.desc ? `<div class="ic-desc">${esc(it.desc)}</div>` : ''}
+        </div>`).join('') + `</div>`;
+    } else if (b.type === 'scope_split') {
+      bodyHtml = `<div class="scope-cols">
+        <div class="scope-box in"><div class="scope-h">${esc(b.left_title || '纳入 / 正向')}</div><ul class="scope-ul">${(b.left_items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+        <div class="scope-box out"><div class="scope-h">${esc(b.right_title || '排除 / 约束')}</div><ul class="scope-ul">${(b.right_items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+      </div>`;
+    } else if (b.type === 'timeline') {
+      bodyHtml = `<div class="timeline">` + (b.items || []).map(it => `
+        <div class="tl-item ${it.hot ? 'hot' : ''}">
+          <div class="ic-head"><span class="metric-mono">${esc(it.date)}</span><span class="pill ${esc(it.tone || 'pill-blue')}">${esc(it.tag || '')}</span></div>
+          <div class="ic-title" style="margin-top:2px;">${esc(it.title)}</div>
+          <div class="ic-desc" style="margin-top:2px;">${esc(it.desc || '')}</div>
+        </div>`).join('') + `</div>`;
+    }
+
+    const cap = (b.note_left || b.note_right)
+      ? `<div class="chart-caption"><span>${esc(b.note_left || '')}</span><span style="color:var(--blue);font-weight:600;">${esc(b.note_right || '')}</span></div>` : '';
+
+    return `<div class="cell">
+      <div class="sec-head">
+        <h2 class="sec-title"><span class="sec-num">${num}</span>${esc(b.title)}</h2>
+        <span class="sec-kicker">${esc(b.kicker || '')}</span>
+      </div>
+      ${bodyHtml}${cap}
+    </div>`;
+  }
+
+  container.innerHTML = (data.bands || []).map((band, bi) => {
+    const isLast = bi === (data.bands.length - 1);
+    return `<section class="grid-band ${esc(band.layout || 'band-100')}" ${isLast ? 'style="border-bottom:none;"' : ''}>
+      ${(band.blocks || []).map(renderBlock).join('')}
+    </section>`;
+  }).join('');
+
+  // 绑定交互筛选表事件
+  document.querySelectorAll('.filter-bar').forEach(bar => {
+    const uid = bar.dataset.ft;
+    const tbl = document.getElementById(uid);
+    const input = bar.querySelector('input');
+    let curCat = '全部';
+    const apply = () => {
+      const q = (input.value || '').trim().toLowerCase();
+      tbl.querySelectorAll('tbody tr').forEach(tr => {
+        const okCat = (curCat === '全部') || (tr.dataset.fval === curCat);
+        const okQ = !q || (tr.dataset.text || '').includes(q);
+        tr.style.display = (okCat && okQ) ? '' : 'none';
+      });
+    };
+    input.addEventListener('input', apply);
+    bar.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        bar.querySelectorAll('.filter-btn').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active');
+        curCat = btn.dataset.cat;
+        apply();
+      });
+    });
+  });
+
+  // 底栏
+  document.getElementById('footer-tpl').textContent = `${meta.code || ''} ${meta.name || ''}`;
+  document.getElementById('footer-date').textContent = meta.updated_at || '2026-11-23';
+  ICA.bindExport(meta.code || 'ICA', meta.name || 'template', data);
+}
+
+renderUniversalTemplate(JSON.parse(document.getElementById('report-data').textContent || '{}'));
+  </script>
+</body>
+</html>

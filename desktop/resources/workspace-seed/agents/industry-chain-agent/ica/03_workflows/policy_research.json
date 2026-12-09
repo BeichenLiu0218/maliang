@@ -1,0 +1,22 @@
+{
+  "workflow_id": "policy_research",
+  "scope": "ICA_internal_only",
+  "description": "产业政策名录、解析与影响研究",
+  "skills": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S07",
+    "S08",
+    "S09",
+    "S19",
+    "S20"
+  ],
+  "team_collaboration": "If specialist work outside ICA scope is required, emit a collaboration request; do not launch another role.",
+  "completion_status": [
+    "completed",
+    "partial",
+    "blocked"
+  ]
+}

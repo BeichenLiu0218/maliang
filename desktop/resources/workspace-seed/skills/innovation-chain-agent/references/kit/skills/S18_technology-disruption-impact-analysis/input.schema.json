@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S18 技术颠覆影响分析 Input",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_id": {
+      "const": "technology_disruption_impact_analysis"
+    },
+    "skill_version": {
+      "const": "2.0.0"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "technology_assessment": {
+          "type": "string"
+        },
+        "value_chain_map": {
+          "type": "string"
+        },
+        "competitor_evidence": {
+          "type": "string"
+        },
+        "application_scenarios": {
+          "type": "string"
+        },
+        "time_horizon": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "technology_assessment",
+        "value_chain_map",
+        "competitor_evidence",
+        "application_scenarios",
+        "time_horizon"
+      ],
+      "additionalProperties": true
+    },
+    "upstream_outputs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "task_id",
+    "skill_id",
+    "skill_version",
+    "parameters"
+  ]
+}

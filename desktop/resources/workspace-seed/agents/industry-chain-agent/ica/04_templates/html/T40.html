@@ -1,0 +1,401 @@
+<!doctype html>
+<!--
+================================================================================
+[AI LIVING GENERATIVE TEMPLATE DIRECTIVE — 三层活模板总门户 T40]
+本页面是 产业链智能体【三层活模板体系】的一站式预览与导航总门户：
+- L1 全域多级产业机会总纲活模板：ICA_PORTFOLIO.html + specs/ICA_PORTFOLIO.md
+- L2 单产业链机会发现总纲活模板：ICA_FINAL.html + specs/ICA_FINAL.md
+- L3 40套原子专项活模板参考库：T01.html–T40.html + specs/T01.md–T40.md
+- 共享设计系统与 SVG 图表语法手册：DESIGN_SYSTEM_LIVING_GUIDE.md
+================================================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T40｜三层活模板体系与最终交付总门户（L1+L2+L3 全套 42 模板）</title>
+  <style>
+    :root {
+      --navy:#0A192F; --primary:#1A356C; --accent:#1677FF; --accent-soft:#EFF6FF; --accent-border:#BFDBFE;
+      --teal:#0D9488; --teal-soft:#F0FDFA; --teal-border:#99F6E4;
+      --amber:#D97706; --amber-soft:#FFFBEB; --amber-border:#FDE68A;
+      --red:#DC2626; --red-soft:#FEF2F2; --red-border:#FECACA;
+      --ink:#0F172A; --ink-2:#334155; --muted:#64748B; --bg:#ECF1F7; --paper:#FFF; --surface:#F8FAFC;
+      --border:#E2E8F0; --border-strong:#CBD5E1;
+      --font-sans:'Inter','Microsoft YaHei','PingFang SC',sans-serif;
+      --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:var(--font-sans); background:var(--bg); color:var(--ink); font-size:14px; line-height:1.68; padding:24px 20px 56px; }
+    .page { max-width:1200px; margin:0 auto; background:var(--paper); border:1px solid var(--border-strong); box-shadow:0 20px 50px rgba(10,25,47,0.08); }
+    .top-bar { height:6px; background:linear-gradient(90deg,var(--navy),var(--primary),var(--accent),var(--teal)); }
+    .hero { padding:30px 36px 24px; border-bottom:1px solid var(--border-strong); background:linear-gradient(180deg,#FFF 0%,#F8FAFC 100%); }
+    .eyebrow { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .badge { font-family:var(--font-mono); font-size:11px; font-weight:800; padding:2px 9px; background:var(--navy); color:#FFF; }
+    .badge.blue { background:var(--accent-soft); color:var(--accent); border:1px solid var(--accent-border); }
+    .badge.teal { background:var(--teal-soft); color:var(--teal); border:1px solid var(--teal-border); }
+    h1 { font-size:28px; font-weight:800; color:var(--navy); line-height:1.25; }
+    .sub { margin-top:8px; color:var(--ink-2); font-size:14px; max-width:920px; }
+
+    .section { padding:28px 36px; border-bottom:1px solid var(--border-strong); }
+    .sec-h { font-size:18px; font-weight:800; color:var(--navy); margin-bottom:14px; padding-left:12px; border-left:4px solid var(--accent); }
+    .master-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .master-card { display:block; text-decoration:none; border:1px solid var(--border-strong); border-top:5px solid var(--teal); background:var(--teal-soft); padding:20px 22px; transition:all 0.16s; }
+    .master-card.l2 { border-top-color:var(--accent); background:var(--accent-soft); }
+    .master-card:hover { transform:translateY(-2px); box-shadow:0 10px 26px rgba(10,25,47,0.1); }
+    .mc-k { font-family:var(--font-mono); font-size:11px; font-weight:800; color:var(--teal); letter-spacing:0.6px; }
+    .master-card.l2 .mc-k { color:var(--accent); }
+    .mc-t { font-size:19px; font-weight:800; color:var(--navy); margin:5px 0 7px; }
+    .mc-d { font-size:13px; color:var(--ink-2); margin-bottom:12px; }
+    .mc-go { font-size:12.5px; font-weight:800; color:var(--navy); }
+
+    .guide-strip { margin-top:16px; background:var(--surface); border:1px solid var(--border-strong); border-left:4px solid var(--navy); padding:13px 16px; font-size:13px; color:var(--ink-2); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+    .filter-bar { display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:16px; }
+    .search { border:1px solid var(--border-strong); padding:7px 11px; font-size:13px; min-width:250px; outline:none; }
+    .search:focus { border-color:var(--accent); }
+    .f-btn { background:var(--surface); border:1px solid var(--border-strong); padding:6px 11px; font-size:12px; font-weight:700; color:var(--ink-2); cursor:pointer; }
+    .f-btn.active { background:var(--navy); color:#FFF; border-color:var(--navy); }
+
+    .tpl-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; }
+    .tpl-card { display:flex; flex-direction:column; text-decoration:none; background:var(--surface); border:1px solid var(--border-strong); border-top:3px solid var(--primary); padding:13px 14px; transition:all 0.14s; }
+    .tpl-card:hover { border-color:var(--accent); background:var(--accent-soft); transform:translateY(-2px); }
+    .tc-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
+    .mono { font-family:var(--font-mono); font-weight:800; color:var(--primary); font-size:13.5px; }
+    .tc-title { font-size:13.8px; font-weight:800; color:var(--navy); line-height:1.35; margin-bottom:6px; }
+    .tc-desc { font-size:11.8px; color:var(--muted); flex:1; line-height:1.45; }
+    .tc-foot { margin-top:10px; padding-top:7px; border-top:1px dashed var(--border); display:flex; justify-content:space-between; font-size:11px; color:var(--muted); }
+    .tc-go { color:var(--accent); font-weight:700; }
+
+    .pill { display:inline-block; font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:3px; }
+    .pill-blue { background:var(--accent-soft); color:var(--accent); border:1px solid var(--accent-border); }
+    .pill-navy { background:#E2E8F0; color:var(--navy); border:1px solid #94A3B8; }
+    .pill-teal { background:var(--teal-soft); color:var(--teal); border:1px solid var(--teal-border); }
+    .pill-amber { background:var(--amber-soft); color:var(--amber); border:1px solid var(--amber-border); }
+    .pill-red { background:var(--red-soft); color:var(--red); border:1px solid var(--red-border); }
+
+    .colophon { padding:15px 36px; background:var(--navy); color:#94A3B8; font-size:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+    .colophon strong { color:#FFF; }
+    @media (max-width:1024px) { .master-grid, .tpl-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:640px) { .master-grid, .tpl-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top-bar"></div>
+    <header class="hero">
+      <div class="eyebrow">
+        <span class="badge">v7.0 全套活模板体系</span>
+        <span class="badge teal">AI 仿写参考范式 · 非死板 JSON 填空</span>
+        <span class="badge blue">L1 全域总纲 × L2 单链总纲 × L3 40套专项</span>
+      </div>
+      <h1>产业链智能体 · 三层活模板全景交付总门户</h1>
+      <p class="sub">本包全面升级为<strong>「活模板（Living Generative Reference）」</strong>体系：所有 42 套 HTML 文件与对应 42 份 Markdown 蓝图共同构成 AI 的视觉风格、图表语法与分析逻辑参考库。AI 在实际执行任务时，自由借鉴本体系的出版级审美与组件语法，按真实目标行业自适应生成专属 HTML5 深度报告，绝不被固定 JSON 格子束缚。</p>
+    </header>
+
+    <section class="section">
+      <h2 class="sec-h">一、顶层机会发现总纲活模板（直供四链融合智能体）</h2>
+      <div class="master-grid">
+        <a href="ICA_PORTFOLIO.html" class="master-card">
+          <div class="mc-k">L1 · MULTI-DOMAIN PORTFOLIO MASTER</div>
+          <div class="mc-t">ICA_PORTFOLIO｜全域多级产业链机会发现总模板</div>
+          <div class="mc-d">面向半导体、AI、能源、通信空天、材料、装备、交通、生命安全等全经济 14 个 L0 宏观域：内置 L0→L1→L2 三级交互下钻台、四级渐进剪枝漏斗、5维无量纲对标四象限、跨领域耦合网络、H1/H2/H3/哨兵四池与全局组合载荷接口。</div>
+          <div class="mc-go">点击打开 L1 全域总纲活模板样板 →</div>
+        </a>
+        <a href="ICA_FINAL.html" class="master-card l2">
+          <div class="mc-k">L2 · SINGLE-CHAIN OPPORTUNITY MASTER</div>
+          <div class="mc-t">ICA_FINAL｜单产业链机会发现全景总模板</div>
+          <div class="mc-d">承接 L1 筛出的任意 H2 主战场细分链，沿“全景边界→工艺与BOM利润池→供需产能剪刀差→瓶颈因果与破局→政策合规冲击→竞争绑定空位→机会线索卡与三链交接”七步闭环深度穿透，输出标准化 `industry_fusion_payload.json`。</div>
+          <div class="mc-go">点击打开 L2 单链总纲活模板样板 →</div>
+        </a>
+      </div>
+      <div class="guide-strip">
+        <div><strong>共享 AI 视觉与原生 SVG 图表语法总手册：</strong><code>04_templates/DESIGN_SYSTEM_LIVING_GUIDE.md</code>（含权威蓝白配色、双版式规范与 14 类零 CDN 原生矢量 SVG 图表选配法则）</div>
+        <div><strong>四级产业全集底图：</strong><code>05_schemas/industry_taxonomy_L0_L1_L2.json</code></div>
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom:none;">
+      <h2 class="sec-h">二、L3 40 套原子专项活模板参考库（T01–T40 全量保留并升级蓝图）</h2>
+      <div class="filter-bar" id="fbar">
+        <input class="search" id="fsearch" type="text" placeholder="搜索模板编号、名称或字段（如 T12、BOM、财务、政策）...">
+        <button type="button" class="f-btn active" data-cat="全部">全部 (40)</button>
+        <button type="button" class="f-btn" data-cat="立项">立项 (3)</button>
+        <button type="button" class="f-btn" data-cat="情报">情报 (4)</button>
+        <button type="button" class="f-btn" data-cat="政策">政策 (4)</button>
+        <button type="button" class="f-btn" data-cat="产业">产业 (9)</button>
+        <button type="button" class="f-btn" data-cat="竞争">竞争 (8)</button>
+        <button type="button" class="f-btn" data-cat="融合">融合 (4)</button>
+        <button type="button" class="f-btn" data-cat="知识资产">知识资产 (4)</button>
+        <button type="button" class="f-btn" data-cat="QA">QA (3)</button>
+        <button type="button" class="f-btn" data-cat="交付">交付 (1)</button>
+      </div>
+      <div class="tpl-grid" id="tgrid">
+      <a href="T01.html" class="tpl-card" data-cat="立项" data-text="t01 产业研究对象识别卡 立项 对象名称、分类、核心产品、关键技术、地域、研究动机、初步边界">
+        <div class="tc-top"><span class="mono">T01</span><span class="pill pill-navy">立项</span></div>
+        <div class="tc-title">产业研究对象识别卡</div>
+        <div class="tc-desc">对象名称、分类、核心产品、关键技术、地域、研究动机、初步边界</div>
+        <div class="tc-foot"><span>蓝图: specs/T01.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T02.html" class="tpl-card" data-cat="立项" data-text="t02 产业研究边界说明书 立项 纳入范围、排除范围、产业链边界、地域、时间、统计口径、争议项">
+        <div class="tc-top"><span class="mono">T02</span><span class="pill pill-navy">立项</span></div>
+        <div class="tc-title">产业研究边界说明书</div>
+        <div class="tc-desc">纳入范围、排除范围、产业链边界、地域、时间、统计口径、争议项</div>
+        <div class="tc-foot"><span>蓝图: specs/T02.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T03.html" class="tpl-card" data-cat="立项" data-text="t03 产业研究任务立项书 立项 目标、关键问题、任务模式、模块、交付物、数据要求、依赖、风险">
+        <div class="tc-top"><span class="mono">T03</span><span class="pill pill-navy">立项</span></div>
+        <div class="tc-title">产业研究任务立项书</div>
+        <div class="tc-desc">目标、关键问题、任务模式、模块、交付物、数据要求、依赖、风险</div>
+        <div class="tc-foot"><span>蓝图: specs/T03.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T04.html" class="tpl-card" data-cat="情报" data-text="t04 全球产业情报搜集计划 情报 来源层级、检索式、语言、地域、时间窗、主题覆盖">
+        <div class="tc-top"><span class="mono">T04</span><span class="pill pill-blue">情报</span></div>
+        <div class="tc-title">全球产业情报搜集计划</div>
+        <div class="tc-desc">来源层级、检索式、语言、地域、时间窗、主题覆盖</div>
+        <div class="tc-foot"><span>蓝图: specs/T04.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T05.html" class="tpl-card" data-cat="情报" data-text="t05 全球产业主体发现图谱 情报 主体名称、类型、地域、业务、环节、别名、证据">
+        <div class="tc-top"><span class="mono">T05</span><span class="pill pill-blue">情报</span></div>
+        <div class="tc-title">全球产业主体发现图谱</div>
+        <div class="tc-desc">主体名称、类型、地域、业务、环节、别名、证据</div>
+        <div class="tc-foot"><span>蓝图: specs/T05.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T06.html" class="tpl-card" data-cat="情报" data-text="t06 产业事件时间轴 情报 事件类型、主体、事件日期、发布日期、地点、描述、证据">
+        <div class="tc-top"><span class="mono">T06</span><span class="pill pill-blue">情报</span></div>
+        <div class="tc-title">产业事件时间轴</div>
+        <div class="tc-desc">事件类型、主体、事件日期、发布日期、地点、描述、证据</div>
+        <div class="tc-foot"><span>蓝图: specs/T06.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T07.html" class="tpl-card" data-cat="情报" data-text="t07 产业证据中心与覆盖审计 情报 证据id、来源、链接、原文定位、可信度、核验状态、关联结论">
+        <div class="tc-top"><span class="mono">T07</span><span class="pill pill-blue">情报</span></div>
+        <div class="tc-title">产业证据中心与覆盖审计</div>
+        <div class="tc-desc">证据ID、来源、链接、原文定位、可信度、核验状态、关联结论</div>
+        <div class="tc-foot"><span>蓝图: specs/T07.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T08.html" class="tpl-card" data-cat="政策" data-text="t08 政策产业名录 政策 政策名称、文号、发布部门、层级、日期、有效状态、产业环节">
+        <div class="tc-top"><span class="mono">T08</span><span class="pill pill-amber">政策</span></div>
+        <div class="tc-title">政策产业名录</div>
+        <div class="tc-desc">政策名称、文号、发布部门、层级、日期、有效状态、产业环节</div>
+        <div class="tc-foot"><span>蓝图: specs/T08.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T09.html" class="tpl-card" data-cat="政策" data-text="t09 政策基础档案 政策 政策元数据、原文链接、适用对象、地域、有效期、附件">
+        <div class="tc-top"><span class="mono">T09</span><span class="pill pill-amber">政策</span></div>
+        <div class="tc-title">政策基础档案</div>
+        <div class="tc-desc">政策元数据、原文链接、适用对象、地域、有效期、附件</div>
+        <div class="tc-foot"><span>蓝图: specs/T09.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T10.html" class="tpl-card" data-cat="政策" data-text="t10 政策核心内容解析 政策 目标、重点领域、工具、财政金融、技术、市场、监管、标准">
+        <div class="tc-top"><span class="mono">T10</span><span class="pill pill-amber">政策</span></div>
+        <div class="tc-title">政策核心内容解析</div>
+        <div class="tc-desc">目标、重点领域、工具、财政金融、技术、市场、监管、标准</div>
+        <div class="tc-foot"><span>蓝图: specs/T10.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T11.html" class="tpl-card" data-cat="政策" data-text="t11 政策影响分析及关联图谱 政策 政策工具、产业环节、影响方向、作用机制、企业主体、证据">
+        <div class="tc-top"><span class="mono">T11</span><span class="pill pill-amber">政策</span></div>
+        <div class="tc-title">政策影响分析及关联图谱</div>
+        <div class="tc-desc">政策工具、产业环节、影响方向、作用机制、企业主体、证据</div>
+        <div class="tc-foot"><span>蓝图: specs/T11.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T12.html" class="tpl-card" data-cat="产业" data-text="t12 产业链结构图谱 产业 产业环节、产品、技术、投入产出关系、主体、证据">
+        <div class="tc-top"><span class="mono">T12</span><span class="pill pill-teal">产业</span></div>
+        <div class="tc-title">产业链结构图谱</div>
+        <div class="tc-desc">产业环节、产品、技术、投入产出关系、主体、证据</div>
+        <div class="tc-foot"><span>蓝图: specs/T12.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T13.html" class="tpl-card" data-cat="产业" data-text="t13 产业发展现状分析 产业 阶段、市场规模、增速、供需、区域、商业化、指标口径">
+        <div class="tc-top"><span class="mono">T13</span><span class="pill pill-teal">产业</span></div>
+        <div class="tc-title">产业发展现状分析</div>
+        <div class="tc-desc">阶段、市场规模、增速、供需、区域、商业化、指标口径</div>
+        <div class="tc-foot"><span>蓝图: specs/T13.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T14.html" class="tpl-card" data-cat="产业" data-text="t14 产业主体信息卡 产业 主体基本信息、产品、技术、环节、市场地位、来源">
+        <div class="tc-top"><span class="mono">T14</span><span class="pill pill-teal">产业</span></div>
+        <div class="tc-title">产业主体信息卡</div>
+        <div class="tc-desc">主体基本信息、产品、技术、环节、市场地位、来源</div>
+        <div class="tc-foot"><span>蓝图: specs/T14.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T15.html" class="tpl-card" data-cat="产业" data-text="t15 科研资源与创新平台图谱 产业 高校、院所、实验室、平台、技术方向、合作项目">
+        <div class="tc-top"><span class="mono">T15</span><span class="pill pill-teal">产业</span></div>
+        <div class="tc-title">科研资源与创新平台图谱</div>
+        <div class="tc-desc">高校、院所、实验室、平台、技术方向、合作项目</div>
+        <div class="tc-foot"><span>蓝图: specs/T15.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T16.html" class="tpl-card" data-cat="产业" data-text="t16 产业壁垒清单 产业 壁垒类型、涉及环节、事实、影响范围、证据">
+        <div class="tc-top"><span class="mono">T16</span><span class="pill pill-teal">产业</span></div>
+        <div class="tc-title">产业壁垒清单</div>
+        <div class="tc-desc">壁垒类型、涉及环节、事实、影响范围、证据</div>
+        <div class="tc-foot"><span>蓝图: specs/T16.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T17.html" class="tpl-card" data-cat="产业" data-text="t17 产业壁垒事实与成因分析 产业 事实表现、形成原因、控制主体、技术/商业机制、证据">
+        <div class="tc-top"><span class="mono">T17</span><span class="pill pill-teal">产业</span></div>
+        <div class="tc-title">产业壁垒事实与成因分析</div>
+        <div class="tc-desc">事实表现、形成原因、控制主体、技术/商业机制、证据</div>
+        <div class="tc-foot"><span>蓝图: specs/T17.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T18.html" class="tpl-card" data-cat="产业" data-text="t18 产业壁垒数据看板 产业 指标、数值、单位、年份、地域、来源、缺失情况">
+        <div class="tc-top"><span class="mono">T18</span><span class="pill pill-teal">产业</span></div>
+        <div class="tc-title">产业壁垒数据看板</div>
+        <div class="tc-desc">指标、数值、单位、年份、地域、来源、缺失情况</div>
+        <div class="tc-foot"><span>蓝图: specs/T18.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T19.html" class="tpl-card" data-cat="产业" data-text="t19 产业壁垒突破案例 产业 案例主体、壁垒、策略、过程、时间、结果、可复制条件">
+        <div class="tc-top"><span class="mono">T19</span><span class="pill pill-teal">产业</span></div>
+        <div class="tc-title">产业壁垒突破案例</div>
+        <div class="tc-desc">案例主体、壁垒、策略、过程、时间、结果、可复制条件</div>
+        <div class="tc-foot"><span>蓝图: specs/T19.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T20.html" class="tpl-card" data-cat="产业" data-text="t20 产业核心信息卡 产业 产业定义、链条、关键技术、主体、市场、壁垒、趋势、证据">
+        <div class="tc-top"><span class="mono">T20</span><span class="pill pill-teal">产业</span></div>
+        <div class="tc-title">产业核心信息卡</div>
+        <div class="tc-desc">产业定义、链条、关键技术、主体、市场、壁垒、趋势、证据</div>
+        <div class="tc-foot"><span>蓝图: specs/T20.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T21.html" class="tpl-card" data-cat="竞争" data-text="t21 竞争者识别与分层图谱 竞争 竞争者、类别、产品/市场重叠、地域、纳入理由">
+        <div class="tc-top"><span class="mono">T21</span><span class="pill pill-blue">竞争</span></div>
+        <div class="tc-title">竞争者识别与分层图谱</div>
+        <div class="tc-desc">竞争者、类别、产品/市场重叠、地域、纳入理由</div>
+        <div class="tc-foot"><span>蓝图: specs/T21.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T22.html" class="tpl-card" data-cat="竞争" data-text="t22 竞争对手战略全景 竞争 定位、目标、业务、产品、技术、投资、合作、市场、财务、全球化">
+        <div class="tc-top"><span class="mono">T22</span><span class="pill pill-blue">竞争</span></div>
+        <div class="tc-title">竞争对手战略全景</div>
+        <div class="tc-desc">定位、目标、业务、产品、技术、投资、合作、市场、财务、全球化</div>
+        <div class="tc-foot"><span>蓝图: specs/T22.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T23.html" class="tpl-card" data-cat="竞争" data-text="t23 竞争对手产品布局图谱 竞争 产品、型号、参数、发布时间、场景、价格（如有）、路线">
+        <div class="tc-top"><span class="mono">T23</span><span class="pill pill-blue">竞争</span></div>
+        <div class="tc-title">竞争对手产品布局图谱</div>
+        <div class="tc-desc">产品、型号、参数、发布时间、场景、价格（如有）、路线</div>
+        <div class="tc-foot"><span>蓝图: specs/T23.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T24.html" class="tpl-card" data-cat="竞争" data-text="t24 竞争对手产业布局图谱 竞争 材料、零部件、制造基地、集成、应用、产能、供应链">
+        <div class="tc-top"><span class="mono">T24</span><span class="pill pill-blue">竞争</span></div>
+        <div class="tc-title">竞争对手产业布局图谱</div>
+        <div class="tc-desc">材料、零部件、制造基地、集成、应用、产能、供应链</div>
+        <div class="tc-foot"><span>蓝图: specs/T24.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T25.html" class="tpl-card" data-cat="竞争" data-text="t25 竞争对手合资合作图谱 竞争 双方、形式、日期、金额、目的、范围、进展、成果">
+        <div class="tc-top"><span class="mono">T25</span><span class="pill pill-blue">竞争</span></div>
+        <div class="tc-title">竞争对手合资合作图谱</div>
+        <div class="tc-desc">双方、形式、日期、金额、目的、范围、进展、成果</div>
+        <div class="tc-foot"><span>蓝图: specs/T25.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T26.html" class="tpl-card" data-cat="竞争" data-text="t26 竞争对手技术研发图谱 竞争 技术方向、路线、项目、专利、研发中心、投入、成果">
+        <div class="tc-top"><span class="mono">T26</span><span class="pill pill-blue">竞争</span></div>
+        <div class="tc-title">竞争对手技术研发图谱</div>
+        <div class="tc-desc">技术方向、路线、项目、专利、研发中心、投入、成果</div>
+        <div class="tc-foot"><span>蓝图: specs/T26.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T27.html" class="tpl-card" data-cat="竞争" data-text="t27 竞争对手经营财务分析 竞争 营收、利润、毛利、研发、资本开支、现金流、产销、币种口径">
+        <div class="tc-top"><span class="mono">T27</span><span class="pill pill-blue">竞争</span></div>
+        <div class="tc-title">竞争对手经营财务分析</div>
+        <div class="tc-desc">营收、利润、毛利、研发、资本开支、现金流、产销、币种口径</div>
+        <div class="tc-foot"><span>蓝图: specs/T27.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T28.html" class="tpl-card" data-cat="竞争" data-text="t28 竞争对手全球化布局地图 竞争 海外市场、子公司、研发/生产基地、销售、认证、合作">
+        <div class="tc-top"><span class="mono">T28</span><span class="pill pill-blue">竞争</span></div>
+        <div class="tc-title">竞争对手全球化布局地图</div>
+        <div class="tc-desc">海外市场、子公司、研发/生产基地、销售、认证、合作</div>
+        <div class="tc-foot"><span>蓝图: specs/T28.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T29.html" class="tpl-card" data-cat="融合" data-text="t29 政策产业竞争三端关联图 融合 政策、产业环节、企业、竞争关系、影响路径、证据">
+        <div class="tc-top"><span class="mono">T29</span><span class="pill pill-red">融合</span></div>
+        <div class="tc-title">政策产业竞争三端关联图</div>
+        <div class="tc-desc">政策、产业环节、企业、竞争关系、影响路径、证据</div>
+        <div class="tc-foot"><span>蓝图: specs/T29.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T30.html" class="tpl-card" data-cat="融合" data-text="t30 产业关键变量分析 融合 变量类别、状态、历史变化、趋势、影响环节、主体、指标、置信度">
+        <div class="tc-top"><span class="mono">T30</span><span class="pill pill-red">融合</span></div>
+        <div class="tc-title">产业关键变量分析</div>
+        <div class="tc-desc">变量类别、状态、历史变化、趋势、影响环节、主体、指标、置信度</div>
+        <div class="tc-foot"><span>蓝图: specs/T30.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T31.html" class="tpl-card" data-cat="融合" data-text="t31 产业机会风险地图 融合 机会/风险、层级、概率、影响、触发条件、证据、应对">
+        <div class="tc-top"><span class="mono">T31</span><span class="pill pill-red">融合</span></div>
+        <div class="tc-title">产业机会风险地图</div>
+        <div class="tc-desc">机会/风险、层级、概率、影响、触发条件、证据、应对</div>
+        <div class="tc-foot"><span>蓝图: specs/T31.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T32.html" class="tpl-card" data-cat="融合" data-text="t32 产业综合研判报告 融合 核心判断、驱动因素、约束、情景、反证、建议、局限">
+        <div class="tc-top"><span class="mono">T32</span><span class="pill pill-red">融合</span></div>
+        <div class="tc-title">产业综合研判报告</div>
+        <div class="tc-desc">核心判断、驱动因素、约束、情景、反证、建议、局限</div>
+        <div class="tc-foot"><span>蓝图: specs/T32.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T33.html" class="tpl-card" data-cat="知识资产" data-text="t33 产业实体数据库 知识资产 实体id、名称、别名、类型、地域、业务、版本、证据">
+        <div class="tc-top"><span class="mono">T33</span><span class="pill pill-teal">知识资产</span></div>
+        <div class="tc-title">产业实体数据库</div>
+        <div class="tc-desc">实体ID、名称、别名、类型、地域、业务、版本、证据</div>
+        <div class="tc-foot"><span>蓝图: specs/T33.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T34.html" class="tpl-card" data-cat="知识资产" data-text="t34 产业关系网络数据库 知识资产 关系id、起止实体、关系类型、有效时间、置信度、证据">
+        <div class="tc-top"><span class="mono">T34</span><span class="pill pill-teal">知识资产</span></div>
+        <div class="tc-title">产业关系网络数据库</div>
+        <div class="tc-desc">关系ID、起止实体、关系类型、有效时间、置信度、证据</div>
+        <div class="tc-foot"><span>蓝图: specs/T34.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T35.html" class="tpl-card" data-cat="知识资产" data-text="t35 产业事件与指标中心 知识资产 事件、指标、单位、期间、地域、口径、来源、更新时间">
+        <div class="tc-top"><span class="mono">T35</span><span class="pill pill-teal">知识资产</span></div>
+        <div class="tc-title">产业事件与指标中心</div>
+        <div class="tc-desc">事件、指标、单位、期间、地域、口径、来源、更新时间</div>
+        <div class="tc-foot"><span>蓝图: specs/T35.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T36.html" class="tpl-card" data-cat="知识资产" data-text="t36 产业研究成果中心 知识资产 成果目录、模块状态、版本、更新时间、证据入口、文件链接">
+        <div class="tc-top"><span class="mono">T36</span><span class="pill pill-teal">知识资产</span></div>
+        <div class="tc-title">产业研究成果中心</div>
+        <div class="tc-desc">成果目录、模块状态、版本、更新时间、证据入口、文件链接</div>
+        <div class="tc-foot"><span>蓝图: specs/T36.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T37.html" class="tpl-card" data-cat="QA" data-text="t37 产业情报质量验收报告 qa 来源质量、证据覆盖、时间、冲突、可信度、缺口">
+        <div class="tc-top"><span class="mono">T37</span><span class="pill pill-navy">QA</span></div>
+        <div class="tc-title">产业情报质量验收报告</div>
+        <div class="tc-desc">来源质量、证据覆盖、时间、冲突、可信度、缺口</div>
+        <div class="tc-foot"><span>蓝图: specs/T37.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T38.html" class="tpl-card" data-cat="QA" data-text="t38 产业研究完整性验收 qa 政策/产业/竞争覆盖、必需模块、未完成项、依赖状态">
+        <div class="tc-top"><span class="mono">T38</span><span class="pill pill-navy">QA</span></div>
+        <div class="tc-title">产业研究完整性验收</div>
+        <div class="tc-desc">政策/产业/竞争覆盖、必需模块、未完成项、依赖状态</div>
+        <div class="tc-foot"><span>蓝图: specs/T38.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T39.html" class="tpl-card" data-cat="QA" data-text="t39 html可视化质量报告 qa 导航、图表、字体、响应式、打印、链接、离线降级">
+        <div class="tc-top"><span class="mono">T39</span><span class="pill pill-navy">QA</span></div>
+        <div class="tc-title">HTML可视化质量报告</div>
+        <div class="tc-desc">导航、图表、字体、响应式、打印、链接、离线降级</div>
+        <div class="tc-foot"><span>蓝图: specs/T39.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a>
+      <a href="T40.html" class="tpl-card" data-cat="交付" data-text="t40 产业研究最终交付包 交付 成果目录、执行摘要、模块状态、数据文件、证据索引、版本">
+        <div class="tc-top"><span class="mono">T40</span><span class="pill pill-navy">交付</span></div>
+        <div class="tc-title">产业研究最终交付包</div>
+        <div class="tc-desc">成果目录、执行摘要、模块状态、数据文件、证据索引、版本</div>
+        <div class="tc-foot"><span>蓝图: specs/T40.md</span><span class="tc-go">查看活模板样板 →</span></div>
+      </a></div>
+    </section>
+
+    <footer class="colophon">
+      <div><strong>产业链智能体 · v7.0 三层全套活模板角色包</strong>（L1 + L2 + L3 共 42 套活模板）</div>
+      <div>更新日期：2026-11-24 ｜ 适配 Codex / Hermes / Harness 智能体客户端</div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const inp = document.getElementById('fsearch');
+      const cards = document.querySelectorAll('.tpl-card');
+      let cur = '全部';
+      function apply() {
+        const q = (inp.value || '').trim().toLowerCase();
+        cards.forEach(c => {
+          const okC = cur === '全部' || c.dataset.cat === cur;
+          const okQ = !q || (c.dataset.text || '').includes(q);
+          c.style.display = (okC && okQ) ? '' : 'none';
+        });
+      }
+      inp.addEventListener('input', apply);
+      document.querySelectorAll('#fbar .f-btn').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('#fbar .f-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active'); cur = b.dataset.cat; apply();
+      }));
+    })();
+  </script>
+</body>
+</html>

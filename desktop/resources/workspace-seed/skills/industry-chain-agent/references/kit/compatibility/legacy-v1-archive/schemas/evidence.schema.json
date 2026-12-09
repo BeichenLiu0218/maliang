@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "证据对象",
+  "type": "object",
+  "required": [
+    "evidence_id",
+    "source",
+    "claim_supported",
+    "retrieved_at"
+  ],
+  "properties": {
+    "evidence_id": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "published_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "retrieved_at": {
+      "type": "string"
+    },
+    "url_or_record_id": {
+      "type": "string"
+    },
+    "claim_supported": {
+      "type": "string"
+    },
+    "quality": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "unverified"
+      ]
+    },
+    "access_scope": {
+      "type": "string"
+    }
+  }
+}

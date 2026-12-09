@@ -7,6 +7,8 @@ __pycache__/
 venv*
 *.pyc
 python
+# 例外：便携 Python 离线包是打包资源（extraResources），必须进源码树
+!desktop/resources/python/
 config.json
 QR.png
 nohup.out
@@ -83,3 +85,11 @@ docker/agent-mail-data/
 desktop/_old_renderer_dist/
 desktop/node_modules.partial/
 desktop/index.html
+
+# 打包/调试临时产物
+_old_renderer*
+_asar_*
+_pkgcheck*
+desktop/_asar_*
+desktop/_old_renderer*
+*.tmp

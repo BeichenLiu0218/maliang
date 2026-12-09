@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Capital Event",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_type",
+    "event_date",
+    "transaction_status",
+    "evidence_ids"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "enum": [
+        "equity_financing",
+        "debt_financing",
+        "fund_formation",
+        "fundraising_close",
+        "investment",
+        "merger_acquisition",
+        "ipo",
+        "follow_on_offering",
+        "bond_issuance",
+        "divestment",
+        "exit",
+        "restructuring",
+        "other"
+      ]
+    },
+    "event_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "reported_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "transaction_status": {
+      "enum": [
+        "rumor",
+        "intention",
+        "announced",
+        "signed",
+        "regulatory_approval",
+        "closed",
+        "terminated",
+        "withdrawn",
+        "unknown"
+      ]
+    },
+    "amount": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "amount_basis": {
+      "enum": [
+        "disclosed",
+        "media_estimate",
+        "fund_target",
+        "fund_first_close",
+        "fund_final_close",
+        "credit_limit",
+        "drawn_amount",
+        "undisclosed",
+        "unknown"
+      ]
+    },
+    "round": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "valuation": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "valuation_currency": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "investors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "target_entities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sector_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": true
+}

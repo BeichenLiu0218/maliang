@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "title": "Assessment",
+  "required": [
+    "assessment_id",
+    "assessment_type",
+    "object_id",
+    "as_of_date",
+    "method_version",
+    "conclusion_status"
+  ],
+  "properties": {
+    "assessment_id": {
+      "type": "string"
+    },
+    "assessment_type": {
+      "enum": [
+        "emerging",
+        "disruptive",
+        "opportunity",
+        "readiness",
+        "breakthrough",
+        "trend",
+        "application",
+        "impact",
+        "capability",
+        "gap",
+        "strategic_value",
+        "portfolio"
+      ]
+    },
+    "object_id": {
+      "type": "string"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "method_version": {
+      "type": "string"
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "conclusion_status": {
+      "enum": [
+        "supported",
+        "conditional",
+        "insufficient_evidence",
+        "not_assessed"
+      ]
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "counter_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "not_assessed"
+      ]
+    }
+  }
+}

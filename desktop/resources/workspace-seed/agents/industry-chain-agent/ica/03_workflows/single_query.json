@@ -1,0 +1,17 @@
+{
+  "workflow_id": "single_query",
+  "scope": "ICA_internal_only",
+  "description": "产业单项查询与证据核验",
+  "skills": [
+    "S01",
+    "S02",
+    "S07",
+    "S20"
+  ],
+  "team_collaboration": "If specialist work outside ICA scope is required, emit a collaboration request; do not launch another role.",
+  "completion_status": [
+    "completed",
+    "partial",
+    "blocked"
+  ]
+}

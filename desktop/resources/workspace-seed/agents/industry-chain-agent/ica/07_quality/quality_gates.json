@@ -1,0 +1,21 @@
+{
+  "version":"1.0",
+  "gates":[
+    {"id":"Q01","name":"范围一致性","severity":"critical","rule":"成果范围与立项范围一致；偏离需说明并获用户确认"},
+    {"id":"Q02","name":"证据可追溯","severity":"critical","rule":"关键事实与结论具备 evidence_id；来源可定位"},
+    {"id":"Q03","name":"事实推断预测分离","severity":"critical","rule":"所有关键判断标注 fact/inference/forecast"},
+    {"id":"Q04","name":"时间与口径完整","severity":"high","rule":"指标含年份、地域、单位、统计口径；事件日期与发布日期分离"},
+    {"id":"Q05","name":"实体关系准确","severity":"critical","rule":"关系有类型、有效时间和证据；不得由共现推断关系"},
+    {"id":"Q06","name":"缺口透明","severity":"high","rule":"缺失、无权限、源不可用、待核验状态区分"},
+    {"id":"Q07","name":"HTML可用性","severity":"high","rule":"页面可打开、导航有效、响应式、打印样式可用"},
+    {"id":"Q08","name":"图表真实性","severity":"critical","rule":"图表必须基于真实输入数据；无数据时显示缺口"},
+    {"id":"Q09","name":"交付完整性","severity":"high","rule":"清单内文件存在；目录、链接、版本和状态一致"},
+    {"id":"Q10","name":"安全与权限","severity":"critical","rule":"不写入密钥；不越权读写；外部操作遵守宿主权限"},
+    {"id":"Q11","name":"五层穿透完整性","severity":"high","rule":"研究型交付（industry/competition/topic/full/L1/L2）须覆盖五层穿透（宏观政策→产业结构→竞争格局→商业模式与价值捕获→企业能力），不适用层须显式声明裁剪理由；重要判断写明 framework_used+输入证据 evidence_id+推导过程；结论必须到达 So What 决策层（决策门/止损条件/资源含义/边界交接至少居其一），禁止「建议关注/持续跟踪」式无决策含义结论；研究型交付缺 So What 层按 critical 处理（overall 不得 pass）；框架与证据冲突时以证据为准、结论降级留痕；反模式扫描见 skills/ica-main/references/METHODOLOGY.md §7（2026-11-25 方法论升级新增，Q01-Q10 原文不变）"}
+  ],
+  "overall_status_rules":{
+    "pass":"所有critical通过且high无未解释失败",
+    "pass_with_gaps":"critical通过，存在已披露的非关键缺口",
+    "fail":"任一critical失败或关键交付不可用"
+  }
+}

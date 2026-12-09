@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "S14 技术突破分析 Input",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "skill_id": {
+      "const": "technology_breakthrough_analysis"
+    },
+    "skill_version": {
+      "const": "2.0.0"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "claimed_breakthrough": {
+          "type": "string"
+        },
+        "baseline": {
+          "type": "string"
+        },
+        "technical_evidence": {
+          "type": "string"
+        },
+        "test_conditions": {
+          "type": "string"
+        },
+        "independent_validation": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "claimed_breakthrough",
+        "baseline",
+        "technical_evidence",
+        "test_conditions",
+        "independent_validation"
+      ],
+      "additionalProperties": true
+    },
+    "upstream_outputs": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "task_id",
+    "skill_id",
+    "skill_version",
+    "parameters"
+  ]
+}

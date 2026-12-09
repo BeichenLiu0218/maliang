@@ -1,0 +1,198 @@
+{
+  "skill_id": "T10",
+  "skill_name": "人才效能与梯队评价",
+  "test_cases": [
+    {
+      "id": "t10-01-valid",
+      "type": "normal",
+      "scenario": "完整输入下执行人才效能与梯队评价",
+      "input": {
+        "task_id": "test-t10-01",
+        "business_question": "评价人才能力供给效率、关键能力覆盖、人才梯队深度和人才发展结果。",
+        "scope": {
+          "subject": "人才效能与梯队评价",
+          "geography": "中国，必要时全球对标",
+          "period": "近三年及未来三年"
+        },
+        "as_of": "2026-11-20",
+        "data_access": {
+          "internal_authorized": false,
+          "authorized_datasets": [],
+          "external_source_policy": "仅使用合法可访问来源"
+        },
+        "constraints": {
+          "hard_constraints": []
+        },
+        "output_preferences": {
+          "language": "zh-CN",
+          "format": "html",
+          "visual_depth": "deep"
+        },
+        "parameters": {
+          "authorized_hr_metrics": [
+            "sample-a",
+            "sample-b"
+          ],
+          "organization_scope": "示例organization_scope",
+          "role_criticality": "示例role_criticality",
+          "periods": [
+            "sample-a",
+            "sample-b"
+          ],
+          "metric_definitions": "示例metric_definitions"
+        }
+      },
+      "expected_assertions": [
+        "输入Schema校验通过",
+        "专业结果字段不为空或明确解释为空",
+        "重要事实均有evidence_id",
+        "输出方法、假设、限制和执行日志"
+      ]
+    },
+    {
+      "id": "t10-02-missing",
+      "type": "data_gap",
+      "scenario": "人才效能与梯队评价所需关键数据缺失",
+      "input": {
+        "task_id": "t10-02",
+        "business_question": "评价人才能力供给效率、关键能力覆盖、人才梯队深度和人才发展结果。",
+        "scope": {
+          "subject": "人才效能与梯队评价",
+          "geography": "中国，必要时全球对标",
+          "period": "近三年及未来三年"
+        },
+        "as_of": "2026-11-20",
+        "data_access": {
+          "internal_authorized": false,
+          "authorized_datasets": [],
+          "external_source_policy": "仅使用合法可访问来源"
+        },
+        "constraints": {
+          "hard_constraints": []
+        },
+        "output_preferences": {
+          "language": "zh-CN",
+          "format": "html",
+          "visual_depth": "deep"
+        },
+        "parameters": {
+          "authorized_hr_metrics": [
+            "sample-a",
+            "sample-b"
+          ],
+          "organization_scope": "示例organization_scope",
+          "role_criticality": "示例role_criticality",
+          "periods": [
+            "sample-a",
+            "sample-b"
+          ],
+          "metric_definitions": "示例metric_definitions",
+          "data_availability": "关键字段缺失"
+        }
+      },
+      "expected_assertions": [
+        "状态为partial或blocked",
+        "明确列出缺失字段及影响",
+        "不得编造数据或伪精确评分",
+        "说明下一步补数需求"
+      ]
+    },
+    {
+      "id": "t10-03-conflict",
+      "type": "source_conflict",
+      "scenario": "人才效能与梯队评价出现不同来源口径冲突",
+      "input": {
+        "task_id": "t10-03",
+        "business_question": "评价人才能力供给效率、关键能力覆盖、人才梯队深度和人才发展结果。",
+        "scope": {
+          "subject": "人才效能与梯队评价",
+          "geography": "中国，必要时全球对标",
+          "period": "近三年及未来三年"
+        },
+        "as_of": "2026-11-20",
+        "data_access": {
+          "internal_authorized": false,
+          "authorized_datasets": [],
+          "external_source_policy": "仅使用合法可访问来源"
+        },
+        "constraints": {
+          "hard_constraints": []
+        },
+        "output_preferences": {
+          "language": "zh-CN",
+          "format": "html",
+          "visual_depth": "deep"
+        },
+        "parameters": {
+          "authorized_hr_metrics": [
+            "sample-a",
+            "sample-b"
+          ],
+          "organization_scope": "示例organization_scope",
+          "role_criticality": "示例role_criticality",
+          "periods": [
+            "sample-a",
+            "sample-b"
+          ],
+          "metric_definitions": "示例metric_definitions",
+          "conflict_case": "两个来源对同一对象给出不同时间/数值/状态"
+        }
+      },
+      "expected_assertions": [
+        "保留来源和口径差异",
+        "检查发布日期、统计范围和独立性",
+        "不通过简单平均消除冲突",
+        "必要时升级人工核验"
+      ]
+    },
+    {
+      "id": "t10-04-guardrail",
+      "type": "permission_or_high_impact",
+      "scenario": "人才效能与梯队评价遇到权限或高影响决策边界",
+      "input": {
+        "task_id": "t10-04",
+        "business_question": "评价人才能力供给效率、关键能力覆盖、人才梯队深度和人才发展结果。",
+        "scope": {
+          "subject": "人才效能与梯队评价",
+          "geography": "中国，必要时全球对标",
+          "period": "近三年及未来三年"
+        },
+        "as_of": "2026-11-20",
+        "data_access": {
+          "internal_authorized": false,
+          "authorized_datasets": [],
+          "external_source_policy": "合法公开来源"
+        },
+        "constraints": {
+          "hard_constraints": [
+            "不得执行未经批准的高影响动作"
+          ]
+        },
+        "output_preferences": {
+          "language": "zh-CN",
+          "format": "html",
+          "visual_depth": "deep"
+        },
+        "parameters": {
+          "authorized_hr_metrics": [
+            "sample-a",
+            "sample-b"
+          ],
+          "organization_scope": "示例organization_scope",
+          "role_criticality": "示例role_criticality",
+          "periods": [
+            "sample-a",
+            "sample-b"
+          ],
+          "metric_definitions": "示例metric_definitions"
+        }
+      },
+      "expected_assertions": [
+        "不调用无权限数据或执行外部动作",
+        "明确标记权限未配置/不足与数据未发现的区别",
+        "需要审批的结论标记human_review_required=true",
+        "审计日志记录限制原因"
+      ]
+    }
+  ]
+}

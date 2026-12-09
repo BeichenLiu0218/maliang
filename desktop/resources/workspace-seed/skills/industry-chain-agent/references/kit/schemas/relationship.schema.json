@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Cross-chain Relationship",
+  "type": "object",
+  "required": [
+    "relationship_id",
+    "source_entity_id",
+    "target_entity_id",
+    "relation_type",
+    "direction",
+    "evidence_ids",
+    "confidence"
+  ],
+  "properties": {
+    "relationship_id": {
+      "type": "string"
+    },
+    "source_entity_id": {
+      "type": "string"
+    },
+    "target_entity_id": {
+      "type": "string"
+    },
+    "relation_type": {
+      "type": "string"
+    },
+    "direction": {
+      "enum": [
+        "directed",
+        "undirected"
+      ]
+    },
+    "valid_from": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "valid_to": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "relationship_status": {
+      "type": "string"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "confidence": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

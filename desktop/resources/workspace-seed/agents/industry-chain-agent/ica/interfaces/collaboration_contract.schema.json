@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ICA Collaboration Request",
+  "type": "object",
+  "required": [
+    "request_id",
+    "from_role",
+    "request_type",
+    "topic",
+    "reason",
+    "requested_output",
+    "status"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string"
+    },
+    "from_role": {
+      "const": "ICA"
+    },
+    "to_role": {
+      "type": "string",
+      "description": "由团队层解析为实际角色ID，不在ICA包内硬编码其他角色名"
+    },
+    "request_type": {
+      "enum": [
+        "deep_dive",
+        "validation",
+        "data_enrichment",
+        "scenario_input",
+        "other"
+      ]
+    },
+    "topic": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "requested_output": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "industry_research_impact": {
+      "type": "string"
+    },
+    "priority": {
+      "type": "string"
+    },
+    "due_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "status": {
+      "enum": [
+        "proposed",
+        "accepted",
+        "rejected",
+        "completed",
+        "cancelled"
+      ]
+    }
+  }
+}

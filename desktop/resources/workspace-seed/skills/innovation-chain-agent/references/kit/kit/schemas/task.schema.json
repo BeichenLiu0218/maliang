@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentTask",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "user_request": {
+      "type": "string"
+    },
+    "goal": {
+      "type": "string"
+    },
+    "task_type": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "deliverable": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "plan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "step_id": {
+            "type": "string"
+          },
+          "skill_id": {
+            "type": "string"
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "running",
+              "completed",
+              "failed",
+              "skipped"
+            ]
+          },
+          "input": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "step_id",
+          "skill_id",
+          "depends_on",
+          "status"
+        ]
+      }
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "enum": [
+        "created",
+        "planning",
+        "running",
+        "waiting_for_tool",
+        "waiting_for_human",
+        "synthesizing",
+        "quality_check",
+        "completed",
+        "partially_completed",
+        "failed",
+        "cancelled"
+      ]
+    }
+  },
+  "required": [
+    "task_id",
+    "user_request",
+    "goal",
+    "task_type",
+    "scope",
+    "deliverable",
+    "plan",
+    "evidence_ids",
+    "status"
+  ]
+}

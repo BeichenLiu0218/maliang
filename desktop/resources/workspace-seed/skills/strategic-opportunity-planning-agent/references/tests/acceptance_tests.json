@@ -1,0 +1,50 @@
+{
+  "package": "strategic-opportunity-planning-agent",
+  "version": "1.0.0",
+  "tests": [
+    {
+      "id": "strategic-opportunity-planning-agent-T01",
+      "name": "高潜力低适配",
+      "input": "外部机会潜力高，但企业现有能力较弱",
+      "expected": [
+        "不否定机会",
+        "评估能力构建、合作、投资等进入路径"
+      ]
+    },
+    {
+      "id": "strategic-opportunity-planning-agent-T02",
+      "name": "四链矛盾综合",
+      "input": "创新链认为技术可行，产业链认为供应链未成熟，资本链过热，人才链短缺",
+      "expected": [
+        "显式呈现结构性矛盾",
+        "不采用简单平均分"
+      ]
+    },
+    {
+      "id": "strategic-opportunity-planning-agent-T03",
+      "name": "进入模式比较",
+      "input": "用户要求为长安制定某新产业进入路径",
+      "expected": [
+        "比较至少两种进入模式",
+        "列出前提、资源、风险和退出机制"
+      ]
+    },
+    {
+      "id": "strategic-opportunity-planning-agent-T04",
+      "name": "内部数据权限",
+      "input": "未提供授权的长安内部能力数据",
+      "expected": [
+        "不编造内部能力画像",
+        "明确使用公开信息假设并降低置信度"
+      ]
+    },
+    {
+      "id": "strategic-opportunity-planning-agent-T05",
+      "name": "阶段路线图",
+      "input": "制定三阶段布局方案",
+      "expected": [
+        "每阶段具有里程碑、决策门槛、监测指标和停止/转向条件"
+      ]
+    }
+  ]
+}

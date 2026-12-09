@@ -1,0 +1,3324 @@
+<!doctype html>
+<!--
+================================================================================
+[AI LIVING GENERATIVE TEMPLATE DIRECTIVE — L2 单链活模板仿写指令]
+模板层级：L2 单产业链机会发现全景总模板 (ICA_FINAL)
+使用范式：本文件为 AI 提供的【单链深度研报活模板样板】，绝非死板的 JSON 填空表单！
+AI 生成行为铁律：
+1. 本样板以“车规级固态电池”示范 7 步商业与供给闭环，当你研究半导体芯片、商业航天、生物制造、
+   大模型或机器人等任意 L2 细分产业链时，必须完全重写全部指标口径、BOM/成本结构、专属 SVG 图表与表格列；
+2. 自由伸缩结构：如果目标产业链的核心机会在于“算力软件订阅/生态锁定”而非“硬件 BOM 降本”，
+   请把第 2 章的瀑布桥替换为“单位算力/订阅毛利拆解图”；如果核心驱动是“全球关税与适航审批”，
+   请大幅扩展第 5 章合规分析；
+3. 严守产业边界，并在第 7–8 章向四链融合智能体输出清晰的三链交接清单与统一 node_id 特征向量；
+4. 配套蓝图：`04_templates/specs/ICA_FINAL.md` 与 `04_templates/DESIGN_SYSTEM_LIVING_GUIDE.md`。
+================================================================================
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ICA FINAL｜产业链机会发现全景总报告（四链融合专用最终模板）</title>
+  <style>
+:root {
+  --navy: #0A192F;
+  --navy-2: #112240;
+  --primary: #1A356C;
+  --accent: #1677FF;
+  --accent-soft: #EFF6FF;
+  --accent-border: #BFDBFE;
+  --teal: #0D9488;
+  --teal-soft: #F0FDFA;
+  --teal-border: #99F6E4;
+  --amber: #D97706;
+  --amber-soft: #FFFBEB;
+  --amber-border: #FDE68A;
+  --red: #DC2626;
+  --red-soft: #FEF2F2;
+  --red-border: #FECACA;
+  --ink: #0F172A;
+  --ink-2: #334155;
+  --muted: #64748B;
+  --subtle: #94A3B8;
+  --bg: #ECF1F7;
+  --paper: #FFFFFF;
+  --surface: #F8FAFC;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --font-sans: 'Inter', 'Microsoft YaHei', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 左侧固定目录 + 右侧长篇出版画布 */
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  position: fixed; top: 0; left: 0; width: 280px; height: 100vh;
+  background: var(--navy); color: #CBD5E1;
+  display: flex; flex-direction: column;
+  border-right: 1px solid #1E293B; z-index: 40;
+}
+.sb-brand { padding: 20px 18px 16px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.sb-kicker { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: #38BDF8; letter-spacing: 0.8px; text-transform: uppercase; }
+.sb-title { font-size: 15px; font-weight: 800; color: #FFFFFF; margin-top: 5px; line-height: 1.38; }
+.sb-sub { font-size: 11.5px; color: #94A3B8; margin-top: 4px; }
+.sb-nav { flex: 1; overflow-y: auto; padding: 12px 10px; display: flex; flex-direction: column; gap: 2px; }
+.sb-nav::-webkit-scrollbar { width: 5px; }
+.sb-nav::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 3px; }
+.toc-ch {
+  display: block; padding: 7px 10px; border-radius: 5px;
+  font-size: 12.5px; font-weight: 700; color: #E2E8F0; text-decoration: none;
+  transition: background 0.15s;
+}
+.toc-ch:hover, .toc-ch.active { background: rgba(22, 119, 255, 0.30); color: #FFFFFF; }
+.toc-sub {
+  display: block; padding: 4px 10px 4px 22px; border-radius: 4px;
+  font-size: 11.8px; color: #94A3B8; text-decoration: none;
+}
+.toc-sub:hover { color: #FFFFFF; background: rgba(255,255,255,0.06); }
+.sb-actions { padding: 12px 14px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: 7px; }
+.sb-btn-row { display: flex; gap: 7px; }
+.sb-btn {
+  flex: 1; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.22);
+  color: #FFFFFF; font-size: 11.5px; font-weight: 700; padding: 7px 8px; border-radius: 4px; cursor: pointer;
+}
+.sb-btn:hover { background: var(--accent); border-color: var(--accent); }
+.sb-btn.primary { background: var(--teal); border-color: var(--teal); }
+.sb-btn.primary:hover { background: #0F766E; }
+
+.main-pane { margin-left: 280px; flex: 1; padding: 24px 32px 64px; min-width: 0; }
+.dossier {
+  max-width: 1120px; margin: 0 auto; background: var(--paper);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 20px 50px rgba(10, 25, 47, 0.08);
+}
+.top-accent { height: 6px; background: linear-gradient(90deg, var(--navy) 0%, var(--primary) 42%, var(--accent) 78%, #0D9488 100%); }
+
+/* 报头 Masthead */
+.masthead {
+  padding: 30px 38px 26px; border-bottom: 1px solid var(--border-strong);
+  display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+}
+.eyebrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 11px; }
+.doc-badge { font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: #FFFFFF; background: var(--navy); padding: 2px 9px; letter-spacing: 0.6px; }
+.role-badge { font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--accent-soft); border: 1px solid var(--accent-border); padding: 1px 9px; }
+.bridge-badge { font-size: 11.5px; font-weight: 700; color: var(--teal); background: var(--teal-soft); border: 1px solid var(--teal-border); padding: 1px 9px; }
+.h1-title { font-size: 30px; font-weight: 800; color: var(--navy); letter-spacing: -0.5px; line-height: 1.22; }
+.en-sub { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-top: 4px; letter-spacing: 0.4px; }
+.lead-desc { margin-top: 10px; font-size: 14.2px; color: var(--ink-2); max-width: 800px; }
+.meta-chips { margin-top: 13px; display: flex; gap: 8px; flex-wrap: wrap; }
+.meta-chip { font-size: 11.8px; color: var(--ink-2); background: #FFFFFF; border: 1px solid var(--border-strong); padding: 2px 9px; }
+
+.mosaic-box {
+  display: flex; align-items: center; gap: 15px; padding: 14px 18px;
+  background: #FFFFFF; border: 1px solid var(--border-strong); border-left: 4px solid var(--accent);
+  min-width: 245px;
+}
+.gauge-wrap { width: 76px; height: 76px; flex-shrink: 0; }
+.mosaic-k { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.5px; text-transform: uppercase; }
+.mosaic-v { font-size: 16px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+.mosaic-s { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+/* 遥测条 */
+.tele-strip { display: grid; grid-template-columns: repeat(6, 1fr); border-bottom: 1px solid var(--border-strong); background: var(--surface); }
+.tele-cell { padding: 14px 16px; border-right: 1px solid var(--border); }
+.tele-cell:last-child { border-right: none; }
+.tele-k { font-size: 10.8px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; }
+.tele-v { font-size: 19px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; margin-top: 3px; line-height: 1.2; }
+.tele-d { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--teal); margin-top: 2px; }
+.tele-d.warn { color: var(--amber); }
+.tele-d.danger { color: var(--red); }
+.tele-s { font-size: 11.2px; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+
+/* 章节通用骨架 */
+.chapter { padding: 32px 38px; border-bottom: 1px solid var(--border-strong); }
+.chapter:last-of-type { border-bottom: none; }
+.ch-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; padding-bottom: 13px; margin-bottom: 22px; border-bottom: 2px solid var(--navy); flex-wrap: wrap; }
+.ch-head.fusion-head { border-bottom-color: var(--teal); }
+.ch-num { font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.7px; }
+.ch-head.fusion-head .ch-num { color: var(--teal); }
+.ch-title { font-size: 21px; font-weight: 800; color: var(--navy); margin-top: 2px; line-height: 1.28; }
+.ch-kicker { font-family: var(--font-mono); font-size: 10.5px; color: var(--subtle); text-transform: uppercase; }
+.ch-lead { font-size: 14px; color: var(--ink-2); margin-top: -12px; margin-bottom: 22px; }
+
+.sub-block { margin-bottom: 28px; }
+.sub-block:last-child { margin-bottom: 0; }
+.sub-h { font-size: 16px; font-weight: 800; color: var(--primary); margin-bottom: 11px; padding-left: 11px; border-left: 4px solid var(--accent); line-height: 1.35; }
+.prose-p { margin-bottom: 11px; color: var(--ink-2); text-align: justify; }
+
+/* 结论 Callout */
+.callout { background: var(--accent-soft); border: 1px solid var(--accent-border); border-left: 5px solid var(--primary); padding: 14px 18px; margin-bottom: 18px; font-size: 13.8px; color: var(--navy); }
+.callout.teal { background: var(--teal-soft); border-color: var(--teal-border); border-left-color: var(--teal); }
+.callout.amber { background: var(--amber-soft); border-color: var(--amber-border); border-left-color: var(--amber); }
+.callout-k { font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; color: var(--accent); text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.5px; }
+.callout.teal .callout-k { color: var(--teal); }
+.callout.amber .callout-k { color: var(--amber); }
+
+/* 逻辑流导航带 */
+.logic-ribbon { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 16px 0 22px; }
+.lr-step { background: var(--surface); border: 1px solid var(--border-strong); border-top: 3px solid var(--primary); padding: 10px 10px; }
+.lr-step.hl { background: var(--teal-soft); border-color: var(--teal-border); border-top-color: var(--teal); }
+.lr-no { font-family: var(--font-mono); font-size: 10.5px; font-weight: 800; color: var(--accent); }
+.lr-step.hl .lr-no { color: var(--teal); }
+.lr-name { font-size: 12.2px; font-weight: 800; color: var(--navy); margin-top: 2px; line-height: 1.3; }
+.lr-q { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.35; }
+
+/* 图表画布 */
+.chart-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 16px 0 22px; }
+.figure-box { margin: 16px 0 22px; border: 1px solid var(--border-strong); background: var(--surface); break-inside: avoid; page-break-inside: avoid; }
+.chart-grid-2 .figure-box { margin: 0; }
+.fig-head { padding: 9px 15px; background: #FFFFFF; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.fig-title { font-size: 13.2px; font-weight: 800; color: var(--navy); }
+.fig-tag { font-family: var(--font-mono); font-size: 10px; color: var(--muted); background: var(--surface); border: 1px solid var(--border); padding: 1px 6px; }
+.fig-canvas { padding: 12px 14px 8px; }
+.fig-canvas svg { width: 100%; height: auto; display: block; }
+.fig-cap { padding: 7px 15px 9px; font-size: 11.8px; color: var(--muted); border-top: 1px dashed var(--border); display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.fig-cap strong { color: var(--primary); }
+
+/* 表格与筛选 */
+.table-block { margin: 16px 0 22px; }
+.table-title { font-size: 13.5px; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+.filter-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.search-input { border: 1px solid var(--border-strong); padding: 6px 10px; font-size: 12.5px; min-width: 220px; outline: none; font-family: var(--font-sans); }
+.search-input:focus { border-color: var(--accent); }
+.filter-btn { background: var(--surface); border: 1px solid var(--border-strong); padding: 5px 10px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); cursor: pointer; }
+.filter-btn.active { background: var(--navy); color: #FFF; border-color: var(--navy); }
+.btn-csv { background: var(--teal); color: #FFF; border: none; padding: 5px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+.table-scroll { width: 100%; overflow-x: auto; border: 1px solid var(--border-strong); }
+table.data-table { width: 100%; border-collapse: collapse; font-size: 12.6px; background: #FFF; }
+.data-table th { text-align: left; padding: 9px 10px; background: var(--navy); color: #FFF; font-weight: 700; font-size: 11.8px; white-space: nowrap; }
+.data-table th.center, .data-table td.center { text-align: center; }
+.data-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--ink-2); }
+.data-table tbody tr:nth-child(even) { background: #FAFCFF; }
+.data-table tbody tr.hl-row { background: var(--accent-soft); }
+.mono { font-family: var(--font-mono); font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.table-note { margin-top: 6px; font-size: 11.8px; color: var(--muted); }
+
+.ibar { display: flex; align-items: center; gap: 7px; min-width: 96px; }
+.ibar-t { flex: 1; height: 7px; background: var(--border); overflow: hidden; }
+.ibar-f { height: 100%; background: var(--accent); }
+.ibar-f.teal { background: var(--teal); }
+.ibar-f.amber { background: var(--amber); }
+.ibar-f.red { background: var(--red); }
+
+.pill { display: inline-block; font-size: 11px; font-weight: 700; padding: 1.5px 7px; border-radius: 3px; white-space: nowrap; }
+.pill-blue { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+.pill-navy { background: #E2E8F0; color: var(--navy); border: 1px solid #94A3B8; }
+.pill-teal { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal-border); }
+.pill-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+.pill-red { background: var(--red-soft); color: var(--red); border: 1px solid var(--red-border); }
+
+/* 卡片、边界、时间轴 */
+.cards-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0 18px; }
+.cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 14px 0 18px; }
+.card-item { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--primary); padding: 14px 16px; break-inside: avoid; }
+.card-item.teal { border-top-color: var(--teal); }
+.card-item.amber { border-top-color: var(--amber); }
+.card-item.red { border-top-color: var(--red); background: #FFFDFD; }
+.ci-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+.ci-title { font-size: 13.5px; font-weight: 800; color: var(--navy); line-height: 1.35; }
+.ci-desc { font-size: 12.8px; color: var(--ink-2); line-height: 1.62; }
+
+.scope-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 14px 0 18px; }
+.scope-box { padding: 14px 16px; border: 1px solid var(--border); }
+.scope-box.in { border-top: 3px solid var(--teal); background: #FAFFFE; }
+.scope-box.out { border-top: 3px solid var(--subtle); background: var(--surface); }
+.scope-h { font-size: 12.5px; font-weight: 800; margin-bottom: 9px; text-transform: uppercase; letter-spacing: 0.3px; }
+.scope-box.in .scope-h { color: var(--teal); }
+.scope-box.out .scope-h { color: var(--muted); }
+.scope-ul { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: var(--ink-2); }
+.scope-ul li { position: relative; padding-left: 16px; }
+.scope-box.in .scope-ul li::before { content: "+"; position: absolute; left: 0; color: var(--teal); font-weight: 800; }
+.scope-box.out .scope-ul li::before { content: "−"; position: absolute; left: 0; color: var(--subtle); font-weight: 800; }
+
+/* 核心亮点：产业链机会线索卡 + 四链融合交接区 */
+.clue-card {
+  border: 1px solid var(--border-strong); border-left: 5px solid var(--accent);
+  background: #FFFFFF; padding: 18px 20px; margin-bottom: 16px;
+  break-inside: avoid; page-break-inside: avoid;
+}
+.clue-card.teal { border-left-color: var(--teal); }
+.clue-card.amber { border-left-color: var(--amber); }
+.clue-card.red { border-left-color: var(--red); background: #FFFDFD; }
+.clue-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 11px; }
+.clue-meta-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.clue-title { font-size: 16.5px; font-weight: 800; color: var(--navy); margin-top: 6px; }
+.clue-score { text-align: center; background: var(--surface); border: 1px solid var(--border); padding: 6px 14px; min-width: 88px; }
+.clue-score-v { font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--primary); line-height: 1.1; }
+.clue-score-l { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+.clue-metrics {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  background: var(--surface); border: 1px solid var(--border); padding: 10px 12px; margin-bottom: 12px;
+}
+.cm-k { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+.cm-v { font-family: var(--font-mono); font-size: 13px; font-weight: 800; color: var(--navy); margin-top: 2px; }
+
+.clue-body p { font-size: 13.4px; color: var(--ink-2); margin-bottom: 8px; }
+
+/* 四链融合交接面板 */
+.handoff-box {
+  margin-top: 12px; background: #F0F9FF; border: 1px solid #BAE6FD;
+  padding: 12px 14px;
+}
+.clue-card.red .handoff-box { background: var(--red-soft); border-color: var(--red-border); }
+.hb-title {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: var(--primary);
+  text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 8px;
+}
+.clue-card.red .hb-title { color: var(--red); }
+.hb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.hb-item { background: #FFFFFF; border: 1px solid var(--border); padding: 8px 10px; font-size: 12.2px; color: var(--ink-2); }
+.hb-tag { display: inline-block; font-size: 10.5px; font-weight: 800; margin-bottom: 3px; color: var(--accent); }
+.hb-tag.cap { color: var(--amber); }
+.hb-tag.tal { color: var(--teal); }
+
+/* 融合载荷代码块预览 */
+.payload-preview {
+  background: #0F172A; color: #E2E8F0; padding: 14px 16px;
+  font-family: var(--font-mono); font-size: 12px; line-height: 1.55;
+  overflow-x: auto; max-height: 310px; border: 1px solid #1E293B;
+}
+
+.colophon { padding: 16px 38px; background: var(--navy); color: #94A3B8; font-size: 12px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.colophon strong { color: #FFFFFF; }
+
+@media (max-width: 1100px) {
+  .sidebar { display: none; }
+  .main-pane { margin-left: 0; padding: 14px; }
+  .tele-strip { grid-template-columns: repeat(2, 1fr); }
+  .logic-ribbon { grid-template-columns: repeat(2, 1fr); }
+  .masthead, .chart-grid-2, .cards-2, .cards-3, .scope-cols, .clue-metrics, .hb-grid { grid-template-columns: 1fr; }
+  .masthead, .chapter { padding: 20px; }
+}
+@media print {
+  .sidebar, .filter-bar, .btn-csv { display: none !important; }
+  .main-pane { margin-left: 0; padding: 0; }
+  .dossier { box-shadow: none; border: none; }
+  .top-accent, .data-table th, .colophon, .ibar-f { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sb-brand">
+        <div class="sb-kicker">FINAL MASTER TEMPLATE</div>
+        <div class="sb-title" id="sb-title">产业链机会发现全景总报告</div>
+        <div class="sb-sub" id="sb-sub">服务四链融合智能体 · 纯产业视角</div>
+        <div style="margin-top:9px;display:flex;gap:6px;flex-wrap:wrap;">
+          <a href="ICA_PORTFOLIO.html" style="font-size:11px;color:#93C5FD;text-decoration:none;border:1px solid rgba(147,197,253,0.3);padding:2px 7px;border-radius:3px;">← L1 全域总纲</a>
+          <a href="T40.html" style="font-size:11px;color:#93C5FD;text-decoration:none;border:1px solid rgba(147,197,253,0.3);padding:2px 7px;border-radius:3px;">L3 40套门户 →</a>
+        </div>
+      </div>
+      <nav class="sb-nav" id="toc-nav"></nav>
+      <div class="sb-actions">
+        <button class="sb-btn primary" type="button" id="btn-export-payload">导出四链融合载荷 JSON</button>
+        <div class="sb-btn-row">
+          <button class="sb-btn" type="button" onclick="window.print()">导出 PDF</button>
+          <button class="sb-btn" type="button" id="btn-export-full">导出完整 JSON</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-pane">
+      <article class="dossier">
+        <div class="top-accent"></div>
+        <div style="background:#F0F9FF;border-bottom:1px solid #BAE6FD;padding:8px 38px;font-size:12px;color:#1A356C;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <div><span style="font-family:var(--font-mono);font-size:10.5px;font-weight:800;background:#1677FF;color:#FFF;padding:1px 7px;border-radius:3px;margin-right:6px;">AI 活模板样板 · L2</span><strong style="color:#0A192F;">单产业链深度机会发现风格参考</strong>：AI 可自由仿写本排版与图表语法，按真实目标行业动态调整章节、成本模型与图表类型。</div>
+          <span style="font-family:var(--font-mono);font-size:11px;">规范蓝图：specs/ICA_FINAL.md</span>
+        </div>
+        <header class="masthead">
+          <div>
+            <div class="eyebrow">
+              <span class="doc-badge">ICA FINAL · 产业链最终总模板</span>
+              <span class="role-badge">纯产业商业与供给视角</span>
+              <span class="bridge-badge">直供四链融合智能体</span>
+            </div>
+            <h1 class="h1-title" id="h1-title">-</h1>
+            <div class="en-sub" id="en-sub"></div>
+            <p class="lead-desc" id="lead-desc"></p>
+            <div class="meta-chips" id="meta-chips"></div>
+          </div>
+          <div class="mosaic-box">
+            <div class="gauge-wrap" id="gauge-wrap"></div>
+            <div>
+              <div class="mosaic-k" id="mosaic-k"></div>
+              <div class="mosaic-v" id="mosaic-v"></div>
+              <div class="mosaic-s" id="mosaic-s"></div>
+            </div>
+          </div>
+        </header>
+
+        <section class="tele-strip" id="tele-strip"></section>
+
+        <!-- 00 总览与七步产业发现逻辑闭环 -->
+        <section class="chapter" id="sec-overview">
+          <div class="ch-head">
+            <div>
+              <div class="ch-num">EXECUTIVE INDUSTRIAL OVERVIEW</div>
+              <h2 class="ch-title">产业链机会发现七步递进逻辑与核心线索总览</h2>
+            </div>
+            <span class="ch-kicker">7-STEP INDUSTRIAL DISCOVERY CLOSED LOOP</span>
+          </div>
+          <div class="logic-ribbon" id="logic-ribbon"></div>
+          <div id="overview-table-slot"></div>
+        </section>
+
+        <!-- 第 1-7 章正文 -->
+        <div id="chapters-root"></div>
+
+        <!-- 第 8 章：标准化四链融合载荷接口 -->
+        <section class="chapter" id="sec-handoff-payload">
+          <div class="ch-head fusion-head">
+            <div>
+              <div class="ch-num">CHAPTER 08 · MACHINE-READABLE FUSION HANDOFF</div>
+              <h2 class="ch-title">第八章：四链融合智能体标准交接载荷（Industry Fusion Payload）</h2>
+            </div>
+            <span class="ch-kicker">UNIFIED NODE_ID FEATURE VECTORS</span>
+          </div>
+          <p class="ch-lead">本节将整份产业链全景研究压缩为标准化、机器可读的统一锚点特征向量，直接喂给「四链融合智能体」，与创新链（TRL/专利）、资本链（估值/跑道）、人才链（团队/院所）按 <code>node_id</code> 自动做跨链碰撞计算。</p>
+          <div id="payload-table-slot"></div>
+          <div class="table-title" style="margin-top:18px;">标准化交接 JSON 载荷实时预览（点击左侧绿色按钮可一键下载）</div>
+          <pre class="payload-preview" id="payload-json-view"></pre>
+        </section>
+
+        <!-- 第 9 章：全产业交互式数据台账 -->
+        <section class="chapter" id="sec-workbench">
+          <div class="ch-head">
+            <div>
+              <div class="ch-num">CHAPTER 09 · INTERACTIVE INDUSTRIAL WORKBENCH</div>
+              <h2 class="ch-title">第九章：全产业链交互式明细台账（实时检索与 CSV 导出）</h2>
+            </div>
+            <span class="ch-kicker">NODES · CAPACITY · PLAYERS · OPPORTUNITY CLUES</span>
+          </div>
+          <div class="filter-bar" id="wb-bar">
+            <button type="button" class="filter-btn active" data-tab="nodes">全链节点与BOM库</button>
+            <button type="button" class="filter-btn" data-tab="capacity">全球有效产能库</button>
+            <button type="button" class="filter-btn" data-tab="players">核心生态企业库</button>
+            <button type="button" class="filter-btn" data-tab="clues">产业机会与排雷库</button>
+            <input class="search-input" id="wb-search" type="text" placeholder="输入关键词实时筛选当前数据表..." style="margin-left:auto;">
+            <button type="button" class="btn-csv" id="btn-wb-csv">导出当前表 CSV</button>
+          </div>
+          <div class="table-scroll"><table class="data-table" id="wb-table"><thead></thead><tbody></tbody></table></div>
+        </section>
+
+        <footer class="colophon">
+          <div><strong>产业链智能体 · 最终机会发现总模板</strong>（直供四链融合智能体）</div>
+          <div id="footer-meta">-</div>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <!-- 示范样板数据：AI 仿写时应针对目标行业直接生成定制 HTML/SVG，无需死套此 JSON 结构 -->
+  <script id="report-data" type="application/json">
+{
+  "meta": {
+    "template_id": "ICA_FINAL_OPP",
+    "industry_id": "IND-ASSB-2026",
+    "industry_name": "车规级固态电池产业",
+    "short_title": "产业链机会发现全景总报告",
+    "data_cutoff": "2026-11-24"
+  },
+  "hero": {
+    "title": "产业链机会发现全景总报告：车规级固态电池产业",
+    "en_title": "ICA FINAL MASTER DELIVERABLE · INDUSTRIAL OPPORTUNITY DISCOVERY & FOUR-CHAIN HANDOFF",
+    "subtitle": "立足纯正产业视角，沿“全景边界→工艺与BOM利润池→供需产能周期→供应链卡脖子瓶颈→政策合规冲击→竞争绑定格局→产业机会线索与四链融合载荷”七步递进闭环，系统挖掘高胜率产业机会，并向四链融合智能体输出标准化跨链特征向量与定向核验清单。",
+    "chips": [
+      "研究对象：车规级固态电池（全固态/半固态）",
+      "时间跨度：2024–2030E",
+      "覆盖区域：中 / 日 / 韩 / 欧美",
+      "角色边界：纯产业侧商业与供给真相"
+    ],
+    "score": 92,
+    "score_label": "INDUSTRIAL OPP INDEX",
+    "grade": "S 级 · 高结构性机会",
+    "grade_sub": "发现 5 项高胜率线索 + 2 项产业排雷"
+  },
+  "telemetry": [
+    {
+      "label": "2030E 纯动力总需求",
+      "value": "449.7 GWh",
+      "delta": "CAGR 55.0% (26-30)",
+      "sub": "乘用车391 + eVTOL/特种58.7"
+    },
+    {
+      "label": "全链最厚利润池",
+      "value": "35%–45%",
+      "delta": "上游材料与装备",
+      "sub": "硫化锂(40%) / 干法装备(36%)"
+    },
+    {
+      "label": "最深卡脖子国产化",
+      "value": "~25%",
+      "delta": "有效产能不足规划20%",
+      "tone": "danger",
+      "sub": "电池级硫化锂(Li2S)前驱体"
+    },
+    {
+      "label": "有效落地产能占比",
+      "value": "34.5%",
+      "delta": "145 / 420 GWh",
+      "tone": "warn",
+      "sub": "剔除框架签约水分，全固态极缺"
+    },
+    {
+      "label": "2028 BOM 降本目标",
+      "value": "1.15 元/Wh",
+      "delta": "较当前 2.60 降 55.8%",
+      "sub": "硫化锂与良率贡献 77% 降幅"
+    },
+    {
+      "label": "输出四链机会线索",
+      "value": "5 机会 / 2 排雷",
+      "delta": "含 10 节点标准载荷",
+      "sub": "直接供四链融合大脑跨链碰撞"
+    }
+  ],
+  "logic_steps": [
+    {
+      "name": "全景边界测绘",
+      "q": "全链有哪些环节？不漏任何细分池"
+    },
+    {
+      "name": "BOM与利润池",
+      "q": "成本怎么构成？钱正在流向哪？"
+    },
+    {
+      "name": "供需与产能周期",
+      "q": "真实缺口在哪？价格何时拐点？"
+    },
+    {
+      "name": "瓶颈与国产替代",
+      "q": "卡在何处？距量产阈值差多少？"
+    },
+    {
+      "name": "政策与合规冲击",
+      "q": "补贴与碳红线如何改变单件盈亏？"
+    },
+    {
+      "name": "竞争与供应绑定",
+      "q": "巨头锁死了谁？哪有可切入空位？"
+    },
+    {
+      "name": "机会线索→四链融合",
+      "q": "沉淀机会卡与跨链特征向量交接",
+      "hl": true
+    }
+  ],
+  "overview_table": {
+    "title": "表 0-1：产业链机会线索与排雷全景总览表（直供高管速览与四链融合智能体调度）",
+    "columns": [
+      {
+        "key": "cid",
+        "label": "线索ID",
+        "kind": "mono"
+      },
+      {
+        "key": "nid",
+        "label": "统一锚点",
+        "kind": "mono"
+      },
+      {
+        "key": "archetype",
+        "label": "产业机会原型",
+        "kind": "pill"
+      },
+      {
+        "key": "name",
+        "label": "锁定细分环节与产业抓手"
+      },
+      {
+        "key": "gm",
+        "label": "利润池(毛利)",
+        "kind": "mono"
+      },
+      {
+        "key": "loc",
+        "label": "国产化/良率",
+        "kind": "mono"
+      },
+      {
+        "key": "win",
+        "label": "最佳产业窗口",
+        "kind": "mono"
+      },
+      {
+        "key": "handoff",
+        "label": "需向其他三链联动核验焦点"
+      }
+    ],
+    "rows": [
+      {
+        "cid": "OPP-IND-01",
+        "nid": "N-UP-01",
+        "archetype": "卡脖子国产替代",
+        "archetype_tone": "pill-blue",
+        "name": "电池级硫化锂 (Li2S) 液相/副产法前驱体",
+        "gm": "35%–45%",
+        "loc": "国产25%",
+        "win": "2026Q4–2027Q4",
+        "handoff": "创新链(FTO专利) + 资本链(B/C轮估值) + 人才链(化工工艺班底)",
+        "_hl": true
+      },
+      {
+        "cid": "OPP-IND-02",
+        "nid": "N-UP-05",
+        "archetype": "增量卖水人红利",
+        "archetype_tone": "pill-teal",
+        "name": "干法电极高精度成膜与温等静压 (WIP) 装备",
+        "gm": "32%–42%",
+        "loc": "良率72%",
+        "win": "2026Q4–2028H1",
+        "handoff": "创新链(连续节拍极限) + 资本链(设备商盈利底盘)",
+        "_hl": true
+      },
+      {
+        "cid": "OPP-IND-03",
+        "nid": "N-MID-02",
+        "archetype": "过渡放量降本",
+        "archetype_tone": "pill-teal",
+        "name": "360Wh/kg 原位固化半固态电芯与超薄固态膜",
+        "gm": "20%–26%",
+        "loc": "国产92%",
+        "win": "2026Q4–2027Q3",
+        "handoff": "资本链(产线扩产融资) + 创新链(向准固态平滑演进)"
+      },
+      {
+        "cid": "OPP-IND-04",
+        "nid": "N-DOWN-01",
+        "archetype": "合规壁垒变现",
+        "archetype_tone": "pill-amber",
+        "name": "欧盟数字电池护照底座与退役金属直接再生闭环",
+        "gm": "18%–24%",
+        "loc": "合规缺口",
+        "win": "2026Q4–2027Q2",
+        "handoff": "人才链(欧盟碳合规操盘手) + 资本链(绿色低息债融资)"
+      },
+      {
+        "cid": "OPP-IND-05",
+        "nid": "N-UP-03",
+        "archetype": "价格悬崖导入",
+        "archetype_tone": "pill-blue",
+        "name": "CVD 硅碳负极产能释放期的二供低价导入",
+        "gm": "25%–34%",
+        "loc": "国产78%",
+        "win": "2027Q1–2027Q4",
+        "handoff": "创新链(膨胀抑制循环寿命) + 资本链(二线厂商现金流)"
+      },
+      {
+        "cid": "TRAP-IND-01",
+        "nid": "N-MID-01",
+        "archetype": "高危重资产排雷",
+        "archetype_tone": "pill-red",
+        "name": "2027 年前重资产自建 GWh 级全固态电芯工厂",
+        "gm": "16%–22%",
+        "loc": "良率58%",
+        "win": "坚决规避",
+        "handoff": "资本链(4.2亿/GWh折旧风险) + 人才链(超低露点厂长极缺)"
+      },
+      {
+        "cid": "TRAP-IND-02",
+        "nid": "N-UP-07",
+        "archetype": "名义过剩排雷",
+        "archetype_tone": "pill-red",
+        "name": "传统湿法隔膜与常规六氟磷酸锂扩产标的",
+        "gm": "<14%",
+        "loc": "产能过剩",
+        "win": "逐步剥离",
+        "handoff": "创新链(全固态架构下物理级被替代风险)"
+      }
+    ]
+  },
+  "chapters": [
+    {
+      "id": "ch_1",
+      "nav_label": "全景测绘与边界截断",
+      "title": "第一章：产业全景扫描、生命周期定位与节点坐标系",
+      "kicker": "CHAPTER 01 · PANORAMIC UNIVERSE & ANCHOR REGISTRY",
+      "lead": "发现产业机会的第一原则是“先穷举全链、不留盲区”。本章建立全链 10 大统一物理节点锚点（node_id），通过全域热力初筛区分核心高潜池、现金牛过渡池与被替代衰落池，确保后续四链融合共享同一套坐标系。",
+      "blocks": [
+        {
+          "sub_title": "1.1 产业周期 S 曲线定位与全域环节机会热力初筛",
+          "callout": "2026 年车规固态电池处于“半固态小批量装车放量、全固态百 MWh 中试线良率爬坡”的关键分水岭。全域扫描显示，商业确定性与利润厚度并非均匀分布，而是高度集中在“上游硫化锂前驱体、干法/等静压增量装备、出海零碳闭环”三大结构性高地。",
+          "paragraphs": [
+            "从产业链全局出发，不能把视线局限于中游电芯制造本身。一旦将视角拉通至“基础化工源→固态专用材料→增量精密装备→电芯制造→高压夹具集成→终端多场景→回收再生”七大层级，便能清晰识别出两类截然相反的产业力量：一类是被固态架构催生的纯增量高毛利环节，另一类是随液态体系退潮而面临长期产能过剩的传统环节。",
+            "为支撑后续四链融合智能体的精准交叉碰撞，本报告在源头即对全部细分环节分配唯一 `node_id`（`N-UP-01` 至 `N-DOWN-01`），作为创新链挂靠专利 TRL、资本链挂靠估值跑道、人才链挂靠专家团队的统一数据主键。"
+          ],
+          "side_by_side": true,
+          "charts": [
+            {
+              "type": "scurve",
+              "title": "车规固态电池产业化成熟度 S 曲线定位",
+              "tag": "INDUSTRY S-CURVE",
+              "phases": [
+                "实验室探索",
+                "百MWh中试攻坚",
+                "高端小批量上车",
+                "GWh规模替代"
+              ],
+              "current": {
+                "x": 0.43,
+                "label": "2026 当前：中试向装车跨越",
+                "sub": "半固态装车，全固态攻关良率与降本"
+              },
+              "target": {
+                "x": 0.74,
+                "label": "2028E 拐点：全固态规模导入",
+                "sub": "完全BOM跨过1.15元/Wh盈亏线"
+              },
+              "cap_l": "产业正处从“技术验证”切向“制造经济性”的拐点前夜",
+              "cap_r": "关键开关：硫化锂降本 + 干法良率>90%"
+            },
+            {
+              "type": "heatmap",
+              "title": "全链 7 大环节 × 产业机会五维初筛热力图",
+              "tag": "PANORAMIC OPPORTUNITY SCAN",
+              "rows": [
+                "硫化锂前驱体 (N-UP-01)",
+                "干法/等静压装备 (N-UP-05)",
+                "硅碳/高镍正负极 (N-UP-03)",
+                "半固态过渡电芯 (N-MID-02)",
+                "全固态电芯制造 (N-MID-01)",
+                "碳护照与回收闭环 (N-DOWN-01)",
+                "传统湿法隔膜/电解液"
+              ],
+              "cols": [
+                "利润厚度",
+                "供给紧缺",
+                "替代壁垒",
+                "近2年确定"
+              ],
+              "matrix": [
+                [
+                  94,
+                  95,
+                  92,
+                  74
+                ],
+                [
+                  88,
+                  86,
+                  84,
+                  90
+                ],
+                [
+                  72,
+                  68,
+                  70,
+                  82
+                ],
+                [
+                  65,
+                  58,
+                  62,
+                  92
+                ],
+                [
+                  52,
+                  78,
+                  86,
+                  48
+                ],
+                [
+                  64,
+                  76,
+                  80,
+                  88
+                ],
+                [
+                  28,
+                  18,
+                  22,
+                  35
+                ]
+              ],
+              "cap_l": "初筛得分(0-100)一眼锁定“高利润+强紧缺”双优靶区，剔除传统过剩红海"
+            }
+          ]
+        },
+        {
+          "sub_title": "1.2 产业研究边界与跨链职责切割（严格坚守产业视角）",
+          "scope": {
+            "in_title": "本报告深挖的产业核心范畴（商业与供给真相）",
+            "out_title": "留给其他三链协同核验的边界（不越界、但输出交接清单）",
+            "in_items": [
+              "物理生产工艺拆解、全链 10 大细分节点投入产出与价值量（BOM）分配",
+              "各环节毛利率微笑曲线、名义规划 vs 有效落地产能剪刀差与价格下行曲线",
+              "供应链国产化率、卡脖子瓶颈量化阈值、车规认证周期与全球合规成本冲击",
+              "竞争格局分层、上下游合资/供货绑定关系、海外制造枢纽与产业机会线索提炼"
+            ],
+            "out_items": [
+              "底层电化学分子机理、顶刊学术前沿与具体专利权利要求 FTO 法律检索（交由创新链）",
+              "一级市场具体轮次估值模型、二级市场 PE/PS 定价与投资交易结构设计（交由资本链）",
+              "顶尖科学家完整学术谱系、高管个人猎聘方案与内部组织薪酬包设计（交由人才链）",
+              "最终结合公司财务预算与内部实验室强弱项的战略拍板排序（交由四链融合大脑）"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ch_2",
+      "nav_label": "工艺、BOM与利润池",
+      "title": "第二章：物理工艺流、单位经济账（BOM）与利润池迁移",
+      "kicker": "CHAPTER 02 · PROCESS FLOW, BOM WATERFALL & PROFIT POOL",
+      "lead": "产业机会的核心本质是“价值量重构”与“利润池迁移”。本章从物理工艺变化切入，精确拆解全固态电芯 2.60→1.15 元/Wh 的成本瀑布桥，绘制产业链毛利率微笑曲线，指明利润最厚、壁垒最深的商业高地。",
+      "blocks": [
+        {
+          "sub_title": "2.1 四级物理工艺投入产出网络：液态到固态的供应链洗牌",
+          "callout": "全固态电池引发“去湿法隔膜、去液态电解液、去溶剂涂布烘箱，新增固态电解质合成、干法纤维化辊压、超低露点除湿与温等静压致密化”的底层供应链重构，全链约 45% 的价值量发生结构性迁移。",
+          "paragraphs": [
+            "在传统液态锂电体系高度内卷的背景下，隔膜、电解液和常规湿法涂布设备毛利率已普遍跌穿 15%。而固态体系由于硫化物遇极性溶剂剧烈反应、刚性界面需要高压致密接触，强行改写了上游材料与中段制造装备清单：电池级硫化锂、超薄固态膜、干法电极成膜机和高压等静压（WIP）设备从无到有，成为毛利率高达 32%–45% 的全新增量蓝海。"
+          ],
+          "charts": [
+            {
+              "type": "network",
+              "title": "车规级固态电池四级全产业链物理投入产出拓扑图",
+              "tag": "4-TIER PROCESS TOPOLOGY",
+              "layers": [
+                {
+                  "title": "一级：化工与矿产源",
+                  "color": "#0A192F",
+                  "nodes": [
+                    {
+                      "id": "a1",
+                      "label": "碳酸锂 / 硫化氢 / 锆源",
+                      "sub": "高纯锂源与硫化物化工前驱",
+                      "to": [
+                        "b1"
+                      ]
+                    },
+                    {
+                      "id": "a2",
+                      "label": "硅烷气 / 超薄金属锂箔",
+                      "sub": "高比能负极基础原料",
+                      "to": [
+                        "b2"
+                      ]
+                    },
+                    {
+                      "id": "a3",
+                      "label": "精密温控辊 / 高压腔体",
+                      "sub": "干法与等静压核心机加件",
+                      "to": [
+                        "b3"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "二级：固态专用材料与装备",
+                  "color": "#0D9488",
+                  "nodes": [
+                    {
+                      "id": "b1",
+                      "label": "硫化锂与固态电解质膜",
+                      "sub": "LPSCl/LLZO/卤化物 (毛利40%)",
+                      "to": [
+                        "c1",
+                        "c2"
+                      ]
+                    },
+                    {
+                      "id": "b2",
+                      "label": "超高镍/富锂正极 & CVD硅碳",
+                      "sub": "匹配>400Wh/kg体系 (毛利26%)",
+                      "to": [
+                        "c1",
+                        "c2"
+                      ]
+                    },
+                    {
+                      "id": "b3",
+                      "label": "干法成膜与温等静压装备",
+                      "sub": "新增CAPEX占35%+ (毛利36%)",
+                      "to": [
+                        "c1"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "三级：电芯制造与封装",
+                  "color": "#1677FF",
+                  "nodes": [
+                    {
+                      "id": "c1",
+                      "label": "全固态动力电芯 (0%液态)",
+                      "sub": "400-500Wh/kg · 超低露点制造",
+                      "to": [
+                        "d1",
+                        "d2"
+                      ]
+                    },
+                    {
+                      "id": "c2",
+                      "label": "半固态/原位固化电芯",
+                      "sub": "320-368Wh/kg · 兼容85%产线",
+                      "to": [
+                        "d1"
+                      ]
+                    },
+                    {
+                      "id": "c3",
+                      "label": "恒压夹具封装与碳护照BMS",
+                      "sub": "抑制膨胀脱层 + 合规溯源",
+                      "to": [
+                        "d1",
+                        "d2"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "四级：终端应用与循环",
+                  "color": "#1A356C",
+                  "nodes": [
+                    {
+                      "id": "d1",
+                      "label": "中高端纯电乘用车",
+                      "sub": "1000km长续航 + 本质安全"
+                    },
+                    {
+                      "id": "d2",
+                      "label": "eVTOL / 具身智能 + 回收再生",
+                      "sub": "高溢价孵化 + 退役金属闭环"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sub_title": "2.2 单位经济账（BOM 降本瀑布桥）与毛利率“微笑曲线”",
+          "paragraphs": [
+            "经严格逐项加总校验，2026 年百 MWh 中试阶段全固态电芯完全制造 BOM 高达 2.60 元/Wh（其中硫化锂与电解质 0.88 元占 33.8%，正负极 0.78 元占 30.0%，制造折旧与露点除湿 0.58 元占 22.3%，干法良率损耗 0.23 元占 8.8%，结构封装 0.13 元占 5.0%）。预计至 2028 年规模导入期，BOM 需降至 1.15 元/Wh（降幅 55.8%）方可击穿高端车型商业化红线——其中“硫化锂前驱体降本（-0.60 元）”与“制造折旧+良率爬坡（-0.52 元）”合计贡献了 77.2% 的降本空间，这直接指明了产业价值捕获的头号靶心。",
+            "从利润池微笑曲线可见，产业链呈现典型的“两端高、中间低”哑铃格局：上游卡脖子前驱体（毛利 35%–45%）与专用增量装备（毛利 32%–42%）稳居利润制高点；中游纯全固态电芯制造在 2026–2027 年受 4.2 亿元/GWh 高昂设备折旧与良率爬坡拖累，短期毛利率反处低谷（16%–22%）。"
+          ],
+          "side_by_side": true,
+          "charts": [
+            {
+              "type": "waterfall",
+              "title": "全固态电芯完全 BOM 降本瀑布桥（2026中试 → 2028量产）",
+              "tag": "BOM COST BRIDGE",
+              "unit": "元/Wh",
+              "steps": [
+                {
+                  "label": "2026中试",
+                  "sub": "基准2.60",
+                  "kind": "start",
+                  "val": 2.6
+                },
+                {
+                  "label": "硫化锂降本",
+                  "sub": "140→35万/吨",
+                  "kind": "delta",
+                  "start": 2.6,
+                  "end": 2.0
+                },
+                {
+                  "label": "正负极摊薄",
+                  "sub": "硅碳规模化",
+                  "kind": "delta",
+                  "start": 2.0,
+                  "end": 1.7
+                },
+                {
+                  "label": "折旧与除湿",
+                  "sub": "CAPEX降40%",
+                  "kind": "delta",
+                  "start": 1.7,
+                  "end": 1.34
+                },
+                {
+                  "label": "干法良率",
+                  "sub": "72%→91%",
+                  "kind": "delta",
+                  "start": 1.34,
+                  "end": 1.18
+                },
+                {
+                  "label": "夹具轻量化",
+                  "sub": "低堆叠压",
+                  "kind": "delta",
+                  "start": 1.18,
+                  "end": 1.15
+                },
+                {
+                  "label": "2028目标",
+                  "sub": "降本55.8%",
+                  "kind": "end",
+                  "val": 1.15
+                }
+              ],
+              "cap_l": "各分项加总严格等于总价，总降幅 1.45 元/Wh",
+              "cap_r": "1.15 元/Wh 为商业放量临界点"
+            },
+            {
+              "type": "smile",
+              "title": "全产业链各细分环节毛利率“微笑曲线”",
+              "tag": "PROFIT POOL SMILE CURVE",
+              "points": [
+                {
+                  "stage": "硫化锂前驱体",
+                  "sub": "强卡脖子",
+                  "gm": 40,
+                  "peak": true
+                },
+                {
+                  "stage": "干法/等静压装备",
+                  "sub": "卖水人红利",
+                  "gm": 36,
+                  "peak": true
+                },
+                {
+                  "stage": "CVD硅碳/正极",
+                  "sub": "高比能材料",
+                  "gm": 28
+                },
+                {
+                  "stage": "全固态电芯制造",
+                  "sub": "高折旧承压",
+                  "gm": 18
+                },
+                {
+                  "stage": "系统集成/BMS",
+                  "sub": "夹具与安全",
+                  "gm": 24
+                },
+                {
+                  "stage": "终端高端溢价",
+                  "sub": "安全+长续航",
+                  "gm": 34,
+                  "peak": true
+                }
+              ],
+              "cap_l": "短期利润池高度向上游核心材料与专用装备集中"
+            }
+          ]
+        },
+        {
+          "sub_title": "2.3 全产业链 10 大细分节点价值量、毛利与国产化全景大表",
+          "tables": [
+            {
+              "title": "表 2-1：车规固态电池全链 10 大核心节点商业与供给全景明细表",
+              "filter_key": "tier",
+              "columns": [
+                {
+                  "key": "nid",
+                  "label": "节点ID",
+                  "kind": "mono"
+                },
+                {
+                  "key": "name",
+                  "label": "细分环节名称"
+                },
+                {
+                  "key": "tier",
+                  "label": "所属层级",
+                  "kind": "pill"
+                },
+                {
+                  "key": "bom",
+                  "label": "BOM/CAPEX占比",
+                  "kind": "mono"
+                },
+                {
+                  "key": "gm",
+                  "label": "毛利率区间",
+                  "kind": "mono"
+                },
+                {
+                  "key": "loc",
+                  "label": "当前国产化率",
+                  "kind": "bar"
+                },
+                {
+                  "key": "shift",
+                  "label": "价值迁移方向",
+                  "kind": "pill"
+                },
+                {
+                  "key": "leaders",
+                  "label": "核心代表企业"
+                }
+              ],
+              "rows": [
+                {
+                  "nid": "N-UP-01",
+                  "name": "电池级硫化锂 (Li2S) 前驱体",
+                  "tier": "上游材料",
+                  "tier_tone": "pill-amber",
+                  "bom": "BOM 18%–22%",
+                  "gm": "35%–45%",
+                  "loc": 25,
+                  "loc_tone": "red",
+                  "shift": "纯增量爆发",
+                  "shift_tone": "pill-blue",
+                  "leaders": "出光兴产、厦钨新能、天赐、恩捷",
+                  "_hl": true
+                },
+                {
+                  "nid": "N-UP-02",
+                  "name": "氧化物/卤化物电解质粉体与膜",
+                  "tier": "上游材料",
+                  "tier_tone": "pill-amber",
+                  "bom": "BOM 10%–14%",
+                  "gm": "28%–36%",
+                  "loc": 72,
+                  "loc_tone": "teal",
+                  "shift": "替代传统隔膜",
+                  "shift_tone": "pill-teal",
+                  "leaders": "上海洗霸、三祥新材、清陶、蓝固"
+                },
+                {
+                  "nid": "N-UP-03",
+                  "name": "CVD 硅碳负极与超薄金属锂箔",
+                  "tier": "上游材料",
+                  "tier_tone": "pill-amber",
+                  "bom": "BOM 12%–15%",
+                  "gm": "25%–34%",
+                  "loc": 78,
+                  "loc_tone": "teal",
+                  "shift": "单Wh用量倍增",
+                  "shift_tone": "pill-teal",
+                  "leaders": "贝特瑞、天目先导、杉杉、赣锋"
+                },
+                {
+                  "nid": "N-UP-04",
+                  "name": "超高镍 / 富锂锰基正极材料",
+                  "tier": "上游材料",
+                  "tier_tone": "pill-amber",
+                  "bom": "BOM 16%–19%",
+                  "gm": "18%–25%",
+                  "loc": 85,
+                  "loc_tone": "teal",
+                  "shift": "升级迭代",
+                  "shift_tone": "pill-navy",
+                  "leaders": "容百科技、当升科技、厦钨、住友"
+                },
+                {
+                  "nid": "N-UP-05",
+                  "name": "干法电极纤维化与高精度辊压机",
+                  "tier": "上游装备",
+                  "tier_tone": "pill-blue",
+                  "bom": "CAPEX 22%",
+                  "gm": "34%–42%",
+                  "loc": 68,
+                  "loc_tone": "",
+                  "shift": "替代湿法涂布",
+                  "shift_tone": "pill-blue",
+                  "leaders": "纳科诺尔、先导智能、宏工、赢合",
+                  "_hl": true
+                },
+                {
+                  "nid": "N-UP-06",
+                  "name": "高压温等静压 (WIP) 致密化装备",
+                  "tier": "上游装备",
+                  "tier_tone": "pill-blue",
+                  "bom": "CAPEX 15%",
+                  "gm": "30%–38%",
+                  "loc": 55,
+                  "loc_tone": "amber",
+                  "shift": "纯增量设备",
+                  "shift_tone": "pill-blue",
+                  "leaders": "Quintus(瑞)、先导、利元亨、川西机器"
+                },
+                {
+                  "nid": "N-MID-01",
+                  "name": "全固态动力电芯制造 (0%液态)",
+                  "tier": "中游核心",
+                  "tier_tone": "pill-teal",
+                  "bom": "电芯总成",
+                  "gm": "16%–22%",
+                  "loc": 75,
+                  "loc_tone": "teal",
+                  "shift": "高折旧攻坚",
+                  "shift_tone": "pill-amber",
+                  "leaders": "宁德时代、比亚迪、丰田、三星SDI"
+                },
+                {
+                  "nid": "N-MID-02",
+                  "name": "半固态 / 原位固化电芯制造",
+                  "tier": "中游核心",
+                  "tier_tone": "pill-teal",
+                  "bom": "过渡主力",
+                  "gm": "20%–26%",
+                  "loc": 92,
+                  "loc_tone": "teal",
+                  "shift": "率先商业放量",
+                  "shift_tone": "pill-teal",
+                  "leaders": "卫蓝新能源、清陶能源、赣锋、国轩"
+                },
+                {
+                  "nid": "N-MID-03",
+                  "name": "恒压夹具结构件与固态 BMS",
+                  "tier": "中游核心",
+                  "tier_tone": "pill-teal",
+                  "bom": "系统 12%",
+                  "gm": "22%–28%",
+                  "loc": 82,
+                  "loc_tone": "teal",
+                  "shift": "架构重构",
+                  "shift_tone": "pill-navy",
+                  "leaders": "主机厂自研、科达利、震裕科技"
+                },
+                {
+                  "nid": "N-DOWN-01",
+                  "name": "电池数字护照与退役金属直接再生",
+                  "tier": "下游循环",
+                  "tier_tone": "pill-navy",
+                  "bom": "出海刚需",
+                  "gm": "18%–24%",
+                  "loc": 50,
+                  "loc_tone": "amber",
+                  "shift": "合规强制刚需",
+                  "shift_tone": "pill-amber",
+                  "leaders": "邦普循环、格林美、华友循环"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch_3",
+      "nav_label": "市场供需与产能周期",
+      "title": "第三章：市场空间测算、供需剪刀差与产能价格周期",
+      "kicker": "CHAPTER 03 · MARKET SIZING, CAPACITY CYCLE & PRICING",
+      "lead": "产业投资与供应链布局最怕被“名义规划产能”误导。本章用透明物理公式测算真实市场空间，剥离框架签约水分还原有效落地产能，精准捕捉供需错配与价格拐点窗口。",
+      "blocks": [
+        {
+          "sub_title": "3.1 自下而上物理需求模型与名义 vs 有效产能剪刀差",
+          "callout": "需求测算透明公式：2030E 纯动力及高比能固态需求 = 全球新能源乘用车销量(4,600万辆) × 固态渗透率(10.0%) × 平均带电量(85kWh) × 非乘用车(eVTOL/具身)增量系数(1.15) = 449.7 GWh。供给侧核查显示：全球名义签约产能超 420 GWh，但有效落地产能仅 145 GWh（转化率 34.5%），且全固态连续中试有效产能不足 2 GWh，呈现典型的“低端名义过剩 × 高端有效极缺”结构性错配。",
+          "paragraphs": [
+            "价格与周期维度呈现两条截然不同的曲线：半固态电芯因兼容 85% 现有液态产线，2026 年市场均价已下探至 0.82 元/Wh（较液态三元溢价收窄至 ~22%），正加速切入 20–30 万元主力乘用车市场；而全固态电芯仍处于 2.60 元/Wh 高位，需等待 2027–2028 年上游千吨级硫化锂装置集中投产触发价格悬崖，带动电芯单价迈向 1.15 元/Wh 临界点。"
+          ],
+          "side_by_side": true,
+          "charts": [
+            {
+              "type": "grouped_bars",
+              "title": "名义规划 vs 有效落地 vs 终端真实需求对比 (GWh)",
+              "tag": "CAPACITY MISMATCH",
+              "label_a": "名义签约规划",
+              "label_b": "有效落地产能",
+              "label_c": "终端真实需求",
+              "color_a": "#CBD5E1",
+              "color_b": "#1A356C",
+              "color_c": "#0D9488",
+              "items": [
+                {
+                  "label": "2024",
+                  "a": 120,
+                  "b": 28,
+                  "c": 12
+                },
+                {
+                  "label": "2025",
+                  "a": 260,
+                  "b": 68,
+                  "c": 35
+                },
+                {
+                  "label": "2026E",
+                  "a": 420,
+                  "b": 145,
+                  "c": 78
+                },
+                {
+                  "label": "2027E",
+                  "a": 540,
+                  "b": 225,
+                  "c": 152
+                },
+                {
+                  "label": "2028E",
+                  "a": 680,
+                  "b": 340,
+                  "c": 265
+                }
+              ],
+              "cap_l": "名义签约水分高达 65%，真实有效产能利用率将在 2027–2028 快速抬升至 78%"
+            },
+            {
+              "type": "area",
+              "title": "全固态电芯完全制造单价下行曲线 (元/Wh)",
+              "tag": "PRICE INFLECTION CURVE",
+              "color": "#D97706",
+              "unit": "元",
+              "series": [
+                {
+                  "label": "2024",
+                  "val": 4.2
+                },
+                {
+                  "label": "2025",
+                  "val": 3.3
+                },
+                {
+                  "label": "2026E",
+                  "val": 2.6
+                },
+                {
+                  "label": "2027E",
+                  "val": 1.8
+                },
+                {
+                  "label": "2028E",
+                  "val": 1.15
+                },
+                {
+                  "label": "2030E",
+                  "val": 0.85
+                }
+              ],
+              "cap_l": "2027–2028 为成本陡峭下行期",
+              "cap_r": "2030E 逼近固液同价区间"
+            }
+          ]
+        },
+        {
+          "sub_title": "3.2 全球重点固态产线与上游材料项目真实落地台账",
+          "tables": [
+            {
+              "title": "表 3-1：全球代表性固态电池与前驱体项目有效落地进度表（剔除纯签约意向）",
+              "filter_key": "stage",
+              "columns": [
+                {
+                  "key": "co",
+                  "label": "主体企业"
+                },
+                {
+                  "key": "loc",
+                  "label": "基地选址"
+                },
+                {
+                  "key": "route",
+                  "label": "产品与路线"
+                },
+                {
+                  "key": "cap",
+                  "label": "有效落地产能",
+                  "kind": "mono"
+                },
+                {
+                  "key": "stage",
+                  "label": "真实状态",
+                  "kind": "pill"
+                },
+                {
+                  "key": "cust",
+                  "label": "绑定客户与出货节点"
+                }
+              ],
+              "rows": [
+                {
+                  "co": "卫蓝新能源",
+                  "loc": "湖州 / 淄博 / 北京",
+                  "route": "360Wh/kg 原位固化半固态",
+                  "cap": "6+ GWh 有效",
+                  "stage": "批量交付",
+                  "stage_tone": "pill-teal",
+                  "cust": "蔚来等头部新势力持续批量装车，北京推进全固态中试"
+                },
+                {
+                  "co": "清陶能源（上汽清陶）",
+                  "loc": "昆山 / 成都",
+                  "route": "准900V 氧化物半固态",
+                  "cap": "5+ GWh 有效",
+                  "stage": "批量交付",
+                  "stage_tone": "pill-teal",
+                  "cust": "上汽智己主力配套，成都基地分期进场调试"
+                },
+                {
+                  "co": "宁德时代",
+                  "loc": "福建宁德",
+                  "route": "硫化物全固态 / 凝聚态",
+                  "cap": "百MWh级中试",
+                  "stage": "样品验证",
+                  "stage_tone": "pill-blue",
+                  "cust": "20Ah+ 样品多轮迭代，瞄准 2027 小批量生产",
+                  "_hl": true
+                },
+                {
+                  "co": "比亚迪（弗迪）",
+                  "loc": "重庆璧山 / 深圳",
+                  "route": "60Ah 硫化物全固态刀片",
+                  "cap": "百MWh级中试",
+                  "stage": "样品验证",
+                  "stage_tone": "pill-blue",
+                  "cust": "依托百万级内部整车平台开展系统级路试验证"
+                },
+                {
+                  "co": "三星 SDI",
+                  "loc": "韩国水原 S-Line",
+                  "route": "900Wh/L 银碳无负极全固态",
+                  "cap": "百MWh级中试",
+                  "stage": "B样送测",
+                  "stage_tone": "pill-blue",
+                  "cust": "已向欧美豪华车企发送 B 样，锚定 2027 量产"
+                },
+                {
+                  "co": "出光兴产 × 丰田",
+                  "loc": "日本千叶县",
+                  "route": "石化副产 H2S 制硫化锂",
+                  "cap": "千吨级示范",
+                  "stage": "装置建设",
+                  "stage_tone": "pill-amber",
+                  "cust": "直供丰田全固态产线，目标将硫化锂单价腰斩"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch_4",
+      "nav_label": "瓶颈、阈值与破局",
+      "title": "第四章：供应链卡脖子瓶颈诊断、量产阈值与破局范式",
+      "kicker": "CHAPTER 04 · BOTTLENECK CAUSAL CHAIN & BREAKTHROUGH PLAYBOOK",
+      "lead": "瓶颈的背面就是超额利润和卡位机会。本章穿透导致产业受阻的三级因果链，量化当前实绩与大规模量产红线的精确距离，并提炼已被商业验证的三大产业破局范式。",
+      "blocks": [
+        {
+          "sub_title": "4.1 三级因果传导链与四国产业破局能力热力对标",
+          "paragraphs": [
+            "从产业链制造视角审视，当前卡住全固态放量的并非单一实验室指标（硫化物室温离子电导率 >10 mS/cm 早已达标），而是“固-固刚性接触循环脱层 + 电池级硫化锂百万级高价 + 超低露点干法成膜良率仅 72% + 日本底层晶型专利封锁”四重叠加导致的商业经济性死结。在破局分工上，中国在工程降本与装备迭代上占据绝对统治力，而日本牢牢把控底层晶型专利与化工前驱体工艺，这决定了未来 3 年国内产业机会的核心抓手在于“液相法硫化锂国产替代 + 干法/等静压装备联合定制”。"
+          ],
+          "charts": [
+            {
+              "type": "network",
+              "title": "产业瓶颈「物理/历史根因 → 制造与商业放大机制 → 产业表层痛点」因果链",
+              "tag": "BOTTLENECK CAUSAL CHAIN",
+              "layers": [
+                {
+                  "title": "底层根因",
+                  "color": "#DC2626",
+                  "nodes": [
+                    {
+                      "id": "r1",
+                      "label": "刚性固-固点接触 + 硅/锂膨胀",
+                      "sub": "无液态电解液润湿自修复",
+                      "to": [
+                        "m1"
+                      ]
+                    },
+                    {
+                      "id": "r2",
+                      "label": "硫化锂固相收率低 + 遇水放H2S",
+                      "sub": "强依赖 -50℃ 超低露点车间",
+                      "to": [
+                        "m2"
+                      ]
+                    },
+                    {
+                      "id": "r3",
+                      "label": "日企提前15年布局硫化物专利",
+                      "sub": "LGPS等底层晶型专利封锁",
+                      "to": [
+                        "m3"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "制造与商业放大机制",
+                  "color": "#D97706",
+                  "nodes": [
+                    {
+                      "id": "m1",
+                      "label": "循环脱层与枝晶刺穿风险",
+                      "sub": "被迫施加 3.5MPa 外部高夹紧力",
+                      "to": [
+                        "f1"
+                      ]
+                    },
+                    {
+                      "id": "m2",
+                      "label": "干法良率低(72%)+CAPEX翻倍",
+                      "sub": "单GWh产线投资高达 4.2 亿元",
+                      "to": [
+                        "f2"
+                      ]
+                    },
+                    {
+                      "id": "m3",
+                      "label": "高额专利费与出海侵权威慑",
+                      "sub": "拖慢海外高端车企定点导入",
+                      "to": [
+                        "f3"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "产业商业痛点",
+                  "color": "#1A356C",
+                  "nodes": [
+                    {
+                      "id": "f1",
+                      "label": "60Ah大容量电芯循环仍 <800 次",
+                      "sub": "厚重夹具削弱系统级能量密度"
+                    },
+                    {
+                      "id": "f2",
+                      "label": "中试电芯成本高达 2.60 元/Wh",
+                      "sub": "30万元以下走量车型无法承受"
+                    },
+                    {
+                      "id": "f3",
+                      "label": "出海需同步重构自主专利防火墙",
+                      "sub": "倒逼卤化物复合与新晶型研发"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "sub_title": "4.2 硫化锂降本曲线、四国能力对比与五大工程阈值差距台账",
+          "side_by_side": true,
+          "charts": [
+            {
+              "type": "area",
+              "title": "电池级硫化锂市场均价下行预测（万元/吨）",
+              "tag": "Li2S COST CURVE",
+              "color": "#D97706",
+              "unit": "万",
+              "series": [
+                {
+                  "label": "2023",
+                  "val": 320
+                },
+                {
+                  "label": "2024",
+                  "val": 240
+                },
+                {
+                  "label": "2025",
+                  "val": 185
+                },
+                {
+                  "label": "2026E",
+                  "val": 140
+                },
+                {
+                  "label": "2027E",
+                  "val": 75
+                },
+                {
+                  "label": "2028E",
+                  "val": 35
+                }
+              ],
+              "cap_l": "由百吨级固相法切向千吨级液相/副产H2S法",
+              "cap_r": "跌破 35 万/吨即触发放量"
+            },
+            {
+              "type": "heatmap",
+              "title": "中 / 日 / 韩 / 美四大破局维度产业能力对比",
+              "tag": "COUNTRY CAPABILITY",
+              "rows": [
+                "中国",
+                "日本",
+                "韩国",
+                "美国"
+              ],
+              "cols": [
+                "工程降本",
+                "装备迭代",
+                "底层专利",
+                "界面量产"
+              ],
+              "matrix": [
+                [
+                  92,
+                  88,
+                  72,
+                  82
+                ],
+                [
+                  65,
+                  80,
+                  96,
+                  86
+                ],
+                [
+                  74,
+                  85,
+                  78,
+                  88
+                ],
+                [
+                  58,
+                  62,
+                  80,
+                  76
+                ]
+              ]
+            }
+          ],
+          "tables": [
+            {
+              "title": "表 4-1：核心产业壁垒量化实绩 vs 大规模量产红线对照表",
+              "columns": [
+                {
+                  "key": "m",
+                  "label": "关键工程与成本指标"
+                },
+                {
+                  "key": "cur",
+                  "label": "2026 行业实绩",
+                  "kind": "mono"
+                },
+                {
+                  "key": "tgt",
+                  "label": "规模量产红线",
+                  "kind": "mono"
+                },
+                {
+                  "key": "gap",
+                  "label": "差距状态",
+                  "kind": "pill"
+                },
+                {
+                  "key": "sev",
+                  "label": "卡点强度",
+                  "center": true,
+                  "kind": "harvey"
+                },
+                {
+                  "key": "play",
+                  "label": "产业破局抓手"
+                }
+              ],
+              "rows": [
+                {
+                  "m": "电池级硫化锂 (Li2S) 单吨均价",
+                  "cur": "140 万元/吨",
+                  "tgt": "< 35 万元/吨",
+                  "gap": "需降本 75%",
+                  "gap_tone": "pill-red",
+                  "sev": 4,
+                  "play": "液相法连续合成 / 石化副产 H2S 跨界利用",
+                  "_hl": true
+                },
+                {
+                  "m": "60Ah 全固态电芯循环寿命 (80% SOH)",
+                  "cur": "750 次",
+                  "tgt": "> 1,200 次",
+                  "gap": "待提升 60%",
+                  "gap_tone": "pill-amber",
+                  "sev": 4,
+                  "play": "卤化物缓冲层修饰 + 银碳/微米硅碳复合负极"
+                },
+                {
+                  "m": "干法电极大宽幅连续成膜良率",
+                  "cur": "72%",
+                  "tgt": "> 92%",
+                  "gap": "差 20 pct",
+                  "gap_tone": "pill-amber",
+                  "sev": 3,
+                  "play": "多辊高精度温控辊压机 + 在线面密度闭环监测",
+                  "_hl": true
+                },
+                {
+                  "m": "正常循环所需外部堆叠夹紧力",
+                  "cur": "3.5 MPa",
+                  "tgt": "< 1.0 MPa",
+                  "gap": "需降压 70%",
+                  "gap_tone": "pill-amber",
+                  "sev": 3,
+                  "play": "原位柔性界面层 + 高模量轻量化模组夹具"
+                },
+                {
+                  "m": "硫化物室温离子电导率",
+                  "cur": "12 mS/cm",
+                  "tgt": "> 10 mS/cm",
+                  "gap": "已跨过红线",
+                  "gap_tone": "pill-teal",
+                  "sev": 1,
+                  "play": "材料端已成熟，重心全面转入工程制造与降本"
+                }
+              ]
+            }
+          ],
+          "cards": [
+            {
+              "title": "破局范式一：原位固化兼容现有 85% 产线（卫蓝/清陶）",
+              "badge": "工艺降维",
+              "tone": "teal",
+              "desc": "放弃一步到位推倒重来，采用“液态前驱体浸润 + 热引发原位聚合”大幅降低界面阻抗，单 GWh 投资仅为液态的 1.15 倍，率先用半固态现金流反哺全固态攻关。"
+            },
+            {
+              "title": "破局范式二：石化副产 H2S 跨界打穿前驱体成本（出光兴产）",
+              "badge": "跨界资源",
+              "desc": "跳出锂电圈高价固相烧结工艺，直接嫁接炼油厂廉价副产硫化氢连续制备电池级硫化锂，证明“基础化工跨界降维”是打破上游高价垄断的最强杠杆。"
+            },
+            {
+              "title": "破局范式三：电池厂+装备商联合定制高精度干法产线",
+              "badge": "装备协同",
+              "tone": "amber",
+              "desc": "由电芯龙头开放中试工艺参数、国内装备龙头驻场迭代多辊纤维化设备，将极片面密度偏差压至 ±1.5% 以内，成为最先兑现盈利的“卖水人”赢家。"
+            }
+          ],
+          "cols": 3
+        }
+      ]
+    },
+    {
+      "id": "ch_5",
+      "nav_label": "政策准入与合规冲击",
+      "title": "第五章：政策准入、标准壁垒与全球化绿色合规成本量化",
+      "kicker": "CHAPTER 05 · POLICY TRANSMISSION & COMPLIANCE ECONOMICS",
+      "lead": "从产业经营视角看，政策不是枯燥的公文，而是直接改写“研发补贴现金流、准入门槛与出口单车毛利”的刚性经济变量。本章量化拆解国内专项红利与欧盟 2027 绿色贸易壁垒的双向冲击。",
+      "blocks": [
+        {
+          "sub_title": "5.1 政策三层传导网络与 80kWh 出口欧洲单车碳成本量化",
+          "callout": "核心量化结论：2027 年 2 月起欧盟《新电池法规》强制实施数字电池护照与碳足迹核算。对一辆 80kWh 出口欧洲的纯电车型而言，绿电+再生金属供应链（52 kg CO2e/kWh）相比传统火电供应链（95 kg CO2e/kWh）可减少 3.44 吨碳排，按 90 欧元/吨影子碳价测算，仅直接碳成本差即达 2,415 元/车，叠加准入门槛溢价将直接决定出海车型 3%–6% 的净毛利。",
+          "side_by_side": true,
+          "charts": [
+            {
+              "type": "network",
+              "title": "核心政策工具 → 产业链环节 → 企业盈亏三层传导网",
+              "tag": "POLICY IMPACT NETWORK",
+              "layers": [
+                {
+                  "title": "政策工具端",
+                  "color": "#1A356C",
+                  "nodes": [
+                    {
+                      "id": "p1",
+                      "label": "中国60亿全固态专项",
+                      "sub": "赛马制财政直补龙头",
+                      "to": [
+                        "s1",
+                        "s2"
+                      ]
+                    },
+                    {
+                      "id": "p2",
+                      "label": "安全新国标与准入规范",
+                      "sub": "热扩散与能量密度底线",
+                      "to": [
+                        "s2"
+                      ]
+                    },
+                    {
+                      "id": "p3",
+                      "label": "欧盟电池法 / 美国IRA",
+                      "sub": "碳足迹红线 + FEOC限制",
+                      "to": [
+                        "s3"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "产业传导机制",
+                  "color": "#1677FF",
+                  "nodes": [
+                    {
+                      "id": "s1",
+                      "label": "上游硫化锂与干法订单放量",
+                      "sub": "中试CAPEX率先兑现",
+                      "to": [
+                        "e1"
+                      ]
+                    },
+                    {
+                      "id": "s2",
+                      "label": "研发风险对冲 + 行业集中",
+                      "sub": "尾部无技术小厂加速出清",
+                      "to": [
+                        "e2"
+                      ]
+                    },
+                    {
+                      "id": "s3",
+                      "label": "出海模式转向本地化与绿电",
+                      "sub": "火电直出丧失毛利与准入",
+                      "to": [
+                        "e3"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "企业盈亏影响",
+                  "color": "#0D9488",
+                  "nodes": [
+                    {
+                      "id": "e1",
+                      "label": "上游核心材料与装备商",
+                      "sub": "订单确定性最高、毛利稳固"
+                    },
+                    {
+                      "id": "e2",
+                      "label": "入围专项的6大龙头联合体",
+                      "sub": "获得资金与标准话语权"
+                    },
+                    {
+                      "id": "e3",
+                      "label": "出海整车与电池巨头",
+                      "sub": "倒逼欧洲建厂+再生金属闭环"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "waterfall",
+              "title": "80kWh 出口欧洲电池包绿色降碳路径（kg CO2e/kWh）",
+              "tag": "LCA CARBON BRIDGE",
+              "unit": "kg/kWh",
+              "steps": [
+                {
+                  "label": "火电基准",
+                  "sub": "95 kg",
+                  "kind": "start",
+                  "val": 95
+                },
+                {
+                  "label": "绿电制造",
+                  "sub": "电芯+正极",
+                  "kind": "delta",
+                  "start": 95,
+                  "end": 73
+                },
+                {
+                  "label": "再生金属",
+                  "sub": "锂镍钴闭环",
+                  "kind": "delta",
+                  "start": 73,
+                  "end": 61
+                },
+                {
+                  "label": "干法电极",
+                  "sub": "省去烘干",
+                  "kind": "delta",
+                  "start": 61,
+                  "end": 55
+                },
+                {
+                  "label": "绿铝箱体",
+                  "sub": "再生结构件",
+                  "kind": "delta",
+                  "start": 55,
+                  "end": 52
+                },
+                {
+                  "label": "合规优等",
+                  "sub": "减碳3.44吨",
+                  "kind": "end",
+                  "val": 52
+                }
+              ],
+              "cap_l": "单车直接保护约 2,415 元碳成本与欧盟市场准入权",
+              "cap_r": "2027-02 为强制倒计时红线"
+            }
+          ],
+          "tables": [
+            {
+              "title": "表 5-1：中 / 日 / 韩 / 美 / 欧五大经济体政策工具强度横评矩阵",
+              "columns": [
+                {
+                  "key": "r",
+                  "label": "国家 / 地区"
+                },
+                {
+                  "key": "f",
+                  "label": "财政直补",
+                  "center": true,
+                  "kind": "harvey"
+                },
+                {
+                  "key": "rd",
+                  "label": "研发统筹",
+                  "center": true,
+                  "kind": "harvey"
+                },
+                {
+                  "key": "mkt",
+                  "label": "装车激励",
+                  "center": true,
+                  "kind": "harvey"
+                },
+                {
+                  "key": "bar",
+                  "label": "贸易/碳壁垒",
+                  "center": true,
+                  "kind": "harvey"
+                },
+                {
+                  "key": "key",
+                  "label": "对产业链经营的核心实质影响"
+                }
+              ],
+              "rows": [
+                {
+                  "r": "中国",
+                  "f": 4,
+                  "rd": 4,
+                  "mkt": 4,
+                  "bar": 3,
+                  "key": "60亿国家级专项赛马托底 + 规范条件清退低端液态，加速头部集中",
+                  "_hl": true
+                },
+                {
+                  "r": "日本",
+                  "f": 4,
+                  "rd": 4,
+                  "mkt": 2,
+                  "bar": 2,
+                  "key": "METI/NEDO 长期资助丰田与出光联盟，力保硫化物上游与专利领先"
+                },
+                {
+                  "r": "韩国",
+                  "f": 3,
+                  "rd": 3,
+                  "mkt": 2,
+                  "bar": 2,
+                  "key": "K-Battery 税收抵免支持三星SDI/LGES 抢攻欧美豪华全固态订单"
+                },
+                {
+                  "r": "美国",
+                  "f": 4,
+                  "rd": 3,
+                  "mkt": 3,
+                  "bar": 4,
+                  "key": "IRA 补贴叠加 FEOC 排华条款，迫使中企转向 LRS 轻资产技术授权"
+                },
+                {
+                  "r": "欧盟",
+                  "f": 2,
+                  "rd": 3,
+                  "mkt": 2,
+                  "bar": 4,
+                  "key": "2027 电池护照与碳上限强制落地，成为出海合规生死线与绿碳壁垒"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch_6",
+      "nav_label": "竞争格局与供应绑定",
+      "title": "第六章：竞争格局分层、上下游绑定网络与全球制造枢纽",
+      "kicker": "CHAPTER 06 · COMPETITIVE LANDSCAPE & SUPPLY CHAIN BINDING",
+      "lead": "评估任何产业机会前，必须先看清场内玩家的站队格局与供应链锁死程度：哪些环节已被巨头排他锁死？哪些二线优质供应商正因缺大客户订单而敞开“订单换股权”的窗口？",
+      "blocks": [
+        {
+          "sub_title": "6.1 全球玩家四象限竞争座次与车企-电池-材料结盟网",
+          "paragraphs": [
+            "当前全球竞争呈现“全能巨头寡头化（宁德、比亚迪、丰田、三星 SDI）× 中国半固态先锋抢跑（卫蓝、清陶）× 欧美独角兽轻资产求生（QS、Solid Power）”三足分化。值得注意的是，由于巨头纷纷自建或深度参股头部供应商，对于尚未完全垂直整合的主机厂或产业链挑战者而言，当前最宝贵的切入空位在于：**尚未被单一巨头排他锁死的国内液相法硫化锂新锐、高精度干法/等静压装备二供、以及急需大客户背书的氧化物/卤化物复合电解质厂商**。"
+          ],
+          "side_by_side": true,
+          "charts": [
+            {
+              "type": "quadrant",
+              "title": "全球固态电池核心玩家竞争梯队四象限",
+              "tag": "BCG COMPETITOR QUADRANT",
+              "x_label": "工程量产与装车交付速度",
+              "y_label": "全链整合与核心专利深度",
+              "q_labels": [
+                "专利/技术领先·量产承压",
+                "双优全能巨头 (Tier 1)",
+                "早期探索阵营",
+                "半固态快速装车先锋 (Tier 2)"
+              ],
+              "points": [
+                {
+                  "name": "宁德时代",
+                  "x": 82,
+                  "y": 90,
+                  "r": 18,
+                  "color": "#1677FF"
+                },
+                {
+                  "name": "比亚迪",
+                  "x": 80,
+                  "y": 81,
+                  "r": 16,
+                  "color": "#1677FF"
+                },
+                {
+                  "name": "丰田汽车",
+                  "x": 58,
+                  "y": 94,
+                  "r": 16,
+                  "color": "#0A192F"
+                },
+                {
+                  "name": "三星SDI",
+                  "x": 72,
+                  "y": 85,
+                  "r": 14,
+                  "color": "#0D9488"
+                },
+                {
+                  "name": "卫蓝新能源",
+                  "x": 89,
+                  "y": 64,
+                  "r": 12,
+                  "color": "#0D9488"
+                },
+                {
+                  "name": "清陶能源",
+                  "x": 84,
+                  "y": 60,
+                  "r": 11,
+                  "color": "#0D9488"
+                },
+                {
+                  "name": "QuantumScape",
+                  "x": 38,
+                  "y": 78,
+                  "r": 10,
+                  "color": "#D97706"
+                },
+                {
+                  "name": "Solid Power",
+                  "x": 46,
+                  "y": 70,
+                  "r": 9,
+                  "color": "#D97706"
+                }
+              ]
+            },
+            {
+              "type": "world_hubs",
+              "title": "全球固态电池核心制造、研发与资源枢纽版图",
+              "tag": "GLOBAL MANUFACTURING HUBS",
+              "hubs": [
+                {
+                  "name": "中国长三角/成渝(全链母港)",
+                  "x": 76,
+                  "y": 46,
+                  "r": 19
+                },
+                {
+                  "name": "日本关西/爱知(硫化物)",
+                  "x": 87,
+                  "y": 41,
+                  "r": 14
+                },
+                {
+                  "name": "韩国水原/忠清(S-Line)",
+                  "x": 82,
+                  "y": 35,
+                  "r": 12
+                },
+                {
+                  "name": "欧洲匈牙利/德国(出海核心)",
+                  "x": 51,
+                  "y": 33,
+                  "r": 16
+                },
+                {
+                  "name": "北美密歇根/加州(LRS授权)",
+                  "x": 22,
+                  "y": 43,
+                  "r": 13
+                },
+                {
+                  "name": "东南亚泰国/印尼(资源/右舵)",
+                  "x": 75,
+                  "y": 67,
+                  "r": 11
+                }
+              ],
+              "cap_l": "出海已全面转向“欧洲本地绿电建厂 + 北美LRS技术授权”"
+            }
+          ],
+          "tables": [
+            {
+              "title": "表 6-1：全球主要竞争阵营供应链绑定深度与产业空位分析表",
+              "columns": [
+                {
+                  "key": "camp",
+                  "label": "阵营与代表主体"
+                },
+                {
+                  "key": "bind",
+                  "label": "上下游绑定关系"
+                },
+                {
+                  "key": "cap",
+                  "label": "2026→2028 产能",
+                  "kind": "mono"
+                },
+                {
+                  "key": "vuln",
+                  "label": "产业侧短板与可切入空位"
+                }
+              ],
+              "rows": [
+                {
+                  "camp": "中国全能龙头（宁德 / 比亚迪）",
+                  "bind": "自研+参股锁定硅碳与干法，绑定国内及欧系主力车企",
+                  "cap": "5.5 → 30 GWh",
+                  "vuln": "宁德对外供话语权极强；比亚迪优先满足自有车型，外部主机厂亟需二供制衡"
+                },
+                {
+                  "camp": "中国半固态先锋（卫蓝 / 清陶）",
+                  "bind": "深度绑定蔚来/上汽等车企资本与中科院/清华技术源",
+                  "cap": "12 → 35 GWh",
+                  "vuln": "半固态交付快，但向 0% 全固态硫化物跃迁时面临专利与资金双重考验"
+                },
+                {
+                  "camp": "日韩联盟（丰田×出光 / 三星SDI）",
+                  "bind": "丰田直连石化巨头攻克硫化锂；三星锁定欧美豪华车企",
+                  "cap": "1.8 → 10 GWh",
+                  "vuln": "本土设备迭代慢、制造成本显著高于中国，工程降本节奏偏慢"
+                },
+                {
+                  "camp": "欧美独角兽（QS / Solid Power）",
+                  "bind": "分别依托大众 PowerCo 技术授权与宝马产线复制续命",
+                  "cap": "中试/授权为主",
+                  "vuln": "无规模制造底盘、现金跑道紧张，仅具单点材料或专利授权参考价值"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch_7",
+      "nav_label": "产业机会线索与交接",
+      "title": "第七章：产业链机会线索全景矩阵与四链融合协作交接",
+      "kicker": "CHAPTER 07 · INDUSTRIAL OPPORTUNITY CLUES & FOUR-CHAIN FUSION HANDOFF",
+      "is_fusion": true,
+      "lead": "本章是产业链智能体服务于“四链融合智能体”的核心输出枢纽。基于前六章的商业与供给事实，系统提炼 5 项高胜率产业机会线索与 2 项产业排雷警示；每项线索均严格界定产业触发指标，并附带指向创新链、资本链、人才链的精准协作核验清单。",
+      "blocks": [
+        {
+          "sub_title": "7.1 产业机会双维定位图与三情景演进触发沙盘",
+          "callout": "产业链智能体不替代四链融合大脑做最终投资拍板，而是先从产业视角剔除伪需求与过剩红海，精准锁定“高毛利池 × 强供给紧缺 × 清晰降本/合规催化剂”的 5 大黄金靶区，并按三情景明确动态切换窗口。",
+          "callout_tone": "teal",
+          "callout_k": "服务四链融合的核心定位",
+          "side_by_side": true,
+          "charts": [
+            {
+              "type": "quadrant",
+              "title": "产业链机会线索：商业化就绪度 × 产业利润与战略吸引力",
+              "tag": "INDUSTRIAL OPPORTUNITY MAP",
+              "x_label": "近 2 年产业化与供给就绪度",
+              "y_label": "利润池厚度与卡脖子战略权重",
+              "q_labels": [
+                "高价值·长周期提前卡位",
+                "黄金高胜率优先机会区",
+                "高危排雷/过剩规避区",
+                "近期战术落地降本区"
+              ],
+              "points": [
+                {
+                  "name": "OPP-01 硫化锂国产替代",
+                  "x": 68,
+                  "y": 93,
+                  "r": 18,
+                  "color": "#1677FF"
+                },
+                {
+                  "name": "OPP-02 干法/等静压装备",
+                  "x": 82,
+                  "y": 87,
+                  "r": 17,
+                  "color": "#0D9488"
+                },
+                {
+                  "name": "OPP-03 半固态快速放量",
+                  "x": 90,
+                  "y": 68,
+                  "r": 14,
+                  "color": "#0D9488"
+                },
+                {
+                  "name": "OPP-04 电池护照与再生闭环",
+                  "x": 84,
+                  "y": 76,
+                  "r": 14,
+                  "color": "#D97706"
+                },
+                {
+                  "name": "OPP-05 CVD硅碳二供降本",
+                  "x": 78,
+                  "y": 62,
+                  "r": 12,
+                  "color": "#1677FF"
+                },
+                {
+                  "name": "TRAP-01 自建GWh全固态厂",
+                  "x": 32,
+                  "y": 38,
+                  "r": 15,
+                  "color": "#DC2626"
+                },
+                {
+                  "name": "TRAP-02 传统湿法隔膜扩产",
+                  "x": 24,
+                  "y": 20,
+                  "r": 13,
+                  "color": "#DC2626"
+                }
+              ],
+              "cap_l": "蓝/绿/琥珀为 5 项高胜率产业线索，红点为 2 项产业级排雷警示"
+            },
+            {
+              "type": "grouped_bars",
+              "title": "保守 / 基准 / 乐观三情景 2027E vs 2030E 需求推演 (GWh)",
+              "tag": "3-SCENARIO OUTLOOK",
+              "label_a": "2027E 预测 (GWh)",
+              "label_b": "2030E 预测 (GWh)",
+              "items": [
+                {
+                  "label": "保守情景 (20%)",
+                  "a": 85,
+                  "b": 212.5
+                },
+                {
+                  "label": "基准情景 (55%)",
+                  "a": 152,
+                  "b": 449.7
+                },
+                {
+                  "label": "乐观情景 (25%)",
+                  "a": 225,
+                  "b": 750.4
+                }
+              ],
+              "cap_l": "基准情景：2028硫化锂35万/吨 + 干法良率91% → 449.7 GWh"
+            }
+          ]
+        },
+        {
+          "sub_title": "7.2 五大高胜率产业链机会线索卡（含跨三链定向协作清单）",
+          "clues": [
+            {
+              "clue_id": "OPP-IND-01",
+              "node_id": "N-UP-01",
+              "archetype": "卡脖子国产替代机会",
+              "tone": "",
+              "industrial_score": "94.5",
+              "time_window": "2026Q4 – 2027Q4",
+              "title": "卡位液相法 / 化工副产法电池级硫化锂 (Li2S) 前驱体国产替代",
+              "metrics": {
+                "bom": "占电芯BOM 18%–22%",
+                "gm": "35%–45% (全链最高)",
+                "loc_yield": "国产化率仅 ~25%",
+                "supply": "严重紧缺 (有效<规划20%)"
+              },
+              "industrial_logic": "全固态 2.60→1.15 元/Wh 的降本路径中，硫化锂单一项贡献 41.4% 降本空间（-0.60元/Wh）；当前国内有效百吨/千吨级高纯产线极度稀缺，谁先打通低成本连续合成工艺，谁将锁定全固态时代最肥厚的上游利润池与定价权。",
+              "targets": "重点追踪国内具备基础化工副产硫化氢资源或液相法中试线的材料新锐（厦钨新能、天赐材料、上海洗霸及未上市B/C轮液相法专精企业）。",
+              "redline": "若 2027 年底液相法百吨级产品纯度仍无法稳定达 99.9% 或单吨成本高于 60 万元，则全固态放量将系统性延后。",
+              "handoff": {
+                "to_innovation": "核验液相法/气相法合成路径的杂质控制极限，以及针对丰田/出光硫化物晶型专利的 FTO 绕开可行性。",
+                "to_capital": "排查国内 3–5 家百吨级硫化锂新锐的 B/C 轮估值水位、账面现金跑道与 0.5–2 亿元战略参股可行性。",
+                "to_talent": "核查目标标的背后是否具备大型精细化工连续化放大工程总师，区分“实验室烧瓶团队”与“吨级产线班底”。"
+              }
+            },
+            {
+              "clue_id": "OPP-IND-02",
+              "node_id": "N-UP-05",
+              "archetype": "增量装备卖水人红利",
+              "tone": "teal",
+              "industrial_score": "91.8",
+              "time_window": "2026Q4 – 2028H1",
+              "title": "锁定干法电极高精度成膜与温等静压 (WIP) 专用增量装备",
+              "metrics": {
+                "bom": "占新增CAPEX 35%+",
+                "gm": "32%–42% (卖水红利)",
+                "loc_yield": "国产62% / 良率72%",
+                "supply": "优质产能排期 10–12月"
+              },
+              "industrial_logic": "无论未来中游全固态由宁德、比亚迪、三星还是丰田胜出，所有硫化物路线都必须采购干法成膜机与等静压设备，具备极强的“路线无关卖水人”商业确定性；中试线与首批 GWh 产线扩建期订单最先兑现。",
+              "targets": "纳科诺尔、先导智能、宏工科技、赢合科技、利元亨及具备高压容器底蕴的等静压国产替代厂商。",
+              "redline": "若湿法耐受型溶剂或新型粘结剂意外突破导致干法工艺必要性下降，或大宽幅极片良率长期停滞于 75% 以下，需立即下调装备弹性。",
+              "handoff": {
+                "to_innovation": "评估干法纤维化成膜速度（向 50m/min 演进）与等静压连续化节拍瓶颈的物理突破进度。",
+                "to_capital": "审计头部装备商在手固态订单占比、应收账款周转与估值安全边际，筛选联合定制+战略绑定标的。",
+                "to_talent": "识别掌握高精度温控多辊设计与超高压腔体密封的稀缺机械装备首席专家。"
+              }
+            },
+            {
+              "clue_id": "OPP-IND-03",
+              "node_id": "N-MID-02",
+              "archetype": "过渡放量与降本机会",
+              "tone": "teal",
+              "industrial_score": "86.4",
+              "time_window": "2026Q4 – 2027Q3",
+              "title": "把握 360Wh/kg 半固态电芯规模降价窗口，抢占高安全长续航市场心智",
+              "metrics": {
+                "bom": "均价 0.82 元/Wh (-18%)",
+                "gm": "20%–26% (稳健造血)",
+                "loc_yield": "国产92% / 兼容85%产线",
+                "supply": "有效产能 140+ GWh 充足"
+              },
+              "industrial_logic": "全固态 2028 年前难以进入 30 万元以下走量市场，而半固态溢价已收窄至液态三元的 ~22%，可无缝承接 2026–2028 年消费者对 1000km 续航与针刺不起火的真实付费需求，是主机厂与供应链最稳健的过渡抓手。",
+              "targets": "卫蓝新能源、清陶能源、赣锋锂电及具备原位固化/氧化物涂覆能力的二线优质电芯二供。",
+              "redline": "若 6C 液态超充电池在 2027 年进一步拉低成本使消费者放弃为半固态支付 15%+ 溢价，需严控半固态长协锁量规模。",
+              "handoff": {
+                "to_innovation": "评估半固态原位固化产线向液态含量 <5% 准固态平滑升级的技术路径与热失控边界。",
+                "to_capital": "核查半固态头部独角兽 IPO 进程与扩产资金需求，评估以主力车型定点换取折价股权/保供条款的筹码。",
+                "to_talent": "调研院所系孵化团队向大规模车规级品质管控（PPAP/零缺陷）转型的制造人才补齐情况。"
+              }
+            },
+            {
+              "clue_id": "OPP-IND-04",
+              "node_id": "N-DOWN-01",
+              "archetype": "合规壁垒变现机会",
+              "tone": "amber",
+              "industrial_score": "85.2",
+              "time_window": "2026Q4 – 2027Q2",
+              "title": "抢在欧盟 2027 红线前构建“电池数字护照 + 再生金属闭环”出海护城河",
+              "metrics": {
+                "bom": "单车碳差 2,415 元",
+                "gm": "保护 3%–6% 出海毛利",
+                "loc_yield": "合规闭环率 ~50%",
+                "supply": "2027 前合规绿料趋紧"
+              },
+              "industrial_logic": "2027 年 2 月欧盟新电池法强制生效已进入倒计时，绿色合规不再是可选项而是欧洲市场入场券；提前绑定绿电制造与退役锂镍钴直接再生体系，可将外部贸易壁垒反转为对竞争对手的成本与准入优势。",
+              "targets": "邦普循环、格林美、华友循环，以及具备欧盟互认 LCA 碳足迹核算能力的数字化平台服务商。",
+              "redline": "严格区分出海车型与国内经济型车型配置策略，避免国内走量车型过早承担高溢价绿料导致价格竞争力受损。",
+              "handoff": {
+                "to_innovation": "评估退役固态/三元电池低能耗直接再生（Direct Recycling）工艺成熟度与金属回收率(>95%)实测表现。",
+                "to_capital": "测算利用绿色低息转型债/ESG 专项基金撬动闭环回收基地投资的财务 ROI。",
+                "to_talent": "摸排熟悉欧盟 (EU) 2023/1542 细则与国际碳足迹认证体系的属地化合规操盘手。"
+              }
+            },
+            {
+              "clue_id": "OPP-IND-05",
+              "node_id": "N-UP-03",
+              "archetype": "价格悬崖二供导入",
+              "tone": "",
+              "industrial_score": "83.6",
+              "time_window": "2027Q1 – 2027Q4",
+              "title": "趁 CVD 硅碳负极产能集中释放期，锁定高比能负极多源降本供应",
+              "metrics": {
+                "bom": "占电芯BOM 12%–15%",
+                "gm": "25%–34%",
+                "loc_yield": "国产78% / 良率82%",
+                "supply": "2027 进入产能释放窗"
+              },
+              "industrial_logic": "高比能半固态与全固态均强依赖 CVD 气相沉积硅碳负极替代传统石墨；随着 2026–2027 年国内多家千吨级 CVD 产线集中投产，单吨价格即将迎来下行拐点，正是整车/电芯端切入二线高良率厂商、打破高价长协的最佳议价窗口。",
+              "targets": "贝特瑞、天目先导、杉杉股份及具备自主多孔碳基体制备能力的二线 CVD 硅碳新锐。",
+              "redline": "严格采用季度联动阶梯定价协议，绝不签署固定高价包销长单；同时盯紧金属锂箔无负极路线对硅碳的长期替代节奏。",
+              "handoff": {
+                "to_innovation": "核验新一代多孔碳 CVD 硅碳在 15%–25% 高掺杂比例下的体积膨胀率与 1,000 次循环保持率。",
+                "to_capital": "筛查因扩产资本开支较大、急需大客户回款与战略背书的二线优质硅碳厂商。",
+                "to_talent": "核查核心团队在流化床气相沉积连续量产设备与前驱体安全控制上的工程履历。"
+              }
+            }
+          ]
+        },
+        {
+          "sub_title": "7.3 两大产业级高危伪机会排雷警示（严防错配与资产搁浅）",
+          "clues": [
+            {
+              "clue_id": "TRAP-IND-01",
+              "node_id": "N-MID-01",
+              "archetype": "高危重资产排雷",
+              "tone": "red",
+              "industrial_score": "高危警示",
+              "time_window": "2026–2027 严禁重投",
+              "title": "坚决规避在良率未过 85% 前重资产自建 GWh 级全固态电芯工厂",
+              "metrics": {
+                "bom": "CAPEX 4.2 亿/GWh",
+                "gm": "短期承压 16%–22%",
+                "loc_yield": "行业平均良率 ~58%",
+                "supply": "技术路线仍具微调风险"
+              },
+              "industrial_logic": "全固态单 GWh 产线投资高达液态的 2.1 倍（一座 10GWh 工厂沉淀 42 亿元重资产），而当前大容量电芯良率尚不足 60%–70%、电解质与封装工艺仍在快速迭代，过早重资产自建极易陷入巨额折旧与产线报废陷阱。",
+              "targets": "替代方案：前期以“上游材料/设备小股权卡位 + 与宁德/比亚迪/卫蓝联合中试定制”保持期权，待 2028 良率跨过 85% 再行重注。",
+              "redline": "硬性解禁门槛：60Ah 级全固态中试连续良率 ≥85%、循环寿命 ≥1,200 次、硫化锂吨价 ≤50 万元。",
+              "handoff": {
+                "to_innovation": "持续监测 60Ah+ 车规大电芯实际中试良率与循环衰减真实数据，防范营销口径误导。",
+                "to_capital": "测算重资产自建对公司自由现金流与 ROE 的极端压力情景，并监测海外纯固态独角兽现金流断链风险。",
+                "to_talent": "核实全行业具备超低露点 GWh 级全固态量产经验的厂长与良率总工供给极度稀缺的现实约束。"
+              }
+            },
+            {
+              "clue_id": "TRAP-IND-02",
+              "node_id": "N-UP-07",
+              "archetype": "结构替代过剩排雷",
+              "tone": "red",
+              "industrial_score": "衰落预警",
+              "time_window": "中长期逐步出清",
+              "title": "规避传统湿法聚烯烃隔膜与常规六氟磷酸锂单纯产能扩张标的",
+              "metrics": {
+                "bom": "全固态体系归零",
+                "gm": "跌破 12%–15% 红海",
+                "loc_yield": "常规产能严重过剩",
+                "supply": "开工率持续低迷"
+              },
+              "industrial_logic": "传统液态锂电四大主材中的隔膜与液态电解液在全固态体系中面临物理级替代；当前行业已陷残酷价格战，仅靠规模扩产而未向固态电解质膜/硫化锂转型的传统标的缺乏长期产业机会。",
+              "targets": "仅关注已成功切入固态电解质涂覆膜、超薄骨架膜或硫化物前驱体转型的头部材料龙头。",
+              "redline": "凡新项目投资中固态转型营收/研发占比低于 10% 的传统液态辅材扩产标的，一律移出产业机会池。",
+              "handoff": {
+                "to_innovation": "追踪固态骨架支撑膜对传统基膜产线的改造复用比例，判断哪些老厂具备转型续命能力。",
+                "to_capital": "防范传统锂电材料低 PE 估值陷阱（Value Trap），甄别真实转型标的与伪概念蹭热点标的。",
+                "to_talent": "核查传统材料企业是否真正引进电化学固态电解质研发带头人，而非仅做表层概念包装。"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fusion_handoff_payload": {
+    "schema_version": "four_chain_industry_payload_v1.0",
+    "producer_agent": "ICA_2.0_Industry_Chain_Agent",
+    "consumer_agent": "FourChain_Fusion_Chief_Strategist",
+    "industry_id": "IND-ASSB-2026",
+    "industry_name": "车规级固态电池产业",
+    "data_cutoff": "2026-11-24",
+    "macro_anchors": {
+      "market_2030_base_gwh": 449.7,
+      "market_2030_bear_gwh": 212.5,
+      "market_2030_bull_gwh": 750.4,
+      "bom_2026_rmb_per_wh": 2.6,
+      "bom_2028_target_rmb_per_wh": 1.15,
+      "effective_capacity_ratio_pct": 34.5,
+      "eu_carbon_delta_rmb_per_veh": 2415
+    },
+    "node_feature_vectors": [
+      {
+        "node_id": "N-UP-01",
+        "node_name": "电池级硫化锂(Li2S)前驱体",
+        "bom_share_pct": 19.5,
+        "gross_margin_mid_pct": 40.0,
+        "localization_rate_pct": 25,
+        "localization_rate_pct_tone": "red",
+        "effective_supply_gap_score": 94,
+        "yield_maturity_pct": 68,
+        "price_cliff_imminent": false,
+        "policy_shock_score": 88,
+        "opportunity_archetype": "卡脖子国产替代",
+        "opportunity_archetype_tone": "pill-blue"
+      },
+      {
+        "node_id": "N-UP-05",
+        "node_name": "干法电极成膜与温等静压装备",
+        "bom_share_pct": 15.0,
+        "gross_margin_mid_pct": 36.0,
+        "localization_rate_pct": 62,
+        "localization_rate_pct_tone": "",
+        "effective_supply_gap_score": 86,
+        "yield_maturity_pct": 72,
+        "price_cliff_imminent": false,
+        "policy_shock_score": 82,
+        "opportunity_archetype": "增量卖水人红利",
+        "opportunity_archetype_tone": "pill-teal"
+      },
+      {
+        "node_id": "N-MID-02",
+        "node_name": "360Wh/kg 原位固化半固态电芯",
+        "bom_share_pct": 26.0,
+        "gross_margin_mid_pct": 23.0,
+        "localization_rate_pct": 92,
+        "localization_rate_pct_tone": "teal",
+        "effective_supply_gap_score": 58,
+        "yield_maturity_pct": 88,
+        "price_cliff_imminent": true,
+        "policy_shock_score": 76,
+        "opportunity_archetype": "过渡放量降本",
+        "opportunity_archetype_tone": "pill-teal"
+      },
+      {
+        "node_id": "N-DOWN-01",
+        "node_name": "电池数字护照与再生金属闭环",
+        "bom_share_pct": 6.5,
+        "gross_margin_mid_pct": 21.0,
+        "localization_rate_pct": 50,
+        "localization_rate_pct_tone": "amber",
+        "effective_supply_gap_score": 78,
+        "yield_maturity_pct": 85,
+        "price_cliff_imminent": false,
+        "policy_shock_score": 95,
+        "opportunity_archetype": "合规壁垒变现",
+        "opportunity_archetype_tone": "pill-amber"
+      },
+      {
+        "node_id": "N-UP-03",
+        "node_name": "CVD 硅碳高比能负极材料",
+        "bom_share_pct": 13.5,
+        "gross_margin_mid_pct": 29.0,
+        "localization_rate_pct": 78,
+        "localization_rate_pct_tone": "teal",
+        "effective_supply_gap_score": 66,
+        "yield_maturity_pct": 82,
+        "price_cliff_imminent": true,
+        "policy_shock_score": 70,
+        "opportunity_archetype": "价格悬崖二供",
+        "opportunity_archetype_tone": "pill-blue"
+      },
+      {
+        "node_id": "N-MID-01",
+        "node_name": "重资产 GWh 全固态电芯自建",
+        "bom_share_pct": 28.0,
+        "gross_margin_mid_pct": 18.0,
+        "localization_rate_pct": 75,
+        "localization_rate_pct_tone": "teal",
+        "effective_supply_gap_score": 65,
+        "yield_maturity_pct": 58,
+        "price_cliff_imminent": false,
+        "policy_shock_score": 80,
+        "opportunity_archetype": "高危重资产排雷",
+        "opportunity_archetype_tone": "pill-red"
+      }
+    ]
+  },
+  "workbench_db": {
+    "nodes": {
+      "columns": [
+        {
+          "key": "nid",
+          "label": "锚点ID",
+          "mono": true
+        },
+        {
+          "key": "name",
+          "label": "细分环节"
+        },
+        {
+          "key": "bom",
+          "label": "BOM/CAPEX占比",
+          "mono": true
+        },
+        {
+          "key": "gm",
+          "label": "毛利率",
+          "mono": true
+        },
+        {
+          "key": "loc",
+          "label": "国产化率",
+          "mono": true
+        },
+        {
+          "key": "status",
+          "label": "供给与瓶颈状态"
+        }
+      ],
+      "rows": [
+        {
+          "nid": "N-UP-01",
+          "name": "电池级硫化锂(Li2S)",
+          "bom": "18%–22%",
+          "gm": "35%–45%",
+          "loc": "25%",
+          "status": "严重紧缺 · 有效产能不足规划20%"
+        },
+        {
+          "nid": "N-UP-02",
+          "name": "氧化物/卤化物电解质",
+          "bom": "10%–14%",
+          "gm": "28%–36%",
+          "loc": "72%",
+          "status": "百吨级扩产 · 替代传统隔膜"
+        },
+        {
+          "nid": "N-UP-03",
+          "name": "CVD 硅碳负极",
+          "bom": "12%–15%",
+          "gm": "25%–34%",
+          "loc": "78%",
+          "status": "2027产能集中释放 · 迎降价窗口"
+        },
+        {
+          "nid": "N-UP-05",
+          "name": "干法电极成膜装备",
+          "bom": "CAPEX 22%",
+          "gm": "34%–42%",
+          "loc": "68%",
+          "status": "排期10–12月 · 良率72%爬坡中"
+        },
+        {
+          "nid": "N-UP-06",
+          "name": "温等静压(WIP)设备",
+          "bom": "CAPEX 15%",
+          "gm": "30%–38%",
+          "loc": "55%",
+          "status": "纯增量环节 · 高压腔体国产替代"
+        },
+        {
+          "nid": "N-MID-01",
+          "name": "全固态动力电芯",
+          "bom": "2.60→1.15元",
+          "gm": "16%–22%",
+          "loc": "75%",
+          "status": "百MWh中试攻坚 · 良率~58%"
+        },
+        {
+          "nid": "N-MID-02",
+          "name": "半固态/原位固化电芯",
+          "bom": "0.82元/Wh",
+          "gm": "20%–26%",
+          "loc": "92%",
+          "status": "有效产能140+GWh · 批量装车"
+        },
+        {
+          "nid": "N-DOWN-01",
+          "name": "电池护照与再生闭环",
+          "bom": "碳差2415元",
+          "gm": "18%–24%",
+          "loc": "50%",
+          "status": "2027-02欧盟强制生效倒计时"
+        }
+      ]
+    },
+    "capacity": {
+      "columns": [
+        {
+          "key": "co",
+          "label": "企业名称"
+        },
+        {
+          "key": "loc",
+          "label": "基地选址"
+        },
+        {
+          "key": "route",
+          "label": "技术路线"
+        },
+        {
+          "key": "eff",
+          "label": "有效产能",
+          "mono": true
+        },
+        {
+          "key": "status",
+          "label": "落地状态"
+        }
+      ],
+      "rows": [
+        {
+          "co": "卫蓝新能源",
+          "loc": "湖州/淄博/北京",
+          "route": "原位固化半固态",
+          "eff": "6+ GWh",
+          "status": "批量装车交付"
+        },
+        {
+          "co": "清陶能源",
+          "loc": "昆山/成都",
+          "route": "氧化物准固态",
+          "eff": "5+ GWh",
+          "status": "上汽智己主力配套"
+        },
+        {
+          "co": "宁德时代",
+          "loc": "福建宁德",
+          "route": "硫化物全固态",
+          "eff": "百MWh中试",
+          "status": "20Ah+样品多轮验证"
+        },
+        {
+          "co": "比亚迪",
+          "loc": "重庆璧山/深圳",
+          "route": "硫化物全固态",
+          "eff": "百MWh中试",
+          "status": "60Ah样品内部路试"
+        },
+        {
+          "co": "三星 SDI",
+          "loc": "韩国水原",
+          "route": "银碳无负极全固态",
+          "eff": "百MWh中试",
+          "status": "B样送测欧美车企"
+        },
+        {
+          "co": "出光兴产×丰田",
+          "loc": "日本千叶",
+          "route": "H2S副产法硫化锂",
+          "eff": "千吨示范",
+          "status": "装置建设降本中"
+        }
+      ]
+    },
+    "players": {
+      "columns": [
+        {
+          "key": "id",
+          "label": "实体ID",
+          "mono": true
+        },
+        {
+          "key": "name",
+          "label": "企业名称"
+        },
+        {
+          "key": "tier",
+          "label": "梯队"
+        },
+        {
+          "key": "bind",
+          "label": "核心客户/供应链绑定"
+        },
+        {
+          "key": "region",
+          "label": "总部"
+        }
+      ],
+      "rows": [
+        {
+          "id": "ENT-CATL",
+          "name": "宁德时代",
+          "tier": "Tier 1",
+          "bind": "千人研发+参股上游硅碳/干法，供货全球头部车企",
+          "region": "中国·福建"
+        },
+        {
+          "id": "ENT-BYD",
+          "name": "比亚迪(弗迪)",
+          "tier": "Tier 1",
+          "bind": "整车+电芯垂直闭环，内部百万级车型试错",
+          "region": "中国·深圳"
+        },
+        {
+          "id": "ENT-TOYOTA",
+          "name": "丰田汽车",
+          "tier": "Tier 1",
+          "bind": "与出光兴产深度合资锁定千吨级硫化锂前驱体",
+          "region": "日本·爱知"
+        },
+        {
+          "id": "ENT-SDI",
+          "name": "三星 SDI",
+          "tier": "Tier 1",
+          "bind": "S-Line 绑定欧美豪华纯电品牌，瞄准2027量产",
+          "region": "韩国·龙仁"
+        },
+        {
+          "id": "ENT-WELION",
+          "name": "卫蓝新能源",
+          "tier": "Tier 2",
+          "bind": "中科院物理所孵化，蔚来/小米/华为生态加持",
+          "region": "中国·北京"
+        },
+        {
+          "id": "ENT-NAKONOR",
+          "name": "纳科诺尔",
+          "tier": "上游装备",
+          "bind": "干法电极高精度辊压龙头，切入头部固态中试",
+          "region": "中国·河北"
+        }
+      ]
+    },
+    "clues": {
+      "columns": [
+        {
+          "key": "cid",
+          "label": "线索ID",
+          "mono": true
+        },
+        {
+          "key": "nid",
+          "label": "锚点ID",
+          "mono": true
+        },
+        {
+          "key": "type",
+          "label": "机会原型"
+        },
+        {
+          "key": "title",
+          "label": "机会/排雷核心描述"
+        },
+        {
+          "key": "win",
+          "label": "时间窗口",
+          "mono": true
+        }
+      ],
+      "rows": [
+        {
+          "cid": "OPP-IND-01",
+          "nid": "N-UP-01",
+          "type": "卡脖子国产替代",
+          "title": "液相法/副产法电池级硫化锂前驱体",
+          "win": "2026Q4–2027Q4"
+        },
+        {
+          "cid": "OPP-IND-02",
+          "nid": "N-UP-05",
+          "type": "增量卖水人红利",
+          "title": "干法电极成膜与温等静压专用装备",
+          "win": "2026Q4–2028H1"
+        },
+        {
+          "cid": "OPP-IND-03",
+          "nid": "N-MID-02",
+          "type": "过渡放量降本",
+          "title": "360Wh/kg 半固态电芯规模降价导入",
+          "win": "2026Q4–2027Q3"
+        },
+        {
+          "cid": "OPP-IND-04",
+          "nid": "N-DOWN-01",
+          "type": "合规壁垒变现",
+          "title": "欧盟电池数字护照与再生金属闭环",
+          "win": "2026Q4–2027Q2"
+        },
+        {
+          "cid": "OPP-IND-05",
+          "nid": "N-UP-03",
+          "type": "价格悬崖导入",
+          "title": "CVD 硅碳负极产能释放期二供导入",
+          "win": "2027Q1–2027Q4"
+        },
+        {
+          "cid": "TRAP-IND-01",
+          "nid": "N-MID-01",
+          "type": "高危重资产排雷",
+          "title": "良率<85%前严禁自建GWh全固态电芯厂",
+          "win": "2026–2027规避"
+        },
+        {
+          "cid": "TRAP-IND-02",
+          "nid": "N-UP-07",
+          "type": "过剩替代排雷",
+          "title": "规避传统湿法隔膜与常规六氟磷酸锂扩产",
+          "win": "中长期出清"
+        }
+      ]
+    }
+  }
+}
+  </script>
+  <script>
+
+const ICA_MASTER = (function () {
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+  function harvey(score, size = 17) {
+    const s = Math.max(0, Math.min(4, Number(score) || 0));
+    let p = '';
+    if (s === 1) p = '<path d="M10,10 L10,2 A8,8 0 0,1 18,10 Z" fill="#1A356C"/>';
+    else if (s === 2) p = '<path d="M10,10 L10,2 A8,8 0 0,1 10,18 Z" fill="#1A356C"/>';
+    else if (s === 3) p = '<path d="M10,10 L10,2 A8,8 0 1,1 2,10 Z" fill="#1A356C"/>';
+    else if (s === 4) p = '<circle cx="10" cy="10" r="8" fill="#1A356C"/>';
+    return `<svg width="${size}" height="${size}" viewBox="0 0 20 20" style="vertical-align:middle;"><circle cx="10" cy="10" r="8" fill="#FFF" stroke="#1A356C" stroke-width="1.5"/>${p}</svg>`;
+  }
+
+  function gauge(score, color = '#1677FF') {
+    const v = Math.max(0, Math.min(100, Number(score) || 0));
+    const R = 31, C = 2 * Math.PI * R, off = C * (1 - v / 100);
+    return `<svg viewBox="0 0 78 78">
+      <circle cx="39" cy="39" r="${R}" fill="none" stroke="#E2E8F0" stroke-width="6.5"/>
+      <circle cx="39" cy="39" r="${R}" fill="none" stroke="${color}" stroke-width="6.5" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 39 39)"/>
+      <text x="39" y="43" text-anchor="middle" font-size="19" font-weight="800" fill="#0A192F" font-family="ui-monospace,monospace">${v}</text>
+      <text x="39" y="55" text-anchor="middle" font-size="8.5" fill="#64748B">/ 100</text>
+    </svg>`;
+  }
+
+  function scurve(c) {
+    const W = 720, H = 225, pL = 28, pR = 28, topY = 30, botY = 184;
+    const phases = c.phases || ['萌芽期', '工程中试', '小批量上车', '规模替代'];
+    const cy = t => botY - (1 / (1 + Math.exp(-8 * (t - 0.52)))) * (botY - topY);
+    let pathD = '';
+    for (let i = 0; i <= 50; i++) { const t = i / 50; pathD += `${i ? 'L' : 'M'} ${(pL + t * (W - pL - pR)).toFixed(1)} ${cy(t).toFixed(1)} `; }
+    let divs = '';
+    const sw = (W - pL - pR) / phases.length;
+    phases.forEach((ph, i) => {
+      const x0 = pL + i * sw;
+      if (i > 0) divs += `<line x1="${x0.toFixed(1)}" y1="${topY - 8}" x2="${x0.toFixed(1)}" y2="${botY}" stroke="#CBD5E1" stroke-dasharray="3 3"/>`;
+      divs += `<text x="${(x0 + sw / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">${esc(ph)}</text>`;
+    });
+    const t1 = Number(c.current?.x ?? 0.42), t2 = Number(c.target?.x ?? 0.74);
+    const x1 = pL + t1 * (W - pL - pR), y1 = cy(t1), x2 = pL + t2 * (W - pL - pR), y2 = cy(t2);
+    return `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="sg_m" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1677FF" stop-opacity="0.18"/><stop offset="100%" stop-color="#1677FF" stop-opacity="0.01"/></linearGradient></defs>
+      <line x1="${pL}" y1="${botY}" x2="${W - pR}" y2="${botY}" stroke="#94A3B8"/>${divs}
+      <path d="${pathD} L ${W - pR} ${botY} L ${pL} ${botY} Z" fill="url(#sg_m)"/>
+      <path d="${pathD}" fill="none" stroke="#1A356C" stroke-width="2.8"/>
+      <path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} Q ${((x1 + x2) / 2).toFixed(1)} ${(Math.min(y1, y2) - 30).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="#1677FF" stroke-width="1.6" stroke-dasharray="4 3"/>
+      <circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="11" fill="#1677FF" fill-opacity="0.18"/><circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="5.5" fill="#1677FF" stroke="#FFF" stroke-width="2"/>
+      <g transform="translate(${Math.max(pL, x1 - 125).toFixed(1)},${Math.max(8, y1 - 56).toFixed(1)})"><rect width="215" height="40" rx="4" fill="#0A192F"/>
+        <text x="9" y="16" font-size="11" font-weight="700" fill="#FFF">${esc(c.current?.label)}</text><text x="9" y="32" font-size="10" fill="#93C5FD">${esc(c.current?.sub)}</text></g>
+      <circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="5.5" fill="#0D9488" stroke="#FFF" stroke-width="2"/>
+      <g transform="translate(${Math.min(W - 225, x2 - 20).toFixed(1)},${Math.min(botY - 46, y2 + 12).toFixed(1)})"><rect width="215" height="40" rx="4" fill="#FFF" stroke="#0D9488" stroke-width="1.4"/>
+        <text x="9" y="16" font-size="11" font-weight="700" fill="#0D9488">${esc(c.target?.label)}</text><text x="9" y="32" font-size="10" fill="#475569">${esc(c.target?.sub)}</text></g></svg>`;
+  }
+
+  function area(c) {
+    const s = c.series || []; if (!s.length) return '';
+    const W = 500, H = 210, pL = 38, pR = 26, pT = 28, pB = 34;
+    const maxV = Math.max(...s.map(x => Number(x.val) || 0), 10) * 1.18;
+    const pts = s.map((x, i) => ({ x: pL + (i / Math.max(1, s.length - 1)) * (W - pL - pR), y: (H - pB) - ((Number(x.val) || 0) / maxV) * (H - pT - pB), ...x }));
+    const lp = pts.map((p, i) => `${i ? 'L' : 'M'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+    const col = c.color || '#0D9488', gid = 'ag_' + Math.random().toString(36).slice(2, 7);
+    const grid = [0.25, 0.5, 0.75, 1].map(r => `<line x1="${pL}" y1="${((H - pB) - r * (H - pT - pB)).toFixed(1)}" x2="${W - pR}" y2="${((H - pB) - r * (H - pT - pB)).toFixed(1)}" stroke="#E2E8F0"/>`).join('');
+    return `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${col}" stop-opacity="0.24"/><stop offset="100%" stop-color="${col}" stop-opacity="0.02"/></linearGradient></defs>
+      ${grid}<line x1="${pL}" y1="${H - pB}" x2="${W - pR}" y2="${H - pB}" stroke="#94A3B8"/>
+      <path d="${lp} L ${pts[pts.length - 1].x.toFixed(1)} ${H - pB} L ${pts[0].x.toFixed(1)} ${H - pB} Z" fill="url(#${gid})"/>
+      <path d="${lp}" fill="none" stroke="${col}" stroke-width="2.6"/>
+      ${pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.2" fill="#FFF" stroke="${col}" stroke-width="2.2"/>
+        <text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="#0A192F" font-family="ui-monospace,monospace">${esc(p.val)}${esc(c.unit || '')}</text>
+        <text x="${p.x.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11" font-weight="600" fill="#64748B">${esc(p.label)}</text>`).join('')}</svg>`;
+  }
+
+  function waterfall(c) {
+    const steps = c.steps || []; if (!steps.length) return '';
+    const W = 720, H = 240, pL = 42, pR = 22, pT = 32, pB = 46;
+    const maxV = Math.max(...steps.map(s => Math.max(Number(s.val) || 0, Number(s.start) || 0, Number(s.end) || 0)), 1) * 1.18;
+    const yP = v => (H - pB) - (v / maxV) * (H - pT - pB);
+    const slot = (W - pL - pR) / steps.length, bw = Math.min(64, slot * 0.56);
+    const grid = [0.25, 0.5, 0.75].map(r => `<line x1="${pL}" y1="${yP(maxV * r).toFixed(1)}" x2="${W - pR}" y2="${yP(maxV * r).toFixed(1)}" stroke="#E2E8F0"/>`).join('');
+    let bars = '';
+    steps.forEach((it, i) => {
+      const cx = pL + slot * (i + 0.5), kind = it.kind || 'delta';
+      let y1, y2, col, lbl;
+      if (kind === 'start' || kind === 'end') {
+        const v = Number(it.val) || 0; y1 = yP(v); y2 = H - pB; col = kind === 'start' ? '#1A356C' : '#0D9488'; lbl = Number.isInteger(v) ? String(v) : v.toFixed(2);
+      } else {
+        const sv = Number(it.start) || 0, ev = Number(it.end) || 0, d = ev - sv;
+        y1 = yP(Math.max(sv, ev)); y2 = yP(Math.min(sv, ev)); col = d < 0 ? '#1677FF' : '#D97706';
+        lbl = (d >= 0 ? '+' : '') + (Number.isInteger(d) ? String(d) : d.toFixed(2));
+      }
+      bars += `<rect x="${(cx - bw / 2).toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(4, y2 - y1).toFixed(1)}" fill="${col}" rx="2"/>
+        <text x="${cx.toFixed(1)}" y="${(y1 - 7).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${col}" font-family="ui-monospace,monospace">${lbl}</text>
+        <text x="${cx.toFixed(1)}" y="${H - 22}" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">${esc(it.label)}</text>
+        <text x="${cx.toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="10" fill="#64748B">${esc(it.sub || '')}</text>`;
+      if (i < steps.length - 1) {
+        const nb = kind === 'start' ? Number(it.val) : Number(it.end);
+        bars += `<line x1="${(cx + bw / 2).toFixed(1)}" y1="${yP(nb).toFixed(1)}" x2="${(cx + slot - bw / 2).toFixed(1)}" y2="${yP(nb).toFixed(1)}" stroke="#94A3B8" stroke-dasharray="3 2"/>`;
+      }
+    });
+    return `<svg viewBox="0 0 ${W} ${H}">${grid}<line x1="${pL}" y1="${H - pB}" x2="${W - pR}" y2="${H - pB}" stroke="#64748B"/>${bars}
+      <text x="${pL}" y="18" font-size="11" font-weight="700" fill="#64748B">单位：${esc(c.unit || '元/Wh')}</text></svg>`;
+  }
+
+  function groupedBars(c) {
+    const items = c.items || []; if (!items.length) return '';
+    const W = 560, H = 220, pL = 34, pR = 20, pT = 36, pB = 34;
+    const hasC = items.some(d => d.c !== undefined);
+    const maxV = Math.max(...items.flatMap(d => [Number(d.a) || 0, Number(d.b) || 0, Number(d.c) || 0]), 10) * 1.18;
+    const slot = (W - pL - pR) / items.length;
+    const bw = hasC ? Math.min(20, slot * 0.24) : Math.min(28, slot * 0.30);
+    const ca = c.color_a || '#94A3B8', cb = c.color_b || '#1A356C', cc = c.color_c || '#0D9488';
+    const legend = hasC
+      ? `<rect x="${W - 360}" y="6" width="10" height="10" fill="${ca}"/><text x="${W - 346}" y="15" font-size="10.5" fill="#334155">${esc(c.label_a)}</text>
+         <rect x="${W - 235}" y="6" width="10" height="10" fill="${cb}"/><text x="${W - 221}" y="15" font-size="10.5" fill="#334155">${esc(c.label_b)}</text>
+         <rect x="${W - 115}" y="6" width="10" height="10" fill="${cc}"/><text x="${W - 101}" y="15" font-size="10.5" fill="#334155">${esc(c.label_c)}</text>`
+      : `<rect x="${W - 255}" y="6" width="11" height="11" fill="${cb}"/><text x="${W - 240}" y="15" font-size="11" fill="#334155">${esc(c.label_a)}</text>
+         <rect x="${W - 125}" y="6" width="11" height="11" fill="${cc}"/><text x="${W - 110}" y="15" font-size="11" fill="#334155">${esc(c.label_b)}</text>`;
+    return `<svg viewBox="0 0 ${W} ${H}">${legend}
+      <line x1="${pL}" y1="${H - pB}" x2="${W - pR}" y2="${H - pB}" stroke="#94A3B8"/>
+      ${items.map((d, i) => {
+        const cx = pL + slot * (i + 0.5);
+        if (hasC) {
+          const ha = ((Number(d.a) || 0) / maxV) * (H - pT - pB);
+          const hb = ((Number(d.b) || 0) / maxV) * (H - pT - pB);
+          const hc = ((Number(d.c) || 0) / maxV) * (H - pT - pB);
+          return `<rect x="${(cx - bw * 1.5 - 3).toFixed(1)}" y="${(H - pB - ha).toFixed(1)}" width="${bw}" height="${ha.toFixed(1)}" fill="${ca}" rx="2"/>
+            <text x="${(cx - bw - 3).toFixed(1)}" y="${(H - pB - ha - 4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748B">${esc(d.a)}</text>
+            <rect x="${(cx - bw * 0.5).toFixed(1)}" y="${(H - pB - hb).toFixed(1)}" width="${bw}" height="${hb.toFixed(1)}" fill="${cb}" rx="2"/>
+            <text x="${cx.toFixed(1)}" y="${(H - pB - hb - 4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${cb}">${esc(d.b)}</text>
+            <rect x="${(cx + bw * 0.5 + 3).toFixed(1)}" y="${(H - pB - hc).toFixed(1)}" width="${bw}" height="${hc.toFixed(1)}" fill="${cc}" rx="2"/>
+            <text x="${(cx + bw + 3).toFixed(1)}" y="${(H - pB - hc - 4).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${cc}">${esc(d.c)}</text>
+            <text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${esc(d.label)}</text>`;
+        } else {
+          const ha = ((Number(d.a) || 0) / maxV) * (H - pT - pB);
+          const hb = ((Number(d.b) || 0) / maxV) * (H - pT - pB);
+          return `<rect x="${(cx - bw - 2).toFixed(1)}" y="${(H - pB - ha).toFixed(1)}" width="${bw}" height="${ha.toFixed(1)}" fill="${cb}" rx="2"/>
+            <text x="${(cx - bw / 2 - 2).toFixed(1)}" y="${(H - pB - ha - 5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${cb}">${esc(d.a)}</text>
+            <rect x="${(cx + 2).toFixed(1)}" y="${(H - pB - hb).toFixed(1)}" width="${bw}" height="${hb.toFixed(1)}" fill="${cc}" rx="2"/>
+            <text x="${(cx + bw / 2 + 2).toFixed(1)}" y="${(H - pB - hb - 5).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="700" fill="${cc}">${esc(d.b)}</text>
+            <text x="${cx.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">${esc(d.label)}</text>`;
+        }
+      }).join('')}</svg>`;
+  }
+
+  function smile(c) {
+    const pts = c.points || []; if (!pts.length) return '';
+    const W = 720, H = 225, pL = 42, pR = 42, pT = 34, pB = 46;
+    const maxV = Math.max(...pts.map(p => Number(p.gm) || 0), 50) * 1.15;
+    const coords = pts.map((p, i) => ({ x: pL + (i / Math.max(1, pts.length - 1)) * (W - pL - pR), y: (H - pB) - ((Number(p.gm) || 0) / maxV) * (H - pT - pB), ...p }));
+    let dPath = `M ${coords[0].x.toFixed(1)} ${coords[0].y.toFixed(1)}`;
+    for (let i = 0; i < coords.length - 1; i++) {
+      const mx = (coords[i].x + coords[i + 1].x) / 2;
+      dPath += ` C ${mx.toFixed(1)} ${coords[i].y.toFixed(1)}, ${mx.toFixed(1)} ${coords[i + 1].y.toFixed(1)}, ${coords[i + 1].x.toFixed(1)} ${coords[i + 1].y.toFixed(1)}`;
+    }
+    return `<svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="smg_m" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0D9488" stop-opacity="0.22"/><stop offset="100%" stop-color="#0D9488" stop-opacity="0.01"/></linearGradient></defs>
+      <line x1="${pL}" y1="${H - pB}" x2="${W - pR}" y2="${H - pB}" stroke="#94A3B8"/>
+      <path d="${dPath} L ${coords[coords.length - 1].x.toFixed(1)} ${H - pB} L ${coords[0].x.toFixed(1)} ${H - pB} Z" fill="url(#smg_m)"/>
+      <path d="${dPath}" fill="none" stroke="#0D9488" stroke-width="3"/>
+      ${coords.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.peak ? 6.5 : 4.5}" fill="${p.peak ? '#1677FF' : '#FFF'}" stroke="${p.peak ? '#FFF' : '#0D9488'}" stroke-width="2.2"/>
+        <text x="${p.x.toFixed(1)}" y="${(p.y - 12).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${p.peak ? '#1677FF' : '#0A192F'}" font-family="ui-monospace,monospace">${esc(p.gm)}%</text>
+        <text x="${p.x.toFixed(1)}" y="${H - 22}" text-anchor="middle" font-size="11" font-weight="700" fill="#1E293B">${esc(p.stage)}</text>
+        <text x="${p.x.toFixed(1)}" y="${H - 7}" text-anchor="middle" font-size="9.5" fill="#64748B">${esc(p.sub || '')}</text>`).join('')}</svg>`;
+  }
+
+  function quadrant(c) {
+    const W = 700, H = 300, pL = 50, pR = 26, pT = 24, pB = 38;
+    const midX = (pL + W - pR) / 2, midY = (pT + H - pB) / 2;
+    const ql = c.q_labels || ['高潜攻关', '优先卡位', '边缘观察', '战术落地'];
+    const cols = ['#1677FF', '#0D9488', '#D97706', '#DC2626', '#1A356C'];
+    return `<svg viewBox="0 0 ${W} ${H}"><rect x="${pL}" y="${pT}" width="${W - pL - pR}" height="${H - pT - pB}" fill="#FFF" stroke="#CBD5E1"/>
+      <rect x="${midX}" y="${pT}" width="${W - pR - midX}" height="${midY - pT}" fill="#EFF6FF" fill-opacity="0.68"/>
+      <line x1="${midX}" y1="${pT}" x2="${midX}" y2="${H - pB}" stroke="#94A3B8" stroke-dasharray="4 3"/>
+      <line x1="${pL}" y1="${midY}" x2="${W - pR}" y2="${midY}" stroke="#94A3B8" stroke-dasharray="4 3"/>
+      <text x="${pL + 9}" y="${pT + 16}" font-size="10.5" font-weight="700" fill="#64748B">${esc(ql[0])}</text>
+      <text x="${W - pR - 9}" y="${pT + 16}" text-anchor="end" font-size="10.5" font-weight="800" fill="#1677FF">${esc(ql[1])}</text>
+      <text x="${pL + 9}" y="${H - pB - 9}" font-size="10.5" font-weight="700" fill="#94A3B8">${esc(ql[2])}</text>
+      <text x="${W - pR - 9}" y="${H - pB - 9}" text-anchor="end" font-size="10.5" font-weight="700" fill="#0D9488">${esc(ql[3])}</text>
+      <text x="${midX}" y="${H - 10}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">${esc(c.x_label)} →</text>
+      <text x="15" y="${midY}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" transform="rotate(-90 15 ${midY})">${esc(c.y_label)} →</text>
+      ${(c.points || []).map((pt, i) => {
+        const px = pL + (Math.min(94, Math.max(6, Number(pt.x) || 50)) / 100) * (W - pL - pR);
+        const py = (H - pB) - (Math.min(94, Math.max(6, Number(pt.y) || 50)) / 100) * (H - pT - pB);
+        const r = Math.min(20, Math.max(8, Number(pt.r) || 12)), col = pt.color || cols[i % cols.length];
+        return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r}" fill="${col}" fill-opacity="0.22" stroke="${col}" stroke-width="1.8"/>
+          <circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3.2" fill="${col}"/>
+          <text x="${px.toFixed(1)}" y="${(py - r - 5).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#0A192F">${esc(pt.name)}</text>`;
+      }).join('')}</svg>`;
+  }
+
+  function heatmap(c) {
+    const rows = c.rows || [], cols = c.cols || [], mat = c.matrix || [];
+    const lw = 195, cw = 104, ch = 36, th = 34, W = lw + cols.length * cw + 14, H = th + rows.length * ch + 10;
+    const cf = v => v >= 85 ? ['#0F2958', '#FFF'] : v >= 70 ? ['#1677FF', '#FFF'] : v >= 50 ? ['#93C5FD', '#0A192F'] : ['#E2E8F0', '#475569'];
+    return `<svg viewBox="0 0 ${W} ${H}">${cols.map((k, j) => `<text x="${lw + j * cw + cw / 2}" y="22" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">${esc(k)}</text>`).join('')}
+      ${rows.map((r, i) => {
+        const y = th + i * ch;
+        return `<text x="${lw - 10}" y="${y + 22}" text-anchor="end" font-size="11.5" font-weight="700" fill="#0A192F">${esc(r)}</text>` +
+          cols.map((_, j) => {
+            const v = Number(mat[i]?.[j] ?? 0), [bg, fg] = cf(v);
+            return `<rect x="${lw + j * cw + 3}" y="${y + 3}" width="${cw - 6}" height="${ch - 6}" rx="3" fill="${bg}"/>
+              <text x="${lw + j * cw + cw / 2}" y="${y + 22}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${fg}" font-family="ui-monospace,monospace">${v}</text>`;
+          }).join('');
+      }).join('')}</svg>`;
+  }
+
+  function network(c) {
+    const layers = c.layers || []; if (!layers.length) return '';
+    const W = 900, nC = layers.length, colW = Math.min(220, Math.floor((W - (nC - 1) * 44) / nC));
+    const gap = (W - nC * colW) / Math.max(1, nC - 1);
+    const maxN = Math.max(...layers.map(l => (l.nodes || []).length), 1), H = Math.max(240, maxN * 64 + 54);
+    let coords = {}, nSvg = '', lSvg = '';
+    layers.forEach((lay, ci) => {
+      const x = ci * (colW + gap), col = lay.color || '#1A356C';
+      nSvg += `<text x="${(x + colW / 2).toFixed(1)}" y="19" text-anchor="middle" font-size="12" font-weight="800" fill="${col}">${esc(lay.title)}</text>`;
+      const ns = lay.nodes || [], step = (H - 48) / Math.max(1, ns.length);
+      ns.forEach((n, ni) => {
+        const y = 34 + ni * step + (step - 46) / 2;
+        coords[n.id] = { lx: x, rx: x + colW, cy: y + 23 };
+        nSvg += `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><rect width="${colW}" height="46" rx="4" fill="#FFF" stroke="${col}" stroke-width="1.3"/>
+          <rect width="4" height="46" rx="1" fill="${col}"/>
+          <text x="11" y="19" font-size="11.5" font-weight="700" fill="#0A192F">${esc(n.label)}</text>
+          <text x="11" y="35" font-size="10" fill="#64748B">${esc(n.sub || '')}</text></g>`;
+      });
+    });
+    layers.forEach(lay => (lay.nodes || []).forEach(n => (n.to || []).forEach(tid => {
+      const a = coords[n.id], b = coords[tid];
+      if (a && b) { const mx = (a.rx + b.lx) / 2; lSvg += `<path d="M ${a.rx} ${a.cy} C ${mx} ${a.cy}, ${mx} ${b.cy}, ${b.lx} ${b.cy}" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-opacity="0.75"/>`; }
+    })));
+    return `<svg viewBox="0 0 ${W} ${H}">${lSvg}${nSvg}</svg>`;
+  }
+
+  function worldHubs(c) {
+    const W = 720, H = 260;
+    const regions = [
+      { n: '北美战区', x: 75, y: 76, w: 145, h: 76 }, { n: '欧洲战区', x: 290, y: 54, w: 135, h: 74 },
+      { n: '亚太 / 中日韩核心母港', x: 470, y: 72, w: 205, h: 98 }, { n: '拉美 / 中东非资源带', x: 185, y: 170, w: 225, h: 64 }
+    ];
+    return `<svg viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#F8FAFC"/>
+      ${regions.map(r => `<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="6" fill="#E2E8F0" fill-opacity="0.55" stroke="#CBD5E1" stroke-dasharray="3 2"/>
+        <text x="${r.x + 8}" y="${r.y + 15}" font-size="10.5" font-weight="700" fill="#64748B">${r.n}</text>`).join('')}
+      ${(c.hubs || []).map(h => {
+        const cx = (Number(h.x) || 50) / 100 * W, cy = (Number(h.y) || 50) / 100 * H, r = Math.max(8, Math.min(20, Number(h.r) || 12));
+        return `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="#1677FF" fill-opacity="0.24" stroke="#1677FF" stroke-width="1.8"/>
+          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.4" fill="#0A192F"/>
+          <text x="${cx.toFixed(1)}" y="${(cy - r - 5).toFixed(1)}" text-anchor="middle" font-size="10.8" font-weight="800" fill="#0A192F">${esc(h.name)}</text>`;
+      }).join('')}</svg>`;
+  }
+
+  function renderChart(ch) {
+    const map = { scurve, area, waterfall, grouped_bars: groupedBars, smile, quadrant, heatmap, network, world_hubs: worldHubs };
+    const svg = map[ch.type] ? map[ch.type](ch) : '';
+    const cap = (ch.cap_l || ch.cap_r) ? `<div class="fig-cap"><span>${esc(ch.cap_l || '')}</span><strong>${esc(ch.cap_r || '')}</strong></div>` : '';
+    return `<figure class="figure-box"><div class="fig-head"><span class="fig-title">${esc(ch.title)}</span><span class="fig-tag">${esc(ch.tag || '')}</span></div><div class="fig-canvas">${svg}</div>${cap}</figure>`;
+  }
+
+  function renderTable(tbl, idx) {
+    const uid = 'tbl_' + idx;
+    const cols = tbl.columns || [], rows = tbl.rows || [];
+    let filterBar = '';
+    if (tbl.filter_key) {
+      const cats = ['全部', ...Array.from(new Set(rows.map(r => r[tbl.filter_key]).filter(Boolean)))];
+      filterBar = `<div class="filter-bar" data-ft="${uid}">
+        <input class="search-input" type="text" placeholder="输入关键词实时筛选任意列..." />
+        ${cats.map((c, i) => `<button type="button" class="filter-btn ${i === 0 ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}
+        <button type="button" class="btn-csv" data-csv="${uid}">导出 CSV</button></div>`;
+    }
+    const ths = cols.map(c => `<th class="${c.center ? 'center' : ''}">${esc(c.label)}</th>`).join('');
+    const trs = rows.map(r => {
+      const fv = tbl.filter_key ? `data-fval="${esc(r[tbl.filter_key] || '')}"` : '';
+      const txt = `data-text="${esc(Object.values(r).join(' ').toLowerCase())}"`;
+      const tds = cols.map(c => {
+        const v = r[c.key];
+        if (c.kind === 'harvey') return `<td class="center">${harvey(v)}</td>`;
+        if (c.kind === 'pill') return `<td><span class="pill ${esc(r[c.key + '_tone'] || 'pill-blue')}">${esc(v)}</span></td>`;
+        if (c.kind === 'mono') return `<td class="mono">${esc(v)}</td>`;
+        if (c.kind === 'bar') {
+          const pct = Math.max(4, Math.min(100, Number(v) || 0));
+          return `<td><div class="ibar"><div class="ibar-t"><div class="ibar-f ${esc(r[c.key + '_tone'] || '')}" style="width:${pct}%"></div></div><span class="mono">${pct}%</span></div></td>`;
+        }
+        return `<td>${esc(v)}</td>`;
+      }).join('');
+      return `<tr class="${r._hl ? 'hl-row' : ''}" ${fv} ${txt}>${tds}</tr>`;
+    }).join('');
+    const note = tbl.note ? `<div class="table-note">${esc(tbl.note)}</div>` : '';
+    return `<div class="table-block"><div class="table-title">${esc(tbl.title)}</div>${filterBar}
+      <div class="table-scroll"><table class="data-table" id="${uid}"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>${note}</div>`;
+  }
+
+  function renderClues(clues) {
+    return (clues || []).map(c => {
+      const tone = c.tone || '';
+      const pillTone = tone === 'red' ? 'pill-red' : tone === 'teal' ? 'pill-teal' : tone === 'amber' ? 'pill-amber' : 'pill-blue';
+      return `<div class="clue-card ${esc(tone)}">
+        <div class="clue-top">
+          <div>
+            <div class="clue-meta-line">
+              <span class="pill ${pillTone}">${esc(c.archetype)}</span>
+              <span class="mono">${esc(c.clue_id)}</span>
+              <span class="pill pill-navy">锚点 ${esc(c.node_id)}</span>
+              <span class="pill pill-blue">窗口 ${esc(c.time_window)}</span>
+            </div>
+            <h4 class="clue-title">${esc(c.title)}</h4>
+          </div>
+          <div class="clue-score">
+            <div class="clue-score-v">${esc(c.industrial_score)}</div>
+            <div class="clue-score-l">${tone === 'red' ? '产业警示等级' : '产业吸引力分'}</div>
+          </div>
+        </div>
+        <div class="clue-metrics">
+          <div><div class="cm-k">BOM / 价值量占比</div><div class="cm-v">${esc(c.metrics?.bom)}</div></div>
+          <div><div class="cm-k">环节毛利率区间</div><div class="cm-v">${esc(c.metrics?.gm)}</div></div>
+          <div><div class="cm-k">当前国产化 / 良率</div><div class="cm-v">${esc(c.metrics?.loc_yield)}</div></div>
+          <div><div class="cm-k">供需与产能状态</div><div class="cm-v">${esc(c.metrics?.supply)}</div></div>
+        </div>
+        <div class="clue-body">
+          <p><strong>产业机会逻辑：</strong>${esc(c.industrial_logic)}</p>
+          <p><strong>核心代表标的与供应链抓手：</strong>${esc(c.targets)}</p>
+          <p><strong>产业侧反证与止损红线：</strong>${esc(c.redline)}</p>
+        </div>
+        <div class="handoff-box">
+          <div class="hb-title">→ 四链融合协作交接清单（提交给创新链 / 资本链 / 人才链定向深挖核验）</div>
+          <div class="hb-grid">
+            <div class="hb-item"><span class="hb-tag">交创新链核验</span><div>${esc(c.handoff?.to_innovation)}</div></div>
+            <div class="hb-item"><span class="hb-tag cap">交资本链核验</span><div>${esc(c.handoff?.to_capital)}</div></div>
+            <div class="hb-item"><span class="hb-tag tal">交人才链核验</span><div>${esc(c.handoff?.to_talent)}</div></div>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderAll(data) {
+    const m = data.meta || {}, h = data.hero || {};
+    document.getElementById('sb-title').textContent = m.short_title || '产业链机会发现总报告';
+    document.getElementById('sb-sub').textContent = `锚定对象：${m.industry_name || '-'}`;
+    document.getElementById('h1-title').textContent = h.title || '-';
+    document.getElementById('en-sub').textContent = h.en_title || '';
+    document.getElementById('lead-desc').textContent = h.subtitle || '';
+    document.getElementById('meta-chips').innerHTML = (h.chips || []).map(c => `<span class="meta-chip">${esc(c)}</span>`).join('');
+    document.getElementById('gauge-wrap').innerHTML = gauge(h.score ?? 90, '#1677FF');
+    document.getElementById('mosaic-k').textContent = h.score_label || 'OPPORTUNITY INDEX';
+    document.getElementById('mosaic-v').textContent = h.grade || '-';
+    document.getElementById('mosaic-s').textContent = h.grade_sub || '';
+
+    document.getElementById('tele-strip').innerHTML = (data.telemetry || []).map(t => `
+      <div class="tele-cell"><div class="tele-k">${esc(t.label)}</div>
+        <div class="tele-v">${esc(t.value)}</div>
+        <div class="tele-d ${esc(t.tone || '')}">${esc(t.delta || '')}</div>
+        <div class="tele-s">${esc(t.sub || '')}</div></div>`).join('');
+
+    // 7步逻辑导览带
+    document.getElementById('logic-ribbon').innerHTML = (data.logic_steps || []).map((st, i) => `
+      <div class="lr-step ${st.hl ? 'hl' : ''}">
+        <div class="lr-no">STEP 0${i + 1}</div>
+        <div class="lr-name">${esc(st.name)}</div>
+        <div class="lr-q">${esc(st.q)}</div>
+      </div>`).join('');
+
+    let toc = ['<a href="#sec-overview" class="toc-ch active">00 · 产业机会总览与逻辑闭环</a>'];
+    let chHtml = [];
+    let tblIdx = 0;
+
+    // Overview table
+    if (data.overview_table) {
+      document.getElementById('overview-table-slot').innerHTML = renderTable(data.overview_table, ++tblIdx);
+    }
+
+    (data.chapters || []).forEach((ch, ci) => {
+      const cid = ch.id || ('ch_' + (ci + 1));
+      toc.push(`<a href="#${cid}" class="toc-ch">${String(ci + 1).padStart(2, '0')} · ${esc(ch.nav_label || ch.title)}</a>`);
+      const blocksHtml = (ch.blocks || []).map((b, bi) => {
+        const bid = `${cid}_b${bi + 1}`;
+        if (b.sub_title) toc.push(`<a href="#${bid}" class="toc-sub">${esc(b.sub_title)}</a>`);
+        let inner = b.sub_title ? `<h3 class="sub-h">${esc(b.sub_title)}</h3>` : '';
+        if (b.callout) inner += `<div class="callout ${esc(b.callout_tone || '')}"><div class="callout-k">${esc(b.callout_k || '产业核心判断')}</div><div>${esc(b.callout)}</div></div>`;
+        if (b.paragraphs) inner += b.paragraphs.map(p => `<p class="prose-p">${esc(p)}</p>`).join('');
+        if (b.charts && b.charts.length === 2 && b.side_by_side) {
+          inner += `<div class="chart-grid-2">${b.charts.map(renderChart).join('')}</div>`;
+        } else if (b.charts) {
+          inner += b.charts.map(renderChart).join('');
+        }
+        if (b.scope) {
+          inner += `<div class="scope-cols">
+            <div class="scope-box in"><div class="scope-h">${esc(b.scope.in_title)}</div><ul class="scope-ul">${(b.scope.in_items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>
+            <div class="scope-box out"><div class="scope-h">${esc(b.scope.out_title)}</div><ul class="scope-ul">${(b.scope.out_items || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div>`;
+        }
+        if (b.cards) {
+          const cls = b.cols === 3 ? 'cards-3' : 'cards-2';
+          inner += `<div class="${cls}">${b.cards.map(it => `<div class="card-item ${esc(it.tone || '')}">
+            <div class="ci-top"><span class="ci-title">${esc(it.title)}</span>${it.badge ? `<span class="pill ${esc(it.badge_tone || 'pill-blue')}">${esc(it.badge)}</span>` : ''}</div>
+            <div class="ci-desc">${esc(it.desc)}</div></div>`).join('')}</div>`;
+        }
+        if (b.clues) inner += renderClues(b.clues);
+        if (b.tables) inner += b.tables.map(t => renderTable(t, ++tblIdx)).join('');
+        return `<div class="sub-block" id="${bid}">${inner}</div>`;
+      }).join('');
+
+      chHtml.push(`<section class="chapter" id="${cid}">
+        <div class="ch-head ${ch.is_fusion ? 'fusion-head' : ''}">
+          <div><div class="ch-num">CHAPTER ${String(ci + 1).padStart(2, '0')}</div><h2 class="ch-title">${esc(ch.title)}</h2></div>
+          <span class="ch-kicker">${esc(ch.kicker || '')}</span>
+        </div>
+        ${ch.lead ? `<p class="ch-lead">${esc(ch.lead)}</p>` : ''}
+        ${blocksHtml}
+      </section>`);
+    });
+
+    toc.push('<a href="#sec-handoff-payload" class="toc-ch">08 · 四链融合标准载荷接口 (JSON)</a>');
+    toc.push('<a href="#sec-workbench" class="toc-ch">09 · 全产业交互式数据台账</a>');
+
+    document.getElementById('toc-nav').innerHTML = toc.join('');
+    document.getElementById('chapters-root').innerHTML = chHtml.join('');
+
+    // Render Fusion Payload Preview + Table
+    const payload = data.fusion_handoff_payload || {};
+    document.getElementById('payload-json-view').textContent = JSON.stringify(payload, null, 2);
+    if (Array.isArray(payload.node_feature_vectors)) {
+      document.getElementById('payload-table-slot').innerHTML = renderTable({
+        title: '表 8-1：输出给四链融合智能体的统一锚点特征向量表（Machine-Readable Handoff）',
+        columns: [
+          { key: 'node_id', label: '统一锚点 ID', kind: 'mono' },
+          { key: 'node_name', label: '产业链环节' },
+          { key: 'bom_share_pct', label: 'BOM占比(%)', kind: 'mono' },
+          { key: 'gross_margin_mid_pct', label: '毛利中枢(%)', kind: 'mono' },
+          { key: 'localization_rate_pct', label: '国产化率', kind: 'bar' },
+          { key: 'effective_supply_gap_score', label: '紧缺度(0-100)', kind: 'mono' },
+          { key: 'yield_maturity_pct', label: '工程良率(%)', kind: 'mono' },
+          { key: 'opportunity_archetype', label: '产业机会定性', kind: 'pill' }
+        ],
+        rows: payload.node_feature_vectors
+      }, ++tblIdx);
+    }
+
+    // Bind interactive filter tables
+    document.querySelectorAll('.filter-bar').forEach(bar => {
+      const uid = bar.dataset.ft;
+      if (!uid) return;
+      const tbl = document.getElementById(uid), inp = bar.querySelector('input');
+      let cur = '全部';
+      const apply = () => {
+        const q = (inp.value || '').trim().toLowerCase();
+        tbl.querySelectorAll('tbody tr').forEach(tr => {
+          const okC = (cur === '全部') || (tr.dataset.fval === cur);
+          const okQ = !q || (tr.dataset.text || '').includes(q);
+          tr.style.display = (okC && okQ) ? '' : 'none';
+        });
+      };
+      inp.addEventListener('input', apply);
+      bar.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => {
+        bar.querySelectorAll('.filter-btn').forEach(x => x.classList.remove('active'));
+        btn.classList.add('active'); cur = btn.dataset.cat; apply();
+      }));
+      const csvBtn = bar.querySelector('.btn-csv');
+      if (csvBtn) csvBtn.addEventListener('click', () => exportTableCsv(tbl, `ICA_Master_${uid}.csv`));
+    });
+
+    // Workbench 4-tab database
+    const wb = data.workbench_db || {};
+    let wbTab = 'nodes';
+    const wbTbl = document.getElementById('wb-table');
+    const wbSearch = document.getElementById('wb-search');
+    function renderWb() {
+      const ds = wb[wbTab] || { columns: [], rows: [] };
+      const q = (wbSearch.value || '').trim().toLowerCase();
+      wbTbl.querySelector('thead').innerHTML = '<tr>' + ds.columns.map(c => `<th>${esc(c.label)}</th>`).join('') + '</tr>';
+      const rows = ds.rows.filter(r => !q || Object.values(r).join(' ').toLowerCase().includes(q));
+      wbTbl.querySelector('tbody').innerHTML = rows.map(r => '<tr>' + ds.columns.map(c => `<td class="${c.mono ? 'mono' : ''}">${esc(r[c.key])}</td>`).join('') + '</tr>').join('');
+    }
+    document.querySelectorAll('#wb-bar .filter-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#wb-bar .filter-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); wbTab = b.dataset.tab; renderWb();
+    }));
+    wbSearch.addEventListener('input', renderWb);
+    renderWb();
+    document.getElementById('btn-wb-csv').addEventListener('click', () => exportTableCsv(wbTbl, `ICA_Workbench_${wbTab}.csv`));
+
+    function exportTableCsv(tbl, filename) {
+      const lines = [];
+      lines.push(Array.from(tbl.querySelectorAll('thead th')).map(th => `"${th.innerText.replace(/"/g, '""')}"`).join(','));
+      tbl.querySelectorAll('tbody tr').forEach(tr => {
+        if (tr.style.display === 'none') return;
+        lines.push(Array.from(tr.querySelectorAll('td')).map(td => `"${td.innerText.replace(/\s+/g, ' ').trim().replace(/"/g, '""')}"`).join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u; a.download = filename; a.click(); URL.revokeObjectURL(u);
+    }
+
+    // Export Buttons
+    document.getElementById('btn-export-payload').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u;
+      a.download = `industry_fusion_payload_${m.industry_id || 'ICA'}.json`; a.click(); URL.revokeObjectURL(u);
+    });
+    document.getElementById('btn-export-full').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+      const u = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = u;
+      a.download = `ICA_FINAL_Opportunity_Master_${m.industry_id || 'ICA'}.json`; a.click(); URL.revokeObjectURL(u);
+    });
+
+    // Footer
+    document.getElementById('footer-meta').textContent = `研究对象：${m.industry_name || '-'} ｜ 数据截止：${m.data_cutoff || '-'}`;
+
+    // Scroll spy
+    const links = Array.from(document.querySelectorAll('#toc-nav a'));
+    const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    window.addEventListener('scroll', () => {
+      let idx = 0; const y = window.scrollY + 110;
+      targets.forEach((el, i) => { if (el.offsetTop <= y) idx = i; });
+      links.forEach((l, i) => l.classList.toggle('active', i === idx));
+    }, { passive: true });
+  }
+
+  return { renderAll };
+})();
+
+ICA_MASTER.renderAll(JSON.parse(document.getElementById('report-data').textContent || '{}'));
+  </script>
+</body>
+</html>

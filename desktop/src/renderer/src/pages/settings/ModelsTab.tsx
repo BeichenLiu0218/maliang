@@ -36,6 +36,7 @@ import {
   type CatalogDraftRow,
 } from './ModelCatalogEditor'
 import { normEntries, providerLabel, resolveVoices, CUSTOM_OPTION } from './modelsHelpers'
+import { askConfirm } from '../../store/confirmStore'
 import { product } from '@product'
 
 // Whether the "add custom provider" entry is available. Defaults to true.
@@ -449,6 +450,9 @@ const VendorModal: React.FC<{
   const [keyDirty, setKeyDirty] = useState(false)
   const [keyVisible, setKeyVisible] = useState(false)
   const [apiBase, setApiBase] = useState('')
+  // Per-provider rate limit (requests/min). Empty string = the field is
+  // untouched/unlimited; a number is submitted on save.
+  const [rateLimitRpm, setRateLimitRpm] = useState('')
   const [saving, setSaving] = useState(false)
   // Catalog draft for the effective provider. Prefilled from its EFFECTIVE list
   // (presets − removals + overrides) so the user edits the full list; reloaded
@@ -466,6 +470,7 @@ const VendorModal: React.FC<{
     setPickId(provider ? provider.id : firstUnconfigured?.id || '')
     setApiKey(init?.api_key_masked || '')
     setApiBase(init?.api_base || '')
+    setRateLimitRpm(init?.rate_limit_rpm != null ? String(init.rate_limit_rpm) : '')
     setKeyDirty(false)
     setKeyVisible(false)
     loadCatalogRows(init)
@@ -494,6 +499,7 @@ const VendorModal: React.FC<{
     const p = builtins.find((x) => x.id === val)
     setApiKey(p?.api_key_masked || '')
     setApiBase(p?.api_base || '')
+    setRateLimitRpm(p?.rate_limit_rpm != null ? String(p.rate_limit_rpm) : '')
     setKeyDirty(false)
     loadCatalogRows(p)
   }
@@ -504,12 +510,16 @@ const VendorModal: React.FC<{
     if (!effective) return
     setSaving(true)
     try {
-      const payload: { action: 'set_provider'; provider_id: string; api_key?: string; api_base?: string } = {
+      const payload: { action: 'set_provider'; provider_id: string; api_key?: string; api_base?: string; rate_limit_rpm?: number | string } = {
         action: 'set_provider',
         provider_id: effective.id,
       }
       if (keyDirty && apiKey && !MASK_RE.test(apiKey)) payload.api_key = apiKey
       if (hasBase) payload.api_base = apiBase
+      // Rate limit: submit whenever the field holds a number; an explicit
+      // "" restores the provider's built-in default (server-side contract:
+      // only a present key with a parseable value writes the override).
+      if (rateLimitRpm.trim() !== '') payload.rate_limit_rpm = rateLimitRpm.trim()
       await apiClient.modelsAction(payload)
       await persistCatalogIfChanged(effective, catalogRows)
       await onSaved()
@@ -520,7 +530,17 @@ const VendorModal: React.FC<{
   }
 
   const clear = async () => {
-    if (!effective || !confirm(t('models_clear_confirm'))) return
+    if (!effective) return
+    // askConfirm, not window.confirm: the native dialog is synchronous in
+    // Electron and leaves the window without keyboard focus afterwards —
+    // every later click in the page appears dead until a reload.
+    const ok = await askConfirm({
+      titleKey: 'models_clear',
+      msgKey: 'models_clear_confirm',
+      okKey: 'models_clear',
+      tone: 'danger',
+    })
+    if (!ok) return
     setSaving(true)
     try {
       await apiClient.modelsAction({ action: 'delete_provider', provider_id: effective.id })
@@ -598,6 +618,17 @@ const VendorModal: React.FC<{
           />
         </Field>
       )}
+      <Field
+        label={t('models_rate_limit_rpm')}
+        hint={t('models_rate_limit_rpm_hint')}
+      >
+        <TextInput
+          inputMode="numeric"
+          value={rateLimitRpm}
+          onChange={(e) => setRateLimitRpm(e.target.value.replace(/[^0-9]/g, ''))}
+          placeholder={t('models_rate_limit_rpm_placeholder')}
+        />
+      </Field>
       {effective && (
         <ModelCatalogEditor
           key={effective.id}
@@ -624,6 +655,7 @@ const CustomProviderModal: React.FC<{
   const [apiBase, setApiBase] = useState('')
   const [apiKey, setApiKey] = useState('')
   const [keyDirty, setKeyDirty] = useState(false)
+  const [rateLimitRpm, setRateLimitRpm] = useState('')
   const [saving, setSaving] = useState(false)
   // A custom provider has no presets, so its catalog is simply its whole model
   // list (effective === catalog). Prefill from it when editing; empty for new.
@@ -635,11 +667,13 @@ const CustomProviderModal: React.FC<{
       setName(editing.custom_name || localizedLabel(editing.label))
       setApiBase(editing.api_base || '')
       setApiKey(editing.api_key_masked || '')
+      setRateLimitRpm(editing.rate_limit_rpm != null ? String(editing.rate_limit_rpm) : '')
       setCatalogRows(toDraftRows(editing.effective || editing.catalog || []))
     } else {
       setName('')
       setApiBase('')
       setApiKey('')
+      setRateLimitRpm('')
       setCatalogRows([])
     }
     setKeyDirty(false)
@@ -657,6 +691,7 @@ const CustomProviderModal: React.FC<{
         id?: string
         api_base: string
         api_key?: string
+        rate_limit_rpm?: number | string
       } = {
         action: 'set_custom_provider',
         name: name.trim(),
@@ -667,6 +702,10 @@ const CustomProviderModal: React.FC<{
       // edited the field (keyDirty) and it isn't the masked placeholder; send
       // the value even when empty so an explicit clear is honored server-side.
       if (keyDirty && !MASK_RE.test(apiKey)) payload.api_key = apiKey.trim()
+      // Rate limit: always send so an explicit "" clears it (= unlimited).
+      // Server-side contract: present+empty clears, present+number sets,
+      // absent keeps.
+      payload.rate_limit_rpm = rateLimitRpm.trim() === '' ? '' : rateLimitRpm.trim()
       const res = await apiClient.modelsAction(payload)
       // The provider id is `custom:<id>`; a create returns the new id, an edit
       // reuses the existing one. A custom provider has no presets, so the whole
@@ -681,7 +720,15 @@ const CustomProviderModal: React.FC<{
   }
 
   const remove = async () => {
-    if (!editing || !confirm(t('models_delete_confirm'))) return
+    if (!editing) return
+    // askConfirm for the same Electron focus-loss reason as clear() above.
+    const ok = await askConfirm({
+      titleKey: 'models_delete',
+      msgKey: 'models_delete_confirm',
+      okKey: 'models_delete',
+      tone: 'danger',
+    })
+    if (!ok) return
     setSaving(true)
     try {
       await apiClient.modelsAction({ action: 'delete_custom_provider', id: editing.custom_id || '' })
@@ -738,6 +785,17 @@ const CustomProviderModal: React.FC<{
             setApiKey(e.target.value)
             setKeyDirty(true)
           }}
+        />
+      </Field>
+      <Field
+        label={t('models_rate_limit_rpm')}
+        hint={t('models_rate_limit_rpm_hint')}
+      >
+        <TextInput
+          inputMode="numeric"
+          value={rateLimitRpm}
+          onChange={(e) => setRateLimitRpm(e.target.value.replace(/[^0-9]/g, ''))}
+          placeholder={t('models_rate_limit_rpm_placeholder')}
         />
       </Field>
       <ModelCatalogEditor

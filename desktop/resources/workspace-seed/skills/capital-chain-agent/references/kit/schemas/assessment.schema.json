@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Assessment Record",
+  "type": "object",
+  "required": [
+    "assessment_id",
+    "subject_entity_ids",
+    "method",
+    "criteria",
+    "assumptions",
+    "data_version",
+    "human_review_required"
+  ],
+  "properties": {
+    "assessment_id": {
+      "type": "string"
+    },
+    "subject_entity_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "method": {
+      "type": "string"
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "weights": {
+      "type": "object"
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "data_version": {
+      "type": "string"
+    },
+    "sensitivity_results": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "human_review_required": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": true
+}

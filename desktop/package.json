@@ -1,6 +1,6 @@
 {
   "name": "maliang-desktop",
-  "version": "2.2.5",
+  "version": "2.2.6",
   "description": "maliang Desktop — 长安前瞻院桌面智能体助手",
   "main": "dist/main/index.js",
   "author": "长安前瞻院",
@@ -118,7 +118,9 @@
           "icon.png",
           "app-config.json",
           "themes/**",
-          "INSTANCE.json"
+          "INSTANCE.json",
+          "python/**",
+          "workspace-seed/**"
         ]
       }
     ],

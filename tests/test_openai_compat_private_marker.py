@@ -28,9 +28,12 @@ def test_private_keys_are_not_sent():
         "choices": [{"message": {"role": "assistant", "content": "ok"}, "finish_reason": "stop"}],
         "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2},
     }
-    with patch.object(openai_http_client.requests, "post", return_value=response) as post:
+    session = MagicMock()
+    session.post.return_value = response
+    with patch.object(openai_http_client, "_shared_session", return_value=session), \
+         patch.object(openai_http_client.requests, "post", return_value=response):
         _Bot().call_with_tools(HISTORY, tools=None, stream=False)
-    messages = post.call_args.kwargs["json"]["messages"]
+    messages = session.post.call_args.kwargs["json"]["messages"]
     assert [m["role"] for m in messages] == ["user", "assistant"]
     assert not [k for m in messages for k in m if k.startswith("_")]
 

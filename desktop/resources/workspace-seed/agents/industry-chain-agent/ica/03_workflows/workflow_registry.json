@@ -1,0 +1,116 @@
+{
+  "version": "1.0",
+  "default_workflow": "full_industry_study",
+  "stages": [
+    {
+      "id": "W01",
+      "name": "任务理解与研究立项",
+      "skills": [
+        "S01",
+        "S02",
+        "S03"
+      ],
+      "depends_on": [],
+      "parallelizable": false,
+      "outputs": "w01_outputs"
+    },
+    {
+      "id": "W02",
+      "name": "全球情报搜集与证据建设",
+      "skills": [
+        "S04",
+        "S05",
+        "S06",
+        "S07"
+      ],
+      "depends_on": [
+        "W01"
+      ],
+      "parallelizable": false,
+      "outputs": "w02_outputs"
+    },
+    {
+      "id": "W03",
+      "name": "政策端深度研究",
+      "skills": [
+        "S08",
+        "S09"
+      ],
+      "depends_on": [
+        "W02"
+      ],
+      "parallelizable": true,
+      "outputs": "w03_outputs"
+    },
+    {
+      "id": "W04",
+      "name": "产业端深度研究",
+      "skills": [
+        "S10",
+        "S11",
+        "S12",
+        "S13"
+      ],
+      "depends_on": [
+        "W02"
+      ],
+      "parallelizable": true,
+      "outputs": "w04_outputs"
+    },
+    {
+      "id": "W05",
+      "name": "竞争端深度研究",
+      "skills": [
+        "S14",
+        "S15",
+        "S16",
+        "S17"
+      ],
+      "depends_on": [
+        "W02"
+      ],
+      "parallelizable": true,
+      "outputs": "w05_outputs"
+    },
+    {
+      "id": "W06",
+      "name": "三端融合与综合研判",
+      "skills": [
+        "S18"
+      ],
+      "depends_on": [
+        "W03",
+        "W04",
+        "W05"
+      ],
+      "parallelizable": false,
+      "outputs": "w06_outputs"
+    },
+    {
+      "id": "W07",
+      "name": "知识资产与成果组装",
+      "skills": [
+        "S19"
+      ],
+      "depends_on": [
+        "W06"
+      ],
+      "parallelizable": false,
+      "outputs": "w07_outputs"
+    },
+    {
+      "id": "W08",
+      "name": "质量验收、交付与持续监测",
+      "skills": [
+        "S20"
+      ],
+      "depends_on": [
+        "W07"
+      ],
+      "parallelizable": false,
+      "outputs": "w08_outputs"
+    }
+  ],
+  "scope": "ICA internal workflows only; team-level orchestration remains with host Harness team",
+  "team_orchestration": "not_owned_by_ICA"
+}
